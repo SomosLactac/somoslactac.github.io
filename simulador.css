@@ -1,0 +1,111 @@
+/* Simulador de ejercicios (herramientas.html#simulador). Usa las variables de styles.css. */
+.tool-wide { grid-column: 1 / -1; }
+
+.sim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) {
+  .sim { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "fig ctrl" "fig estado" "fig datos"; align-items: start; }
+  .sim-figura { grid-area: fig; }
+  .sim-controles { grid-area: ctrl; }
+  .sim-estado { grid-area: estado; }
+  .sim-datos { grid-area: datos; }
+}
+
+.sim-figura { margin: 0; min-width: 0; background: var(--black); border: 1px solid var(--line);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px; }
+.sim-svg { display: block; width: 100%; height: auto; max-height: 74vh; }
+.sim-leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .74em; color: var(--gray); }
+.sim-leyenda-movil { display: none; margin: 0; font-family: var(--mono); font-size: .74em; color: var(--gray); }
+.sim-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.sim-leyenda i { display: inline-block; width: 14px; height: 4px; }
+.sim-l-cg { background: var(--lime); border-radius: 50%; height: 10px !important; width: 10px !important; }
+.sim-l-suelo { background: var(--lime); }
+.sim-l-carga { background: var(--bone); }
+.sim-l-camino { border-top: 2px dashed var(--gray); height: 0 !important; }
+.sim-l-mus { background: var(--red); border-radius: 4px; height: 10px !important; }
+
+/* dibujo */
+.sim-suelo { stroke: var(--gray); stroke-width: 6; }
+.sim-cuna { fill: var(--gray); opacity: .6; }
+.sim-hueso { fill: none; stroke: var(--bone); stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
+.sim-brazo { stroke-width: 30; opacity: .85; }
+.sim-cabeza { fill: var(--bone); }
+.sim-ojo { fill: var(--black); }
+.sim-art { fill: var(--black); }
+.sim-disco { fill: #2B2D33; fill-opacity: .55; stroke: var(--gray); stroke-width: 10; }
+.sim-barra { fill: var(--bone); stroke: var(--black); stroke-width: 8; }
+.sim-mus { fill: var(--red); filter: blur(6px); }
+.sim-camino { fill: none; stroke: var(--gray); stroke-width: 8; stroke-dasharray: 18 18; opacity: .8; }
+.sim-f-linea { stroke-width: 14; }
+.sim-f-suelo .sim-f-linea { stroke: var(--lime); }
+.sim-f-suelo .sim-f-punta { fill: var(--lime); }
+.sim-f-carga .sim-f-linea { stroke: var(--bone); }
+.sim-f-carga .sim-f-punta { fill: var(--bone); }
+.sim-linea-cg { stroke: var(--lime); stroke-width: 5; stroke-dasharray: 12 14; opacity: .7; }
+.sim-cg { fill: var(--black); stroke: var(--lime); stroke-width: 10; }
+.sim-cg.is-cae { stroke: var(--red); }
+.sim-cg-cruz { stroke: var(--lime); stroke-width: 6; }
+.sim-etq { fill: var(--lime); font-family: var(--mono); font-size: 64px; font-weight: 700; }
+
+/* controles */
+.sim-controles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+@media (min-width: 560px) { .sim-controles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sim-fila { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+.sim-campo { display: grid; gap: 6px; min-width: 0; font-size: .92em; }
+.sim-campo-crece { flex: 1 1 200px; }
+.sim-campo > span:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.sim-campo output { font-family: var(--mono); color: var(--lime); }
+.sim-campo small { color: var(--gray); font-size: .85em; }
+.sim-campo[hidden], .sim-check[hidden] { display: none; }
+.sim-check { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: .92em; cursor: pointer; }
+.sim-check input { width: 20px; height: 20px; accent-color: var(--lime); }
+.sim input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--lime); cursor: pointer; }
+.sim-play { min-height: 48px; padding: 0 20px; border: 1.5px solid var(--lime); background: transparent; color: var(--lime); font: inherit; font-family: var(--mono); font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+.sim-play:hover, .sim-play[aria-pressed="true"] { background: var(--lime); color: var(--black); }
+.sim-play:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+/* resultado */
+.sim-estado { min-width: 0; font-family: var(--body); font-size: .92em; }
+.sim-estado.is-aviso { border-left-color: var(--bone); background: rgba(243, 243, 238, .06); }
+.sim-estado.is-error { border-left-color: var(--red); background: rgba(255, 77, 46, .1); }
+.sim-datos { display: grid; gap: 12px; min-width: 0; font-family: var(--mono); font-size: .85em; }
+.sim-angulos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sim-angulos span { min-width: 0; font-size: .82em; padding: 10px 4px; background: var(--black); color: var(--gray); text-align: center; }
+.sim-angulos b { display: block; color: var(--bone); font-size: 1.8em; }
+.sim-mom { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.sim-mom-n { color: var(--bone); font-weight: 700; }
+.sim-mom-v { justify-self: end; color: var(--lime); }
+.sim-mom-bar { grid-column: 1 / -1; height: 8px; background: var(--black); }
+.sim-mom-bar i { display: block; height: 100%; background: var(--red); transition: width .15s; }
+.sim-mom-d { grid-column: 1 / -1; color: var(--gray); font-family: var(--body); font-size: .92em; }
+
+/* móvil: el dibujo se queda arriba mientras mueves los controles */
+@media (max-width: 899px) {
+  .sim-figura { position: sticky; top: 64px; z-index: 2; }
+  .sim-svg { max-height: 38vh; }
+  .sim-leyenda { display: none; }
+  .sim-leyenda-movil { display: block; }
+}
+
+/* arrastrar el muñeco */
+@media (min-width: 900px) { .sim-figura { position: relative; } }
+.sim-svg { touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.sim-svg:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+.is-arrastrando .sim-svg { cursor: grabbing; }
+.sim-asa-aro { fill: rgba(200, 255, 0, .12); stroke: var(--lime); stroke-width: 8; }
+.sim-asa-punto { fill: var(--lime); }
+.sim-asa-flecha { fill: var(--lime); opacity: .9; }
+.sim-asa { transition: opacity .2s; }
+.is-arrastrando .sim-asa-aro { fill: rgba(200, 255, 0, .25); }
+.sim-pista { position: absolute; top: 10px; left: 10px; right: 10px; margin: 0; padding: 8px 10px; background: rgba(10, 10, 10, .82); border: 1px solid var(--line); font-family: var(--mono); font-size: .74em; color: var(--bone); pointer-events: none; transition: opacity .4s; }
+.sim-pista b { color: var(--lime); }
+.is-usado .sim-pista { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sim:not(.is-usado-anim) .sim-asa-aro { animation: sim-latido 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .is-usado .sim-asa-aro { animation: none; }
+}
+@keyframes sim-latido { 50% { transform: scale(1.18); opacity: .6; } }
+@media (max-width: 899px) {
+  .sim-pista { top: 6px; left: 6px; right: 6px; padding: 5px 8px; font-size: .66em; }
+  .sim-pista-teclado { display: none; }
+}
