@@ -42,6 +42,9 @@
   var DISCO = 225;               // radio de un disco olímpico de 45 cm
   var CUNA_H = 25, CUNA_BASE = 180; // cuña de 2,5 cm bajo el talón; supuesto: 18 cm del talón a la base de los dedos
   var ARRIBA = 540;              // supuesto: en la sentadilla overhead, del hombro a la barra con los brazos estirados hacia arriba (agarre ancho)
+  // Hip thrust (supuestos): banco de 40 cm; la espalda queda a 10 cm del eje del tronco; el borde del banco toca
+  // la espalda a 38 cm de la cadera (a la altura de las escápulas) y la barra va sobre la pelvis, 13 cm por delante.
+  var BANCO_H = 400, ESPALDA = 100, CONTACTO = 380, BARRA_CADERA = 130;
 
   var BARRA = {                  // supuesto: dónde va la carga respecto al hombro (a lo largo del tronco, hacia delante)
     alta: { u: 50, n: -45, txt: "Barra alta" },
@@ -61,7 +64,7 @@
   /* ---------- Estado ---------- */
   var S = {
     ej: "sentadilla", barra: "alta", carga: 60, peso: 75, femur: "normal", tobillo: "normal",
-    cuna: false, estilo: 50, rodilla: 20, apoyo: 45, prof: 70, play: false
+    cuna: false, estilo: 50, rodilla: 20, apoyo: 45, pies: 50, prof: 70, play: false
   };
 
   /* ---------- Postura ----------
@@ -81,7 +84,17 @@
   // Carga y brazos según el ejercicio
   function cargaYBrazos(P) {
     var B, brazos;
-    if (S.ej === "sentadilla" && S.barra === "overhead") {
+    if (S.ej === "hip") {
+      // hip thrust: barra sobre la pelvis y manos en la barra; el codo, un poco por delante de la línea hombro-barra
+      B = add(P.C, P.n, BARRA_CADERA);
+      var mH = lerp(P.H, B, 0.5);
+      P.codo = add(mH, P.n, 80);
+      brazos = [
+        { p: lerp(P.H, P.codo, SEG.brazo.cm), m: 2 * SEG.brazo.m },
+        { p: lerp(P.codo, B, SEG.antebrazo.cm), m: 2 * SEG.antebrazo.m },
+        { p: B, m: 2 * SEG.mano.m }
+      ];
+    } else if (S.ej === "sentadilla" && S.barra === "overhead") {
       // overhead: brazos estirados en la prolongación del tronco (supuesto: 180° de flexión de hombro, el tope
       // habitual), así que, si el tronco se inclina, la barra se va hacia delante
       var k = ARRIBA / AGARRE;
@@ -128,7 +141,7 @@
     L.push({ p: tr(SEG.troncoAlto.d), m: SEG.troncoAlto.m * M, z: 4 });
     L.push({ p: tr(CABEZA_D), m: SEG.cabeza.m * M, z: 4 });
     P.brazos.forEach(function (b) { L.push({ p: b.p, m: b.m * M, z: 4 }); });
-    L.push({ p: P.B, m: S.carga, z: 4 });
+    L.push({ p: P.B, m: S.carga, z: S.ej === "hip" ? 3 : 4 });   // en el hip thrust, la barra va sobre la pelvis
     return L;
   }
 
@@ -244,6 +257,25 @@
           if (cgT < TALON_X) sol.cae = "atras"; else if (cgT > TALON_X + SEG.pie.L) sol.cae = "delante";
         }
       }
+    } else if (S.ej === "hip") {
+      // Hip thrust: la espalda se apoya en el borde del banco y los pies en el suelo. El tronco gira sobre el borde:
+      // de horizontal arriba a 50° abajo. La rodilla sale de dos círculos (tibia desde el tobillo y muslo desde la cadera).
+      // «Pies» mueve el banco: con 50, arriba la tibia queda vertical.
+      var Kx = -(SEG.muslo.L * FEMUR[S.femur] + CONTACTO) - (S.pies - 50) * 3;
+      var gH = -90 + d * 50, uH = dir(gH), nH = v(Math.cos(gH * deg), -Math.sin(gH * deg));
+      var EH = add(v(Kx, BANCO_H), nH, ESPALDA), CH = add(EH, uH, -CONTACTO), TH = v(0, TOBILLO_Y);
+      var Lm = SEG.muslo.L * FEMUR[S.femur], dxH = CH.x - TH.x, dyH = CH.y - TH.y, DH = Math.hypot(dxH, dyH), r1 = SEG.pierna.L;
+      var Q = null;
+      if (DH <= r1 + Lm && DH >= Math.abs(r1 - Lm)) {
+        var lH = (r1 * r1 - Lm * Lm + DH * DH) / (2 * DH), hH = Math.sqrt(Math.max(0, r1 * r1 - lH * lH));
+        var mx = TH.x + dxH * lH / DH, my = TH.y + dyH * lH / DH;
+        var R1 = v(mx + dyH * hH / DH, my - dxH * hH / DH), R2 = v(mx - dyH * hH / DH, my + dxH * hH / DH);
+        var RH = R1.y > R2.y ? R1 : R2;                     // la rodilla, arriba
+        var aH = Math.atan2(RH.x - TH.x, RH.y - TH.y) / deg, bH = Math.atan2(RH.x - CH.x, CH.y - RH.y) / deg;
+        Q = cuerpo(aH, bH, gH); Q.banco = Kx; cargaYBrazos(Q);
+      }
+      sol = { P: Q };
+      if (!Q) avisos.push("Con los pies tan lejos o tan cerca del banco, las piernas no llegan.");
     } else if (S.ej === "buenos") {
       // Buenos días: barra alta en la espalda y rodillas con la flexión elegida. El tronco es rígido, así que
       // su flexión suma la de la cadera y la lumbar: abajo, unos 75° + 25° (Vigotsky et al., 2015), unos 100°.
@@ -280,6 +312,24 @@
     var omb = add(P.C, P.u, OMBLIGO);
     var Lsup = L.filter(function (k) { return k.z === 4; });
     var lum = 0; Lsup.forEach(function (k) { lum += k.m * G * (k.p.x - omb.x); });
+    if (P.banco != null) {
+      // Hip thrust: dos apoyos, el borde del banco (en la espalda, por encima del ombligo) y el pie (en el punto elegido).
+      // Supuesto: la espalda puede rodar sobre el borde, así que el banco empuja perpendicular a la espalda; el suelo
+      // empuja hacia arriba y, con el roce, también en horizontal. El empuje del banco sale de los momentos respecto al pie.
+      var xf = apoyoX(), K = v(P.banco, BANCO_H), nb = P.n, sx = 0;
+      L.forEach(function (k) { sx += k.m * G * (k.p.x - xf); });
+      var Fb = sx / ((K.x - xf) * nb.y - K.y * nb.x);
+      function fb(punto) { return Fb * ((K.x - punto.x) * nb.y - (K.y - punto.y) * nb.x); }   // momento del banco
+      var cgH = cg(L, 0), W = cgH.m * G;
+      return {
+        tobillo: (mom(1, P.T) - fb(P.T)) / 1000,
+        rodilla: -(mom(2, P.R) - fb(P.R)) / 1000,
+        cadera: (mom(3, P.C) - fb(P.C)) / 1000,
+        lumbar: (lum - fb(omb)) / 1000,
+        cg: cgH, peso: W, omb: omb,
+        banco: Fb, bancoF: v(Fb * nb.x, Fb * nb.y), suelo: v(-Fb * nb.x, W - Fb * nb.y)
+      };
+    }
     // las distancias van en mm: /1000 para tener N·m
     return {
       tobillo: mom(1, P.T) / 1000,
@@ -323,8 +373,12 @@
     var P = R.P, M = momentos(P);
     [gRastro, gMus, gCuerpo, gFuerzas].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
 
-    // suelo, cuña y pie
-    line(v(-900, 0), v(900, 0), "sim-suelo", gCuerpo);
+    // en el hip thrust el dibujo se corre a la izquierda para que quepan el banco y la cabeza
+    var vb = S.ej === "hip" ? "-1450 -1900 1700 1980" : "-850 -1900 1700 1980";
+    if (svg.getAttribute("viewBox") !== vb) svg.setAttribute("viewBox", vb);
+    // suelo, cuña, banco y pie
+    line(v(-1500, 0), v(900, 0), "sim-suelo", gCuerpo);
+    if (P.banco != null) el("rect", { x: P.banco - 700, y: -BANCO_H, width: 700, height: BANCO_H, rx: 18, class: "sim-banco" }, gCuerpo);
     if (S.cuna && S.ej === "sentadilla") el("polygon", { points: [TALON_X - 10, 0, TALON_X + CUNA_BASE + 20, 0, TALON_X - 10, -CUNA_H].join(" "), class: "sim-cuna" }, gCuerpo);
     var alto = S.cuna && S.ej === "sentadilla" ? CUNA_H : 0;
     el("polyline", { points: [P.T.x, -P.T.y, TALON_X, -alto - 8, TALON_X + SEG.pie.L, -8].join(" "), class: "sim-hueso" }, gCuerpo);
@@ -375,10 +429,17 @@
     // fuerzas: peso de la carga (abajo) y empuje del suelo (arriba, en el punto de apoyo)
     var esc = 0.32;
     if (S.carga > 0) flecha(P.B, v(P.B.x, Math.max(40, P.B.y - S.carga * G * esc)), "sim-f-carga");
-    var xp = R.cae || S.ej === "muerto" || P.apoyoReal != null ? M.cg.x : apoyoX();
-    flecha(v(xp, 0), v(xp, M.peso * esc * 0.6), "sim-f-suelo");
-    // línea de equilibrio y centro de gravedad
-    line(v(M.cg.x, 0), v(M.cg.x, M.cg.y), "sim-linea-cg", gFuerzas);
+    if (P.banco != null) {
+      // hip thrust: empujan el suelo (en el pie) y el banco (en la espalda)
+      flecha(v(apoyoX(), 0), v(apoyoX() + M.suelo.x * esc * 0.6, M.suelo.y * esc * 0.6), "sim-f-suelo");
+      flecha(v(P.banco, BANCO_H), v(P.banco + M.bancoF.x * esc * 0.6, BANCO_H + M.bancoF.y * esc * 0.6), "sim-f-suelo");
+    } else {
+      var xp = R.cae || S.ej === "muerto" || P.apoyoReal != null ? M.cg.x : apoyoX();
+      flecha(v(xp, 0), v(xp, M.peso * esc * 0.6), "sim-f-suelo");
+      // línea de equilibrio
+      line(v(M.cg.x, 0), v(M.cg.x, M.cg.y), "sim-linea-cg", gFuerzas);
+    }
+    // centro de gravedad
     el("circle", { cx: M.cg.x, cy: -M.cg.y, r: 34, class: "sim-cg" + (R.cae ? " is-cae" : "") }, gFuerzas);
     line(v(M.cg.x - 50, M.cg.y), v(M.cg.x + 50, M.cg.y), "sim-cg-cruz", gFuerzas);
     line(v(M.cg.x, M.cg.y - 50), v(M.cg.x, M.cg.y + 50), "sim-cg-cruz", gFuerzas);
@@ -401,8 +462,10 @@
   function flecha(a, b, cls) {
     var g = el("g", { class: cls }, gFuerzas);
     line(a, b, "sim-f-linea", g);
-    var dy = b.y > a.y ? 1 : -1;
-    el("polygon", { points: [b.x, -b.y - dy * 0, b.x - 32, -b.y + dy * 55, b.x + 32, -b.y + dy * 55].join(" "), class: "sim-f-punta" }, g);
+    // punta en la dirección de la flecha (en pantalla, y hacia abajo)
+    var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    var bx = b.x - ux * 55, by = b.y - uy * 55;
+    el("polygon", { points: [b.x, -b.y, bx - uy * 32, -(by + ux * 32), bx + uy * 32, -(by - ux * 32)].join(" "), class: "sim-f-punta" }, g);
   }
 
   /* ---------- Textos ---------- */
@@ -422,7 +485,10 @@
     var fCad = P.g + P.b, fRod = P.a + P.b;
     var av = R.avisos.slice();
     estado.className = "sim-estado" + (R.cae ? " is-error" : av.length ? " is-aviso" : "");
-    var ok = S.ej === "muerto" || P.apoyoReal != null
+    var ok = P.banco != null
+      ? "Con dos apoyos no te caes. El banco te empuja con " + nm(M.banco / G) + " kg, perpendicular a la espalda, y el suelo, con " + nm(M.suelo.y / G) + " kg hacia arriba" +
+        (Math.abs(M.suelo.x) / G >= 1 ? " y " + nm(Math.abs(M.suelo.x) / G) + " kg " + (M.suelo.x < 0 ? "hacia el banco (es el roce que evita que los pies resbalen)" : "hacia los pies") : "") + "."
+      : S.ej === "muerto" || P.apoyoReal != null
       ? "En equilibrio: cargas el pie al " + Math.round((P.apoyoReal - TALON_X) / SEG.pie.L * 100) + " % desde el talón (0 % talón, 100 % punta)."
       : "Postura en equilibrio: el centro de gravedad cae sobre el punto del pie que cargas.";
     estado.innerHTML = R.cae ? av[0] : av.length ? av.join(" ") + (S.ej === "muerto" || P.apoyoReal != null ? " " + ok : "") : ok;
@@ -434,16 +500,16 @@
       '<div class="sim-angulos">' +
       '<span><b>' + Math.round(fRod) + '°</b>rodilla</span>' +
       '<span><b>' + Math.round(fCad) + '°</b>cadera</span>' +
-      '<span><b>' + Math.round(P.g) + '°</b>tronco</span>' +
+      (P.banco != null ? '<span><b>' + Math.round(P.g + 90) + '°</b>tronco (desde la horizontal)</span>' : '<span><b>' + Math.round(P.g) + '°</b>tronco</span>') +
       '<span><b>' + Math.round(dorsi) + '°</b>tobillo</span></div>' +
       barra("Cadera", M.cadera, 450, M.cadera >= 0 ? "extensores: glúteo mayor, isquiotibiales y aductor mayor" : "flexores") +
       rod +
       barra("Zona lumbar", M.lumbar, 450, "extensores de la espalda (a la altura del ombligo)") +
       barra("Tobillo", M.tobillo, 250, M.tobillo >= 0 ? "flexores plantares: sóleo y gemelos" : "flexores dorsales: tibial anterior");
-    svg.setAttribute("aria-label", "Postura de " + nombreEj() + ": rodilla " + Math.round(fRod) + "°, cadera " + Math.round(fCad) + "°, tronco inclinado " + Math.round(P.g) + "°.");
+    svg.setAttribute("aria-label", "Postura de " + nombreEj() + ": rodilla " + Math.round(fRod) + "°, cadera " + Math.round(fCad) + "°, tronco inclinado " + Math.round(P.banco != null ? P.g + 90 : P.g) + "°" + (P.banco != null ? " desde la horizontal." : "."));
   }
 
-  function nombreEj() { return { sentadilla: S.barra === "overhead" ? "sentadilla overhead" : "sentadilla", muerto: "peso muerto", trap: "peso muerto con trap bar", rumano: "peso muerto rumano", buenos: "buenos días" }[S.ej]; }
+  function nombreEj() { return { sentadilla: S.barra === "overhead" ? "sentadilla overhead" : "sentadilla", muerto: "peso muerto", trap: "peso muerto con trap bar", rumano: "peso muerto rumano", buenos: "buenos días", hip: "hip thrust" }[S.ej]; }
 
   /* ---------- Controles ---------- */
   function leer() {
@@ -457,9 +523,9 @@
       f.hidden = f.getAttribute("data-sim-solo").split(" ").indexOf(S.ej) < 0;
     });
     var pista = $(".sim-pista-lado");
-    if (pista) pista.textContent = { sentadilla: "cadera atrás o rodillas adelante", muerto: "barra hacia el talón o la punta", trap: "asas hacia el talón o la punta", rumano: "rodillas más o menos dobladas", buenos: "rodillas más o menos dobladas" }[S.ej];
+    if (pista) pista.textContent = { sentadilla: "cadera atrás o rodillas adelante", muerto: "barra hacia el talón o la punta", trap: "asas hacia el talón o la punta", rumano: "rodillas más o menos dobladas", buenos: "rodillas más o menos dobladas", hip: "pies más cerca o más lejos del banco" }[S.ej];
     var txt = $(".sim-apoyo-txt");
-    if (txt) txt.textContent = S.ej === "muerto" ? "Dónde va la barra sobre el pie. Dónde cargas el pie sale del cálculo." : "Dónde cargas el pie: ahí cae tu centro de gravedad.";
+    if (txt) txt.textContent = S.ej === "muerto" ? "Dónde va la barra sobre el pie. Dónde cargas el pie sale del cálculo." : S.ej === "hip" ? "Dónde empujas con el pie. El banco aguanta el resto." : "Dónde cargas el pie: ahí cae tu centro de gravedad.";
     var carga = $('[data-sim="carga"]'), max = S.ej === "sentadilla" && S.barra === "copa" ? 50 : S.ej === "sentadilla" && S.barra === "overhead" ? 100 : 200;
     if (+carga.max !== max) { carga.max = max; if (+carga.value > max) { carga.value = max; S.carga = max; $('[data-sim-out="carga"]').textContent = max + " kg"; } }
   }
@@ -487,9 +553,10 @@
 
   /* ---------- Arrastrar el muñeco ----------
      Arriba y abajo cambia la profundidad. A los lados: en la sentadilla, cadera atrás o rodillas adelante;
-     en el peso muerto y con la trap bar, dónde va la barra sobre el pie; en el rumano y el buenos días, cuánto se doblan las rodillas.
+     en el peso muerto y con la trap bar, dónde va la barra sobre el pie; en el rumano y el buenos días, cuánto se doblan las rodillas;
+     en el hip thrust, lo lejos que quedan los pies del banco (cadera hacia el banco = pies más lejos).
      Con el teclado: flechas sobre el dibujo. */
-  var LADO = { sentadilla: { k: "estilo", mm: 5, alto: 5.5 }, muerto: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, trap: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, rumano: { k: "rodilla", mm: 10, alto: 5 }, buenos: { k: "rodilla", mm: 10, alto: 5 } };
+  var LADO = { sentadilla: { k: "estilo", mm: 5, alto: 5.5 }, muerto: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, trap: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, rumano: { k: "rodilla", mm: 10, alto: 5 }, buenos: { k: "rodilla", mm: 10, alto: 5 }, hip: { k: "pies", mm: -3, alto: 3.3 } };
   function mover(k, delta) {
     var c = $('[data-sim="' + k + '"]');
     var v = Math.max(+c.min, Math.min(+c.max, +c.value + delta));

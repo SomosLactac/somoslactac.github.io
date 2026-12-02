@@ -27,6 +27,7 @@
 /* dibujo */
 .sim-suelo { stroke: var(--gray); stroke-width: 6; }
 .sim-cuna { fill: var(--gray); opacity: .6; }
+.sim-banco { fill: #2B2D33; stroke: var(--gray); stroke-width: 6; }
 .sim-hueso { fill: none; stroke: var(--bone); stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
 .sim-brazo { stroke-width: 30; opacity: .85; }
 .sim-cabeza { fill: var(--bone); }
