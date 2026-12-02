@@ -41,6 +41,7 @@
   var HOMBRO_DELANTE = 80;       // supuesto: en el peso muerto, abajo, los hombros van 8 cm por delante de la barra
   var DISCO = 225;               // radio de un disco olímpico de 45 cm
   var CUNA_H = 25, CUNA_BASE = 180; // cuña de 2,5 cm bajo el talón; supuesto: 18 cm del talón a la base de los dedos
+  var ARRIBA = 540;              // supuesto: en la sentadilla overhead, del hombro a la barra con los brazos estirados hacia arriba (agarre ancho)
 
   var BARRA = {                  // supuesto: dónde va la carga respecto al hombro (a lo largo del tronco, hacia delante)
     alta: { u: 50, n: -45, txt: "Barra alta" },
@@ -80,7 +81,19 @@
   // Carga y brazos según el ejercicio
   function cargaYBrazos(P) {
     var B, brazos;
-    if (S.ej === "sentadilla" || S.ej === "buenos") {
+    if (S.ej === "sentadilla" && S.barra === "overhead") {
+      // overhead: brazos estirados en la prolongación del tronco (supuesto: 180° de flexión de hombro, el tope
+      // habitual), así que, si el tronco se inclina, la barra se va hacia delante
+      var k = ARRIBA / AGARRE;
+      function up(mm) { return add(P.H, P.u, mm * k); }
+      B = up(AGARRE);
+      brazos = [
+        { p: up(SEG.brazo.L * SEG.brazo.cm), m: 2 * SEG.brazo.m },
+        { p: up(SEG.brazo.L + SEG.antebrazo.L * SEG.antebrazo.cm), m: 2 * SEG.antebrazo.m },
+        { p: up(SEG.brazo.L + SEG.antebrazo.L + SEG.mano.L * SEG.mano.cm), m: 2 * SEG.mano.m }
+      ];
+      P.codo = up(SEG.brazo.L);
+    } else if (S.ej === "sentadilla" || S.ej === "buenos") {
       var p = BARRA[barraEj()];
       B = add(add(P.H, P.u, p.u), P.n, p.n);
       // supuesto: los brazos, a medio camino entre el hombro y la carga, un poco por debajo
@@ -130,7 +143,6 @@
 
   function apoyoX() { return TALON_X + SEG.pie.L * (S.apoyo / 100); }
 
-  // Busca la incógnita t en [lo, hi] para que el CG quede sobre el apoyo. f(t) debe devolver null si la postura no existe.
   // Busca la incógnita t en [lo, hi] para que el CG quede sobre el apoyo. build(t) devuelve null si la postura no existe.
   // Si hay varias, se queda con la de menor «coste» (la más natural según el ejercicio).
   function resolver(build, lo, hi, coste) {
@@ -207,6 +219,30 @@
         var cgx = cg(masas(P), 0).x;
         if (cgx < TALON_X) sol.cae = "atras"; else if (cgx > TALON_X + SEG.pie.L) sol.cae = "delante";
         P.apoyoReal = cgx;
+      }
+    } else if (S.ej === "trap") {
+      // Trap bar: las asas van a los lados del cuerpo, así que la tibia no choca con la barra. Como en el peso muerto,
+      // las asas quedan sobre el punto elegido del pie y los hombros un poco por delante; la tibia se busca para
+      // que el CG quede encima.
+      var arribaT = TOBILLO_Y + SEG.pierna.L + SEG.muslo.L * FEMUR[S.femur] + SEG.tronco.L - AGARRE - 4;
+      var ybT = DISCO + (1 - d) * (arribaT - DISCO), xbT = apoyoX(), adT = HOMBRO_DELANTE * d;
+      var HmT = v(xbT + adT, ybT + Math.sqrt(AGARRE * AGARRE - adT * adT));
+      sol = resolver(function (a) { return muerto(a, HmT, xbT, ybT); }, -10, 55, function (P) { return Math.abs(P.a); });
+      if (sol.cae || !sol.P) {
+        // arriba del todo no hay margen para equilibrar con la tibia: como en el peso muerto, se queda la postura
+        // más cercana y se dice dónde cae el CG; solo te caes si se sale del pie
+        var mejor = null;
+        for (var aT = -10; aT <= 55; aT += 0.5) {
+          var QT = muerto(aT, HmT, xbT, ybT); if (!QT) continue;
+          var ex = Math.abs(cg(masas(QT), 0).x - xbT);
+          if (!mejor || ex < mejor.e) mejor = { P: QT, e: ex };
+        }
+        sol = { P: mejor ? mejor.P : null };
+        if (sol.P) {
+          var cgT = cg(masas(sol.P), 0).x;
+          sol.P.apoyoReal = cgT;
+          if (cgT < TALON_X) sol.cae = "atras"; else if (cgT > TALON_X + SEG.pie.L) sol.cae = "delante";
+        }
       }
     } else if (S.ej === "buenos") {
       // Buenos días: barra alta en la espalda y rodillas con la flexión elegida. El tronco es rígido, así que
@@ -339,7 +375,7 @@
     // fuerzas: peso de la carga (abajo) y empuje del suelo (arriba, en el punto de apoyo)
     var esc = 0.32;
     if (S.carga > 0) flecha(P.B, v(P.B.x, Math.max(40, P.B.y - S.carga * G * esc)), "sim-f-carga");
-    var xp = R.cae || S.ej === "muerto" ? M.cg.x : apoyoX();
+    var xp = R.cae || S.ej === "muerto" || P.apoyoReal != null ? M.cg.x : apoyoX();
     flecha(v(xp, 0), v(xp, M.peso * esc * 0.6), "sim-f-suelo");
     // línea de equilibrio y centro de gravedad
     line(v(M.cg.x, 0), v(M.cg.x, M.cg.y), "sim-linea-cg", gFuerzas);
@@ -360,7 +396,7 @@
     return M;
   }
 
-  function pesoMuerto() { return S.ej === "muerto" || S.ej === "rumano"; }
+  function pesoMuerto() { return S.ej === "muerto" || S.ej === "rumano" || S.ej === "trap"; }
 
   function flecha(a, b, cls) {
     var g = el("g", { class: cls }, gFuerzas);
@@ -386,10 +422,10 @@
     var fCad = P.g + P.b, fRod = P.a + P.b;
     var av = R.avisos.slice();
     estado.className = "sim-estado" + (R.cae ? " is-error" : av.length ? " is-aviso" : "");
-    var ok = S.ej === "muerto"
+    var ok = S.ej === "muerto" || P.apoyoReal != null
       ? "En equilibrio: cargas el pie al " + Math.round((P.apoyoReal - TALON_X) / SEG.pie.L * 100) + " % desde el talón (0 % talón, 100 % punta)."
       : "Postura en equilibrio: el centro de gravedad cae sobre el punto del pie que cargas.";
-    estado.innerHTML = R.cae ? av[0] : av.length ? av.join(" ") + (S.ej === "muerto" ? " " + ok : "") : ok;
+    estado.innerHTML = R.cae ? av[0] : av.length ? av.join(" ") + (S.ej === "muerto" || P.apoyoReal != null ? " " + ok : "") : ok;
 
     var rod = M.rodilla >= 0
       ? barra("Rodilla", M.rodilla, 350, "extensores: cuádriceps")
@@ -407,7 +443,7 @@
     svg.setAttribute("aria-label", "Postura de " + nombreEj() + ": rodilla " + Math.round(fRod) + "°, cadera " + Math.round(fCad) + "°, tronco inclinado " + Math.round(P.g) + "°.");
   }
 
-  function nombreEj() { return { sentadilla: "sentadilla", muerto: "peso muerto", rumano: "peso muerto rumano", buenos: "buenos días" }[S.ej]; }
+  function nombreEj() { return { sentadilla: S.barra === "overhead" ? "sentadilla overhead" : "sentadilla", muerto: "peso muerto", trap: "peso muerto con trap bar", rumano: "peso muerto rumano", buenos: "buenos días" }[S.ej]; }
 
   /* ---------- Controles ---------- */
   function leer() {
@@ -421,10 +457,10 @@
       f.hidden = f.getAttribute("data-sim-solo").split(" ").indexOf(S.ej) < 0;
     });
     var pista = $(".sim-pista-lado");
-    if (pista) pista.textContent = { sentadilla: "cadera atrás o rodillas adelante", muerto: "barra hacia el talón o la punta", rumano: "rodillas más o menos dobladas", buenos: "rodillas más o menos dobladas" }[S.ej];
+    if (pista) pista.textContent = { sentadilla: "cadera atrás o rodillas adelante", muerto: "barra hacia el talón o la punta", trap: "asas hacia el talón o la punta", rumano: "rodillas más o menos dobladas", buenos: "rodillas más o menos dobladas" }[S.ej];
     var txt = $(".sim-apoyo-txt");
     if (txt) txt.textContent = S.ej === "muerto" ? "Dónde va la barra sobre el pie. Dónde cargas el pie sale del cálculo." : "Dónde cargas el pie: ahí cae tu centro de gravedad.";
-    var carga = $('[data-sim="carga"]'), max = S.ej === "sentadilla" && S.barra === "copa" ? 50 : 200;
+    var carga = $('[data-sim="carga"]'), max = S.ej === "sentadilla" && S.barra === "copa" ? 50 : S.ej === "sentadilla" && S.barra === "overhead" ? 100 : 200;
     if (+carga.max !== max) { carga.max = max; if (+carga.value > max) { carga.value = max; S.carga = max; $('[data-sim-out="carga"]').textContent = max + " kg"; } }
   }
   root.addEventListener("input", function (e) { if (e.target.closest("[data-sim]")) { leer(); if (e.target.getAttribute("data-sim") === "prof") parar(); actualizar(); } });
@@ -451,9 +487,9 @@
 
   /* ---------- Arrastrar el muñeco ----------
      Arriba y abajo cambia la profundidad. A los lados: en la sentadilla, cadera atrás o rodillas adelante;
-     en el peso muerto, dónde va la barra sobre el pie; en el rumano y el buenos días, cuánto se doblan las rodillas.
+     en el peso muerto y con la trap bar, dónde va la barra sobre el pie; en el rumano y el buenos días, cuánto se doblan las rodillas.
      Con el teclado: flechas sobre el dibujo. */
-  var LADO = { sentadilla: { k: "estilo", mm: 5, alto: 5.5 }, muerto: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, rumano: { k: "rodilla", mm: 10, alto: 5 }, buenos: { k: "rodilla", mm: 10, alto: 5 } };
+  var LADO = { sentadilla: { k: "estilo", mm: 5, alto: 5.5 }, muerto: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, trap: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, rumano: { k: "rodilla", mm: 10, alto: 5 }, buenos: { k: "rodilla", mm: 10, alto: 5 } };
   function mover(k, delta) {
     var c = $('[data-sim="' + k + '"]');
     var v = Math.max(+c.min, Math.min(+c.max, +c.value + delta));

@@ -22,7 +22,7 @@
   <script defer src="main.js?v=20261107i"></script>
   <script defer src="lac.js?v=20261112b"></script>
   <link rel="stylesheet" href="simulador.css?v=20261122f">
-  <script defer src="simulador.js?v=20261202a"></script>
+  <script defer src="simulador.js?v=20261202c"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -58,7 +58,7 @@
     <section class="tools wrap">
       <article class="tool tool-wide" id="simulador">
         <h2>Simulador de ejercicios</h2>
-        <p>Mira de lado qué pasa en tu cuerpo al hacer una sentadilla, un peso muerto o un buenos días: hacia dónde se inclina el tronco para no caerte y cuánto tiene que trabajar cada articulación. Arrastra el muñeco por la cadera o cambia la barra, la carga, el tobillo o el fémur, y fíjate en qué se mueve.</p>
+        <p>Mira de lado qué pasa en tu cuerpo al hacer una sentadilla (también overhead), un peso muerto (también con trap bar) o un buenos días: hacia dónde se inclina el tronco para no caerte y cuánto tiene que trabajar cada articulación. Arrastra el muñeco por la cadera o cambia la barra, la carga, el tobillo o el fémur, y fíjate en qué se mueve.</p>
         <div class="sim">
           <figure class="sim-figura">
             <svg class="sim-svg" viewBox="-850 -1900 1700 1980" role="img" tabindex="0" aria-label="Postura del ejercicio" aria-describedby="sim-pista"></svg>
@@ -81,6 +81,7 @@
               <span class="tool-input"><select data-sim="ej">
                 <option value="sentadilla" selected>Sentadilla</option>
                 <option value="muerto">Peso muerto convencional</option>
+                <option value="trap">Peso muerto con trap bar (hexagonal)</option>
                 <option value="rumano">Peso muerto rumano</option>
                 <option value="buenos">Buenos días (good morning)</option>
               </select></span></label>
@@ -90,6 +91,7 @@
                 <option value="baja">Barra baja</option>
                 <option value="frontal">Barra frontal</option>
                 <option value="copa">Mancuerna en copa (goblet)</option>
+                <option value="overhead">Por encima de la cabeza (overhead)</option>
               </select></span></label>
             <label class="sim-campo"><span>Carga <output data-sim-out="carga">60 kg</output></span>
               <input type="range" data-sim="carga" min="0" max="200" step="5" value="60" data-unit=" kg"></label>
@@ -125,12 +127,14 @@
           <p>Las longitudes, las masas y los centros de masa de cada parte del cuerpo son los de la tabla de <a href="https://pubmed.ncbi.nlm.nih.gov/8872282/">de Leva (1996)</a> para hombres jóvenes de 1,74 m de media. El trabajo de cada articulación es su momento: el peso de todo lo que tiene por encima multiplicado por su distancia horizontal a la articulación, en newtons por metro (N·m) y sumando las dos piernas. Los músculos brillan según ese momento.</p>
           <p>Por qué cambia lo que cambia: con la barra baja, el tronco se inclina más, y con la alta, menos, igual que en los estudios que las comparan (<a href="https://pubmed.ncbi.nlm.nih.gov/28570490/">Glassbrook et al., 2017</a>). Con el tobillo limitado, las rodillas no pueden avanzar, así que la cadera va más atrás y el tronco se tumba. La cuña inclina la tibia sin gastar tobillo: en los estudios, elevar el talón aumentó el recorrido del tobillo y de la rodilla (<a href="https://pubmed.ncbi.nlm.nih.gov/41612762/">Ghasemi et al., 2026</a>) y redujo la inclinación del tronco (<a href="https://pubmed.ncbi.nlm.nih.gov/33844006/">Pangan y Leineweber, 2021</a>).</p>
           <p>En el buenos días, la barra va alta sobre el trapecio, como en el estudio que lo midió con distintas cargas. Allí, abajo, la cadera se flexionó unos 75° y la zona lumbar unos 25°; como el modelo no dobla la espalda, la cadera del muñeco llega a unos 100°, la suma de las dos. Las rodillas se doblaron más al subir el peso, de unos 17° con el 50 % del <a href="glosario.html#1rm">1RM</a> a unos 25° con el 90 %, mientras la cadera apenas cambió (<a href="https://peerj.com/articles/708/">Vigotsky et al., 2015</a>). Frente al peso muerto, la rodilla casi no se dobla y la cadera se flexiona menos (<a href="https://doi.org/10.1186/2052-1847-5-27">Schellenberg et al., 2013</a>). Prueba a doblar más o menos las rodillas y mira cómo cambia el trabajo de la cadera y de la espalda.</p>
+          <p>Con la trap bar, las asas van a los lados, así que la tibia no choca con la barra y las rodillas pueden adelantarse más. Frente a la barra recta, en los estudios bajó el momento de la zona lumbar y de la cadera y subió el de la rodilla (<a href="https://pubmed.ncbi.nlm.nih.gov/21659894/">Swinton et al., 2011</a>), y frente a la sentadilla con barra en la espalda, el tronco se inclinó más, la rodilla se dobló menos y la cadera trabajó menos (<a href="https://pubmed.ncbi.nlm.nih.gov/38662880/">Stahl et al., 2024</a>). Compáralo en el simulador con el peso muerto convencional.</p>
+          <p>En la sentadilla overhead, la barra va arriba con los brazos estirados. Si el tronco se inclina, la barra se va hacia delante, así que el tronco tiene que ir más recto que con la barra en la espalda. En un estudio con el 20 y el 40 % del peso corporal, al subir la carga trabajó más la cadera y no la rodilla, y cuanto más se inclinaba el tronco, más trabajo pedía la cadera (<a href="https://pubmed.ncbi.nlm.nih.gov/41245965/">Ikeda et al., 2025</a>). En ese estudio la rodilla fue la que más trabajó: en el simulador, depende de cuánto adelantes las rodillas.</p>
         </section>
         <section class="ficha-block">
           <h3>Límites</h3>
           <p>Es una simplificación para entender las fuerzas, no una medida de tu cuerpo. No tiene en cuenta la velocidad (subir rápido pide más fuerza), ni que la espalda se doble, ni que cada músculo se reparta el trabajo con los demás. El brillo no es la activación medida con electromiografía: es el momento que pide la articulación.</p>
           <p>Los movimientos del tobillo son las medias de dos grupos de un estudio con una sentadilla con los brazos arriba: 32° en personas con movilidad normal y 24° con movilidad limitada (<a href="https://pubmed.ncbi.nlm.nih.gov/25144599/">Dill et al., 2014</a>). El modelo no pone tope a la cadera ni a la espalda: la postura puede pedir más flexión de la que tú tienes. El fémur ±10 % es un ejemplo, no una medida.</p>
-          <p>Supuestos sin fuente propia: el tobillo a 7 cm del suelo y a un 22 % del pie desde el talón, la posición de cada barra respecto al hombro, el agarre a 60 cm del hombro en los pesos muertos,  la barra justo encima del punto de apoyo en el peso muerto convencional y los 18 cm del talón a la base de los dedos para la cuña.</p>
+          <p>Supuestos sin fuente propia: el tobillo a 7 cm del suelo y a un 22 % del pie desde el talón, la posición de cada barra respecto al hombro, el agarre a 60 cm del hombro en los pesos muertos, la barra (o las asas de la trap bar) justo encima del punto de apoyo y los hombros hasta 8 cm por delante en los pesos muertos, la barra de la overhead a 54 cm del hombro con los brazos en la prolongación del tronco y los 18 cm del talón a la base de los dedos para la cuña.</p>
         </section>
         <details class="fuentes">
           <summary>Referencias</summary>
@@ -142,6 +146,9 @@
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/33844006/">Pangan y Leineweber, 2021</a> J Biomech Eng. Revisión: calzado y talón elevado en la sentadilla con barra.</li>
             <li><a href="https://peerj.com/articles/708/">Vigotsky et al., 2015</a> PeerJ. 15 hombres entrenados: cómo cambia el buenos días del 50 al 90 % del 1RM.</li>
             <li><a href="https://doi.org/10.1186/2052-1847-5-27">Schellenberg et al., 2013</a> BMC Sports Sci Med Rehabil. 13 personas: buenos días frente a peso muerto.</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/21659894/">Swinton et al., 2011</a> J Strength Cond Res. 19 powerlifters: peso muerto con barra recta frente a trap bar.</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/38662880/">Stahl et al., 2024</a> J Strength Cond Res. 16 personas entrenadas: trap bar frente a sentadilla con barra en la espalda.</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/41245965/">Ikeda et al., 2025</a> J Hum Kinet. 14 hombres jóvenes: sentadilla overhead sin carga y con el 20 y el 40 % de su peso.</li>
           </ul>
         </details>
       </article>
