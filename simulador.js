@@ -80,13 +80,13 @@
   // Carga y brazos según el ejercicio
   function cargaYBrazos(P) {
     var B, brazos;
-    if (S.ej === "sentadilla") {
-      var p = BARRA[S.barra];
+    if (S.ej === "sentadilla" || S.ej === "buenos") {
+      var p = BARRA[barraEj()];
       B = add(add(P.H, P.u, p.u), P.n, p.n);
       // supuesto: los brazos, a medio camino entre el hombro y la carga, un poco por debajo
       var mid = lerp(P.H, B, 0.5);
-      brazos = [{ p: v(mid.x, mid.y - (S.barra === "copa" ? 120 : 140)), m: 2 * (SEG.brazo.m + SEG.antebrazo.m + SEG.mano.m) }];
-      P.codo = v(mid.x + (S.barra === "frontal" || S.barra === "copa" ? 60 : -90), mid.y - 200);
+      brazos = [{ p: v(mid.x, mid.y - (barraEj() === "copa" ? 120 : 140)), m: 2 * (SEG.brazo.m + SEG.antebrazo.m + SEG.mano.m) }];
+      P.codo = v(mid.x + (barraEj() === "frontal" || barraEj() === "copa" ? 60 : -90), mid.y - 200);
     } else {
       // brazos estirados del hombro a la barra (en el rumano, colgando en vertical)
       B = P.Bfijo || v(P.H.x, P.H.y - AGARRE);
@@ -124,6 +124,9 @@
     L.forEach(function (k) { if (k.z >= desde) { m += k.m; x += k.m * k.p.x; y += k.m * k.p.y; } });
     return { m: m, x: x / m, y: y / m };
   }
+
+  // En el buenos días la barra va alta sobre el trapecio (Vigotsky et al., 2015); en la sentadilla, la elegida.
+  function barraEj() { return S.ej === "buenos" ? "alta" : S.barra; }
 
   function apoyoX() { return TALON_X + SEG.pie.L * (S.apoyo / 100); }
 
@@ -205,6 +208,15 @@
         if (cgx < TALON_X) sol.cae = "atras"; else if (cgx > TALON_X + SEG.pie.L) sol.cae = "delante";
         P.apoyoReal = cgx;
       }
+    } else if (S.ej === "buenos") {
+      // Buenos días: barra alta en la espalda y rodillas con la flexión elegida. El tronco es rígido, así que
+      // su flexión suma la de la cadera y la lumbar: abajo, unos 75° + 25° (Vigotsky et al., 2015), unos 100°.
+      // Se busca la inclinación del tronco que da esa flexión total y la tibia que deja el CG sobre el apoyo.
+      var kb = S.rodilla, objetivo = d * 100;
+      function bd(g) { return resolver(function (a) { var P = cuerpo(a, kb - a, g); cargaYBrazos(P); return P; }, -25, kb + 10, function (P) { return Math.abs(P.a); }); }
+      var lo = 0, hi = 100, gb = objetivo / 2;
+      for (var it = 0; it < 12; it++) { gb = (lo + hi) / 2; var sb = bd(gb); if (!sb.P) break; if (gb + sb.P.b < objetivo) lo = gb; else hi = gb; }
+      sol = bd(gb);
     } else { // peso muerto rumano
       var k = S.rodilla, g = d * 75;
       function rum(g) { return resolver(function (a) { var P = cuerpo(a, k - a, g); cargaYBrazos(P); return P.B.y < DISCO ? null : P; }, -25, k + 10, function (P) { return Math.abs(P.a); }); }
@@ -306,8 +318,8 @@
     // carga
     if (S.ej === "sentadilla" && S.barra === "copa") {
       el("rect", { x: P.B.x - 55, y: -P.B.y - 130, width: 110, height: 260, rx: 30, class: "sim-disco" }, gCuerpo);
-    } else if (S.carga > 0 || S.ej !== "sentadilla") {
-      el("circle", { cx: P.B.x, cy: -P.B.y, r: S.carga >= 20 || S.ej !== "sentadilla" ? DISCO : 120, class: "sim-disco" }, gCuerpo);
+    } else if (S.carga > 0 || pesoMuerto()) {
+      el("circle", { cx: P.B.x, cy: -P.B.y, r: S.carga >= 20 || pesoMuerto() ? DISCO : 120, class: "sim-disco" }, gCuerpo);
     }
     el("circle", { cx: P.B.x, cy: -P.B.y, r: 28, class: "sim-barra" }, gCuerpo);
 
@@ -318,7 +330,8 @@
     line(P.C, P.H, "sim-hueso", gCuerpo);
     line(P.H, add(P.C, P.u, CABEZA_D - 110), "sim-hueso", gCuerpo);
     line(P.H, P.codo, "sim-hueso sim-brazo", gCuerpo);
-    line(P.codo, S.ej === "sentadilla" && (S.barra === "alta" || S.barra === "baja") ? add(P.B, P.n, 10) : P.B, "sim-hueso sim-brazo", gCuerpo);
+    var espalda = (S.ej === "sentadilla" || S.ej === "buenos") && (barraEj() === "alta" || barraEj() === "baja");
+    line(P.codo, espalda ? add(P.B, P.n, 10) : P.B, "sim-hueso sim-brazo", gCuerpo);
     el("circle", { cx: cab.x, cy: -cab.y, r: 105, class: "sim-cabeza" }, gCuerpo);
     el("circle", { cx: cab.x + 45 * P.n.x + 10 * P.u.x, cy: -(cab.y + 45 * P.n.y + 10 * P.u.y), r: 12, class: "sim-ojo" }, gCuerpo);
     [P.T, P.R, P.C].forEach(function (j) { el("circle", { cx: j.x, cy: -j.y, r: 16, class: "sim-art" }, gCuerpo); });
@@ -346,6 +359,8 @@
 
     return M;
   }
+
+  function pesoMuerto() { return S.ej === "muerto" || S.ej === "rumano"; }
 
   function flecha(a, b, cls) {
     var g = el("g", { class: cls }, gFuerzas);
@@ -392,7 +407,7 @@
     svg.setAttribute("aria-label", "Postura de " + nombreEj() + ": rodilla " + Math.round(fRod) + "°, cadera " + Math.round(fCad) + "°, tronco inclinado " + Math.round(P.g) + "°.");
   }
 
-  function nombreEj() { return { sentadilla: "sentadilla", muerto: "peso muerto", rumano: "peso muerto rumano" }[S.ej]; }
+  function nombreEj() { return { sentadilla: "sentadilla", muerto: "peso muerto", rumano: "peso muerto rumano", buenos: "buenos días" }[S.ej]; }
 
   /* ---------- Controles ---------- */
   function leer() {
@@ -406,7 +421,7 @@
       f.hidden = f.getAttribute("data-sim-solo").split(" ").indexOf(S.ej) < 0;
     });
     var pista = $(".sim-pista-lado");
-    if (pista) pista.textContent = { sentadilla: "cadera atrás o rodillas adelante", muerto: "barra hacia el talón o la punta", rumano: "rodillas más o menos dobladas" }[S.ej];
+    if (pista) pista.textContent = { sentadilla: "cadera atrás o rodillas adelante", muerto: "barra hacia el talón o la punta", rumano: "rodillas más o menos dobladas", buenos: "rodillas más o menos dobladas" }[S.ej];
     var txt = $(".sim-apoyo-txt");
     if (txt) txt.textContent = S.ej === "muerto" ? "Dónde va la barra sobre el pie. Dónde cargas el pie sale del cálculo." : "Dónde cargas el pie: ahí cae tu centro de gravedad.";
     var carga = $('[data-sim="carga"]'), max = S.ej === "sentadilla" && S.barra === "copa" ? 50 : 200;
@@ -436,9 +451,9 @@
 
   /* ---------- Arrastrar el muñeco ----------
      Arriba y abajo cambia la profundidad. A los lados: en la sentadilla, cadera atrás o rodillas adelante;
-     en el peso muerto, dónde va la barra sobre el pie; en el rumano, cuánto se doblan las rodillas.
+     en el peso muerto, dónde va la barra sobre el pie; en el rumano y el buenos días, cuánto se doblan las rodillas.
      Con el teclado: flechas sobre el dibujo. */
-  var LADO = { sentadilla: { k: "estilo", mm: 5, alto: 5.5 }, muerto: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, rumano: { k: "rodilla", mm: 10, alto: 5 } };
+  var LADO = { sentadilla: { k: "estilo", mm: 5, alto: 5.5 }, muerto: { k: "apoyo", mm: SEG.pie.L / 100, alto: 6 }, rumano: { k: "rodilla", mm: 10, alto: 5 }, buenos: { k: "rodilla", mm: 10, alto: 5 } };
   function mover(k, delta) {
     var c = $('[data-sim="' + k + '"]');
     var v = Math.max(+c.min, Math.min(+c.max, +c.value + delta));
