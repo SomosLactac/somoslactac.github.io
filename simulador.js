@@ -630,6 +630,85 @@
     mover(acc[0], acc[1]);
   });
 
+  /* ---------- Comparar con cortinilla ----------
+     «⇆ Comparar» fija la postura que se ve (una copia del dibujo encima del de verdad). Luego cambias
+     lo que quieras y arrastras la línea: a la izquierda queda la postura fijada y a la derecha la de ahora. */
+  (function () {
+    var lienzo = document.createElement("div");
+    lienzo.className = "sim-lienzo";
+    svg.parentNode.insertBefore(lienzo, svg);
+    lienzo.appendChild(svg);
+    var bCmp = document.createElement("button");
+    bCmp.type = "button"; bCmp.className = "sim-cmp-btn"; bCmp.setAttribute("aria-pressed", "false");
+    bCmp.textContent = "⇆ Comparar";
+    lienzo.appendChild(bCmp);
+    var capa = null, asa = null, x = 50;
+    function etiqueta() {
+      var t = nombreEj();
+      if (S.ej === "sentadilla" && S.barra !== "overhead") {
+        var o = $('[data-sim="barra"]'); t += ", " + o.options[o.selectedIndex].text.toLowerCase();
+      }
+      return t + " · " + S.prof + " %";
+    }
+    function pon(v) {
+      x = Math.max(0, Math.min(100, v));
+      capa.style.clipPath = "inset(0 " + (100 - x) + "% 0 0)";
+      asa.style.left = x + "%";
+      asa.setAttribute("aria-valuenow", Math.round(x));
+    }
+    function quitar() {
+      if (capa) { capa.remove(); asa.remove(); capa = asa = null; }
+      lienzo.classList.remove("is-comparando");
+      bCmp.setAttribute("aria-pressed", "false"); bCmp.textContent = "⇆ Comparar";
+    }
+    function fijar() {
+      parar();
+      capa = document.createElement("div");
+      capa.className = "sim-cmp-capa"; capa.setAttribute("aria-hidden", "true");
+      var copia = svg.cloneNode(true);
+      ["role", "tabindex", "aria-label", "aria-describedby"].forEach(function (a) { copia.removeAttribute(a); });
+      copia.setAttribute("focusable", "false");
+      capa.appendChild(copia);
+      var tA = document.createElement("span"); tA.className = "sim-cmp-tag"; tA.textContent = "Fijada: " + etiqueta();
+      capa.appendChild(tA);
+      asa = document.createElement("div");
+      asa.className = "sim-cmp-asa"; asa.tabIndex = 0;
+      asa.setAttribute("role", "slider"); asa.setAttribute("aria-valuemin", "0"); asa.setAttribute("aria-valuemax", "100");
+      asa.setAttribute("aria-label", "Cortinilla: a la izquierda, la postura fijada; a la derecha, la de ahora");
+      asa.innerHTML = '<span class="sim-cmp-tag sim-cmp-tag-b">Ahora</span>';
+      lienzo.insertBefore(capa, bCmp); lienzo.insertBefore(asa, bCmp);
+      lienzo.classList.add("is-comparando"); root.classList.add("is-usado");
+      bCmp.setAttribute("aria-pressed", "true"); bCmp.textContent = "✕ Quitar";
+      // entra desde la derecha, como una cortinilla que se cierra
+      if (quieto) pon(50);
+      else {
+        pon(100);
+        var t0 = performance.now();
+        (function paso(t) {
+          if (!asa) return;
+          var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+          pon(100 - 50 * e);
+          if (k < 1) requestAnimationFrame(paso);
+        })(t0);
+      }
+      var arr = null;
+      asa.addEventListener("pointerdown", function (e) { arr = e.pointerId; asa.setPointerCapture(e.pointerId); e.preventDefault(); });
+      asa.addEventListener("pointermove", function (e) {
+        if (arr !== e.pointerId) return;
+        var r = lienzo.getBoundingClientRect();
+        pon((e.clientX - r.left) / r.width * 100);
+      });
+      asa.addEventListener("pointerup", function () { arr = null; });
+      asa.addEventListener("pointercancel", function () { arr = null; });
+      asa.addEventListener("keydown", function (e) {
+        var d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key];
+        if (d == null) return;
+        e.preventDefault(); pon(x + d);
+      });
+    }
+    bCmp.addEventListener("click", function () { if (capa) quitar(); else fijar(); });
+  })();
+
   leer();
   actualizar();
   root.classList.add("is-ready");

@@ -374,6 +374,153 @@
     });
   }
 
+  // Portada: el lema corre por una curva de lactato (plana y luego se dispara).
+  // Es decorativo (aria-hidden): sin JavaScript no sale, y con movimiento reducido se queda quieto.
+  function initTicker() {
+    var box = $("[data-ticker]");
+    if (!box) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var FRASE = ["Entiende", "Aplica", "Progresa", "Cada dato, con su fuente"];
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("focusable", "false");
+    var curva = document.createElementNS(NS, "path");
+    curva.id = "ticker-curva";
+    curva.setAttribute("class", "ticker-line");
+    var texto = document.createElementNS(NS, "text");
+    texto.setAttribute("class", "ticker-text");
+    texto.setAttribute("dy", "-12");
+    var tp = document.createElementNS(NS, "textPath");
+    tp.setAttribute("href", "#ticker-curva");
+    texto.appendChild(tp);
+    svg.appendChild(curva);
+    svg.appendChild(texto);
+    box.appendChild(svg);
+
+    var frase = 0, offset = 0, last = 0, raf = 0, visible = false;
+    function rellena(n) {
+      while (tp.firstChild) tp.removeChild(tp.firstChild);
+      for (var r = 0; r < n; r++) FRASE.forEach(function (p) {
+        tp.appendChild(document.createTextNode(p + " "));
+        var sep = document.createElementNS(NS, "tspan");
+        sep.setAttribute("class", "ticker-sep");
+        sep.textContent = "/";
+        tp.appendChild(sep);
+        tp.appendChild(document.createTextNode(" "));
+      });
+    }
+    function dibuja() {
+      var w = box.clientWidth, h = box.clientHeight;
+      if (!w || !h) return;
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      var b = h - 10, t = 34;
+      curva.setAttribute("d", "M0 " + b + " C " + w * .42 + " " + b + ", " + w * .58 + " " + (b - 4) + ", " + w * .7 + " " + (b - (b - t) * .3) +
+        " C " + w * .8 + " " + (b - (b - t) * .55) + ", " + w * .9 + " " + (t + 8) + ", " + w + " " + t);
+      rellena(1);
+      frase = texto.getComputedTextLength() || 400;
+      rellena(Math.ceil(curva.getTotalLength() / frase) + 2);
+    }
+    function paso(now) {
+      var dt = Math.min(now - (last || now), 50);
+      last = now;
+      offset = (offset + dt * 0.045) % frase;
+      tp.setAttribute("startOffset", (-offset).toFixed(1));
+      raf = visible ? requestAnimationFrame(paso) : 0;
+    }
+    dibuja();
+    var ancho = box.clientWidth;
+    window.addEventListener("resize", function () {
+      if (box.clientWidth === ancho) return;
+      ancho = box.clientWidth;
+      dibuja();
+    });
+    if (reduced || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !raf) { last = 0; raf = requestAnimationFrame(paso); }
+    }).observe(box);
+  }
+
+  // Estudios: los enlaces de los pilares filtran en vez de saltar. Las fichas del pilar elegido
+  // llegan desde posiciones revueltas y se colocan. Sin JavaScript siguen siendo enlaces normales.
+  function initStudyFilter() {
+    var nav = $(".subnav[aria-label='Pilares']");
+    var grupos = $$(".study-group");
+    if (!nav || !grupos.length) return;
+    var todos = document.createElement("a");
+    todos.href = "#contenido";
+    // El total sale de sumar los números de los pilares (la ficha destacada no lleva la clase .study)
+    var links = $$("a", nav);
+    var total = links.reduce(function (s, a) { var m = a.textContent.match(/\((\d+)\)/); return s + (m ? +m[1] : 0); }, 0);
+    todos.textContent = "Todos (" + total + ")";
+    nav.insertBefore(todos, nav.firstChild);
+    links.unshift(todos);
+    nav.classList.add("is-filter");
+
+    function filtra(id, animar) {
+      links.forEach(function (a) {
+        var on = id ? a.getAttribute("href") === "#" + id : a === todos;
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+      grupos.forEach(function (g) { g.hidden = !!id && g.id !== id; });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      if (!animar || reduced || !window.gsap) return;
+      var cards = $$(".study, .study-featured", id ?document.getElementById(id) : document)
+        .filter(function (c) { return c.getBoundingClientRect().top < window.innerHeight; });
+      gsap.killTweensOf(cards);
+      gsap.fromTo(cards, {
+        opacity: 0,
+        x: function () { return gsap.utils.random(-140, 140); },
+        y: function () { return gsap.utils.random(40, 160); },
+        rotation: function () { return gsap.utils.random(-10, 10); },
+        scale: 0.85
+      }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 0.75, ease: "back.out(1.4)", stagger: 0.05, clearProps: "opacity,transform" });
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var id = a === todos ? "" : a.getAttribute("href").slice(1);
+        filtra(id, true);
+        if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      });
+    });
+    // Si un enlace lleva a un estudio que está escondido por el filtro, se vuelve a ver todo
+    window.addEventListener("hashchange", function () {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && t.closest(".study-group[hidden]")) { filtra("", false); t.scrollIntoView(); }
+    });
+    filtra("", false);
+  }
+
+  // Novedades: una línea vertical en el margen une los días, con un punto en cada fecha.
+  function initTimeline() {
+    var dias = $$(".news-day");
+    if (!dias.length) return;
+    dias.forEach(function (d) {
+      var l = document.createElement("span");
+      l.className = "tl-line";
+      l.setAttribute("aria-hidden", "true");
+      d.insertBefore(l, d.firstChild);
+      var f = $(".news-date", d);
+      if (f) {
+        var p = document.createElement("span");
+        p.className = "tl-dot";
+        p.setAttribute("aria-hidden", "true");
+        f.appendChild(p);
+      }
+    });
+    document.documentElement.classList.add("has-timeline");
+  }
+
+  // Al bajar, la línea se rellena de lima y cada punto se enciende cuando la línea llega a él
+  function initTimelineScroll() {
+    $$(".news-day").forEach(function (d) {
+      var l = $(".tl-line", d), f = $(".news-date", d);
+      if (l) gsap.fromTo(l, { "--tl": 0 }, { "--tl": 1, ease: "none", scrollTrigger: { trigger: d, start: "top 60%", end: "bottom 60%", scrub: 0.3 } });
+      if (f) ScrollTrigger.create({ trigger: f, start: "top 60%", toggleClass: { targets: f, className: "is-on" } });
+    });
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -387,6 +534,9 @@
     safe(initTools, "initTools");
     safe(initMessageForms, "initMessageForms");
     safe(initClips, "initClips");
+    safe(initTicker, "initTicker");
+    safe(initStudyFilter, "initStudyFilter");
+    safe(initTimeline, "initTimeline");
 
     if (!reduced && window.gsap && window.ScrollTrigger) {
       try { gsap.registerPlugin(ScrollTrigger); } catch (_) {}
@@ -396,6 +546,7 @@
         safe(initScrollCharts, "initScrollCharts");
         safe(initBars, "initBars");
         safe(initReveal, "initReveal");
+        safe(initTimelineScroll, "initTimelineScroll");
       });
     }
 

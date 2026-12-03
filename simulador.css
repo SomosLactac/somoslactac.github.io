@@ -112,3 +112,23 @@
   .sim-pista { top: 6px; left: 6px; right: 6px; padding: 5px 8px; font-size: .66em; }
   .sim-pista-teclado { display: none; }
 }
+
+/* Comparar con cortinilla (simulador.js): la copia fijada tapa la izquierda; la línea lima se arrastra */
+.sim-lienzo { position: relative; }
+.sim-cmp-capa { position: absolute; inset: 0; background: var(--black); pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px; }
+.sim-cmp-capa .sim-svg { height: 100%; opacity: .72; }
+.sim-cmp-tag { position: absolute; top: 10px; left: 10px; max-width: 46%; padding: 4px 8px; background: rgba(10, 10, 10, .85); border: 1px solid var(--line); font-family: var(--mono); font-size: .7em; color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-cmp-asa { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; z-index: 2; }
+.sim-cmp-asa::before { content: ""; position: absolute; top: 0; bottom: 0; left: 21px; width: 2px; background: var(--lime); }
+.sim-cmp-asa::after { content: "⇆"; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--black); font-weight: 700; }
+.sim-cmp-asa:focus-visible { outline: none; }
+.sim-cmp-asa:focus-visible::after { box-shadow: 0 0 0 3px var(--bone); }
+.sim-cmp-tag-b { left: 30px; color: var(--lime); }
+.sim-cmp-btn { position: absolute; right: 10px; bottom: 10px; z-index: 3; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--lime); background: rgba(10, 10, 10, .85); color: var(--lime); font: inherit; font-family: var(--mono); font-size: .85em; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, transform .45s cubic-bezier(.34, 1.8, .64, 1); }
+.sim-cmp-btn:hover, .sim-cmp-btn[aria-pressed="true"] { background: var(--lime); color: var(--black); }
+.sim-cmp-btn:active { transform: scale(.93); transition-duration: .2s, .2s, .08s; }
+.sim-cmp-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+@media (max-width: 899px) { .sim-cmp-tag { top: 6px; font-size: .62em; } .sim-cmp-btn { right: 6px; bottom: 6px; min-height: 36px; font-size: .78em; } }
+@media (prefers-reduced-motion: reduce) { .sim-cmp-btn, .sim-cmp-btn:active { transform: none; } }
