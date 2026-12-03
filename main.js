@@ -140,14 +140,62 @@
         return [true, head + table];
       }
     };
+    // El número grande del resultado cuenta desde el anterior hasta el nuevo en vez de cambiar de golpe.
+    // Mientras cuenta, aria-busy evita que el lector de pantalla lea cada paso.
+    var NUM = /\d+(?:\.\d{3})*(?:,\d+)?/g;
+    var countUp = function (out) {
+      var s = out.querySelector("strong");
+      cancelAnimationFrame(out._raf);
+      if (!s) return;
+      var txt = s.textContent, parts = [], to = [], m, last = 0;
+      NUM.lastIndex = 0;
+      while ((m = NUM.exec(txt))) {
+        parts.push(txt.slice(last, m.index));
+        var c = m[0].indexOf(",");
+        to.push({ v: parseFloat(m[0].replace(/\./g, "").replace(",", ".")), d: c < 0 ? 0 : m[0].length - c - 1 });
+        last = NUM.lastIndex;
+      }
+      parts.push(txt.slice(last));
+      var from = out._shown && out._shown.length === to.length ? out._shown : to.map(function () { return 0; });
+      out._shown = to.map(function (n) { return n.v; });
+      if (reduced || !to.length || from.every(function (v, i) { return v === to[i].v; })) return;
+      var t0 = performance.now(), dur = 550;
+      out.setAttribute("aria-busy", "true");
+      var step = function (t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), html = parts[0];
+        to.forEach(function (n, i) { html += fmt(from[i] + (n.v - from[i]) * e, n.d) + parts[i + 1]; });
+        s.textContent = html;
+        if (k < 1) out._raf = requestAnimationFrame(step);
+        else out.removeAttribute("aria-busy");
+      };
+      out._raf = requestAnimationFrame(step);
+    };
+    // Cuando sale un resultado nuevo y dejas de escribir, Lac levanta el pulgar (la primera vez, además, habla)
+    var lacTimer, lacDijo = false;
+    var lacReacts = function () {
+      clearTimeout(lacTimer);
+      lacTimer = setTimeout(function () {
+        if (!window.LAC || !window.LAC.reacciona) return;
+        window.LAC.reacciona("pulgar", lacDijo ? "" : "¡Ahí lo tienes!");
+        lacDijo = true;
+      }, 700);
+    };
     $$("[data-tool]").forEach(function (form) {
       var fn = calc[form.getAttribute("data-tool")];
       var out = form.parentNode.querySelector(".tool-result");
       if (!fn || !out) return;
+      var lastOk = "";
       var run = function () {
         var res = fn(form);
         out.innerHTML = res[1];
         out.classList.toggle("is-error", res[0] === false);
+        if (res[0] === true) {
+          countUp(out);
+          if (res[1] !== lastOk) { lastOk = res[1]; lacReacts(); }
+        } else {
+          cancelAnimationFrame(out._raf);
+          out.removeAttribute("aria-busy");
+        }
       };
       form.addEventListener("input", run);
       form.addEventListener("change", run);
@@ -193,7 +241,108 @@
     $$("video[data-autoplay]").forEach(function (v) { v.preload = "auto"; io.observe(v); });
   }
 
+  // Glosario en tarjetas que giran: delante el término (con su foto o gráfica y su pilar), detrás la definición.
+  // Si llegas con un enlace (glosario.html#1rm o #termino dentro de la página), esa tarjeta sale ya girada.
+  // Sin JavaScript, el glosario se ve como una lista normal.
+  function initGlossaryCards() {
+    var gl = $(".glossary");
+    var terms = gl ? $$("article.term", gl) : [];
+    if (!terms.length) return;
+    var mkBtn = function (text) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "term-flip"; b.textContent = text;
+      return b;
+    };
+    var cards = terms.map(function (t) {
+      var h = $("h2", t), body = $(".term-body", t), media = $(".term-photo, .term-figure", t);
+      var pilarLink = $$('.term-meta a[href^="aprende.html"]', t).pop();
+      var inner = document.createElement("div"), front = document.createElement("div"), back = document.createElement("div");
+      inner.className = "term-inner";
+      front.className = "term-face term-front";
+      back.className = "term-face term-back";
+      if (pilarLink) {
+        var pil = document.createElement("p");
+        pil.className = "term-pilar"; pil.textContent = pilarLink.textContent;
+        front.appendChild(pil);
+      }
+      front.appendChild(h);
+      if (media) front.appendChild(media);
+      var bOpen = mkBtn("Ver definición"), bBack = mkBtn("Volver");
+      bOpen.setAttribute("aria-expanded", "false");
+      front.appendChild(bOpen);
+      var title = document.createElement("p");
+      title.className = "term-back-title"; title.textContent = h.textContent; title.setAttribute("aria-hidden", "true");
+      back.appendChild(title);
+      if (body) back.appendChild(body);
+      back.appendChild(bBack);
+      inner.appendChild(front); inner.appendChild(back);
+      t.appendChild(inner);
+      var card = { el: t, set: function (on, focus) {
+        t.classList.toggle("is-flipped", on);
+        back.inert = !on;
+        bOpen.tabIndex = on ? -1 : 0;
+        bOpen.setAttribute("aria-expanded", String(on));
+        if (media) media.setAttribute("aria-hidden", String(on));
+        if (focus) (on ? bBack : bOpen).focus({ preventScroll: true });
+      } };
+      card.set(false);
+      bOpen.addEventListener("click", function () { card.set(true, true); });
+      bBack.addEventListener("click", function () { card.set(false, true); });
+      t.addEventListener("click", function (e) {
+        if (e.target.closest("a, button") || String(window.getSelection && window.getSelection())) return;
+        card.set(!t.classList.contains("is-flipped"));
+      });
+      return card;
+    });
+
+    var tools = document.createElement("div");
+    tools.className = "glossary-tools";
+    var all = document.createElement("button");
+    all.type = "button"; all.className = "term-flip"; all.textContent = "Ver todas las definiciones";
+    all.setAttribute("aria-pressed", "false");
+    var hint = document.createElement("p");
+    hint.textContent = "Toca una tarjeta para darle la vuelta.";
+    tools.appendChild(all); tools.appendChild(hint);
+    gl.insertBefore(tools, terms[0]);
+    all.addEventListener("click", function () {
+      var on = all.getAttribute("aria-pressed") !== "true";
+      all.setAttribute("aria-pressed", String(on));
+      all.textContent = on ? "Volver a las tarjetas" : "Ver todas las definiciones";
+      cards.forEach(function (c) { c.set(on); });
+    });
+
+    var openHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      cards.forEach(function (c) { if (id && c.el.id === id) c.set(true); });
+    };
+    openHash();
+    window.addEventListener("hashchange", openHash);
+    gl.classList.add("is-cards");
+  }
+
+  // Fichas de Estudios y tarjetas de pilares: se inclinan un poco hacia el ratón.
+  // Solo con ratón (en móvil no hay «pasar por encima») y sin movimiento reducido.
+  function initTilt() {
+    if (reduced || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    $$(".study, .pillar-card").forEach(function (c) {
+      var raf;
+      c.classList.add("is-tilt");
+      c.addEventListener("pointermove", function (e) {
+        var b = c.getBoundingClientRect();
+        var x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+        var max = Math.min(5, 1800 / b.width); // las fichas anchas se inclinan menos
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          c.style.transform = "perspective(1000px) rotateX(" + (-y * max).toFixed(2) + "deg) rotateY(" + (x * max).toFixed(2) + "deg) translateY(-4px)";
+        });
+      });
+      c.addEventListener("pointerleave", function () { cancelAnimationFrame(raf); c.style.transform = ""; });
+    });
+  }
+
   function boot() {
+    safe(initGlossaryCards, "initGlossaryCards");
+    safe(initTilt, "initTilt");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
     safe(initTools, "initTools");

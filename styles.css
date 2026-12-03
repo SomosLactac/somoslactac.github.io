@@ -579,3 +579,50 @@ a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"] {
 @media (prefers-reduced-motion: reduce) {
   .lac, .lac-bubble { transition: none; }
 }
+
+/* =============================================================
+   Microinteracciones: la web responde al tocarla
+   ============================================================= */
+/* Botones: se hunden al pulsarlos y rebotan al soltarlos */
+.btn { transition: background-color .2s, transform .45s cubic-bezier(.34, 1.8, .64, 1); }
+.btn:active { transform: scale(.93); transition-duration: .2s, .08s; }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } .btn:hover:active { transform: scale(.93); } }
+
+/* Fichas de Estudios y tarjetas de pilares: se inclinan hacia el ratón (main.js, initTilt) */
+.study { box-shadow: inset 0 -3px 0 transparent; transition: box-shadow .25s; }
+@media (hover: hover) { .study:hover { box-shadow: inset 0 -3px 0 var(--lime); } }
+.is-tilt { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; will-change: transform; }
+
+/* Glosario en tarjetas que giran (main.js, initGlossaryCards). Sin JavaScript se ve la lista normal. */
+.glossary.is-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.glossary-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.glossary-tools p { font-family: var(--mono); font-size: .85em; color: var(--gray); }
+.glossary.is-cards .term { display: block; padding: 0; border-top: 0; perspective: 1400px; cursor: pointer; }
+.term-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.34, 1.35, .64, 1); }
+.term.is-flipped .term-inner { transform: rotateY(180deg); }
+.term-face {
+  grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 12px;
+  padding: clamp(20px, 2.5vw, 28px); background: var(--graphite);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: inset 0 -3px 0 transparent; transition: box-shadow .25s;
+}
+@media (hover: hover) { .term:hover .term-face { box-shadow: inset 0 -3px 0 var(--lime); } }
+.term-back { transform: rotateY(180deg); }
+.term-pilar { font-family: var(--mono); font-size: .8em; color: var(--lime); }
+.term-back-title { font-family: var(--mono); font-size: .85em; font-weight: 700; color: var(--lime); }
+.glossary.is-cards .term-photo, .glossary.is-cards .term-figure { max-width: none; width: 100%; margin: 0; }
+.glossary.is-cards .term-body p { text-align: left; }
+.term-flip {
+  margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 18px;
+  border: 1.5px solid var(--lime); background: transparent; color: var(--lime);
+  font: inherit; font-family: var(--mono); font-size: .9em; font-weight: 700; cursor: pointer;
+  transition: background-color .2s, color .2s, transform .45s cubic-bezier(.34, 1.8, .64, 1);
+}
+.term-flip:active { transform: scale(.93); transition-duration: .2s, .2s, .08s; }
+@media (hover: hover) { .term-flip:hover { background: var(--lime); color: var(--black); } }
+.term-flip:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .btn:active, .term-flip, .term-flip:active { transform: none; transition: background-color .2s, color .2s; }
+  .term-inner, .is-tilt { transition: none; }
+}

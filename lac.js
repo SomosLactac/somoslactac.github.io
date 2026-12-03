@@ -447,7 +447,21 @@
     requestAnimationFrame(bucle);
   }
 
-  window.LAC = { poses: POSES };
+  // Hace que reaccione el Lac que se ve ahora (el acompañante si está fuera, si no el de la página)
+  // y que vuelva a su pose al rato. Lo usa main.js, por ejemplo, al salir un resultado en una calculadora.
+  function reacciona(pose, texto) {
+    var l = null;
+    todos.forEach(function (x) { if (!l && x.el.classList.contains("lac-sigue") && x.el.classList.contains("is-in")) l = x; });
+    if (!l) todos.forEach(function (x) { if (!l && !x.el.classList.contains("lac-sigue") && x.visible && x.el.classList.contains("is-in")) l = x; });
+    if (!l || !POSES[pose]) return;
+    var vuelta = l.el.classList.contains("lac-sigue") ? "normal" : l.base;
+    l.pose(pose);
+    if (texto) l.habla(texto, 2400);
+    clearTimeout(l.tr);
+    l.tr = setTimeout(function () { if (l.hacia === pose) l.pose(vuelta); }, 1900);
+  }
+
+  window.LAC = { poses: POSES, reacciona: reacciona };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

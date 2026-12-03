@@ -61,7 +61,9 @@
 .sim-check { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: .92em; cursor: pointer; }
 .sim-check input { width: 20px; height: 20px; accent-color: var(--lime); }
 .sim input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--lime); cursor: pointer; }
-.sim-play { min-height: 48px; padding: 0 20px; border: 1.5px solid var(--lime); background: transparent; color: var(--lime); font: inherit; font-family: var(--mono); font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+.sim-play { min-height: 48px; padding: 0 20px; border: 1.5px solid var(--lime); background: transparent; color: var(--lime); font: inherit; font-family: var(--mono); font-weight: 700; cursor: pointer; transition: background .2s, color .2s, transform .45s cubic-bezier(.34, 1.8, .64, 1); }
+.sim-play:active { transform: scale(.93); transition-duration: .2s, .2s, .08s; }
+@media (prefers-reduced-motion: reduce) { .sim-play, .sim-play:active { transform: none; } }
 .sim-play:hover, .sim-play[aria-pressed="true"] { background: var(--lime); color: var(--black); }
 .sim-play:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
 
