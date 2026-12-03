@@ -21,17 +21,25 @@
   <meta name="theme-color" content="#0A0A0A">
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261203a">
+  <link rel="stylesheet" href="styles.css?v=20261203b">
   <script>
     document.documentElement.classList.add("js");
+    // Intro de carga: solo la primera vez en cada pestaña y nunca con «reducir movimiento»
+    try {
+      if (!sessionStorage.getItem("lac-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("lac-intro");
+        setTimeout(function () { document.documentElement.classList.remove("lac-intro"); }, 4500);
+      }
+    } catch (e) {}
     setTimeout(function () {
       if (!(window.__BRAND__ && window.__BRAND__.booted)) document.documentElement.classList.remove("js");
     }, 4000);
   </script>
+  <script defer src="intro.js?v=20261203a"></script>
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261203c"></script>
+  <script defer src="main.js?v=20261203d"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>

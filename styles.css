@@ -626,3 +626,28 @@ a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"] {
   .btn, .btn:hover, .btn:active, .term-flip, .term-flip:active { transform: none; transition: background-color .2s, color .2s; }
   .term-inner, .is-tilt { transition: none; }
 }
+
+/* =============================================================
+   Intro de carga (intro.js): la página espera escondida debajo
+   ============================================================= */
+html.lac-intro body { visibility: hidden; }
+.lac-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  visibility: visible;
+  background-color: var(--black);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  cursor: pointer;
+}
+.lac-intro-overlay svg {
+  display: block;
+  width: min(clamp(240px, 42vw, 520px), 78vw);
+  height: auto;
+  overflow: visible;
+}

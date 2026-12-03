@@ -374,6 +374,11 @@
     });
   }
 
+  function trasIntro(fn) {
+    if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
+    else fn();
+  }
+
   function boot() {
     safe(initGlossaryCards, "initGlossaryCards");
     safe(initTilt, "initTilt");
@@ -385,10 +390,13 @@
 
     if (!reduced && window.gsap && window.ScrollTrigger) {
       try { gsap.registerPlugin(ScrollTrigger); } catch (_) {}
-      safe(initHeroCurve, "initHeroCurve");
-      safe(initScrollCharts, "initScrollCharts");
-      safe(initBars, "initBars");
-      safe(initReveal, "initReveal");
+      // Lo que se anima al cargar espera a que acabe el intro (intro.js), para que no pase escondido
+      trasIntro(function () {
+        safe(initHeroCurve, "initHeroCurve");
+        safe(initScrollCharts, "initScrollCharts");
+        safe(initBars, "initBars");
+        safe(initReveal, "initReveal");
+      });
     }
 
     if (window.__BRAND__) window.__BRAND__.booted = true;

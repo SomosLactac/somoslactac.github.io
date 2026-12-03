@@ -462,6 +462,11 @@
   }
 
   window.LAC = { poses: POSES, reacciona: reacciona };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  // Lac espera a que acabe el intro de carga (intro.js) para saludar a la vista
+  function arranca() {
+    if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", init, { once: true });
+    else init();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca);
+  else arranca();
 })();
