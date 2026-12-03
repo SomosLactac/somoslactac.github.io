@@ -477,7 +477,7 @@
       '<span class="sim-mom-bar"><i style="width:' + pct.toFixed(0) + '%"></i></span><span class="sim-mom-d">' + detalle + '</span></div>';
   }
 
-  function actualizar() {
+  function actualizar(rebote) {
     var R = postura();
     if (!R.P) { estado.textContent = "No hay postura posible con estos ajustes."; return; }
     var M = dibujar(R), P = R.P;
@@ -493,6 +493,11 @@
       : "Postura en equilibrio: el centro de gravedad cae sobre el punto del pie que cargas.";
     estado.innerHTML = R.cae ? av[0] : av.length ? av.join(" ") + (S.ej === "muerto" || P.apoyoReal != null ? " " + ok : "") : ok;
 
+    // Para el rebote: dónde estaban las barras y qué número enseñaban antes de rehacerlas
+    var antes = rebote && !quieto ? Array.prototype.map.call(out.querySelectorAll(".sim-mom"), function (m) {
+      var i = m.querySelector(".sim-mom-bar i"), t = i.parentNode.getBoundingClientRect().width;
+      return { w: t ? i.getBoundingClientRect().width / t * 100 : 0, v: parseInt(m.querySelector(".sim-mom-v").textContent.replace(/\D/g, ""), 10) || 0 };
+    }) : [];
     var rod = M.rodilla >= 0
       ? barra("Rodilla", M.rodilla, 350, "extensores: cuádriceps")
       : barra("Rodilla", M.rodilla, 350, "flexores: isquiotibiales y gemelos");
@@ -506,7 +511,32 @@
       rod +
       barra("Zona lumbar", M.lumbar, 450, "extensores de la espalda (a la altura del ombligo)") +
       barra("Tobillo", M.tobillo, 250, M.tobillo >= 0 ? "flexores plantares: sóleo y gemelos" : "flexores dorsales: tibial anterior");
+    if (antes.length) rebotar(antes);
     svg.setAttribute("aria-label", "Postura de " + nombreEj() + ": rodilla " + Math.round(fRod) + "°, cadera " + Math.round(fCad) + "°, tronco inclinado " + Math.round(P.banco != null ? P.g + 90 : P.g) + "°" + (P.banco != null ? " desde la horizontal." : "."));
+  }
+
+  // Al cambiar de ejercicio, de barra o una casilla, las barras van de su valor anterior al nuevo
+  // con un pequeño rebote, y el número de N·m cuenta a la vez. Al arrastrar o en «Repetición» no:
+  // ahí se actualiza en cada fotograma y el rebote haría que fueran con retraso.
+  var rebRaf = 0;
+  function rebotar(antes) {
+    var ms = out.querySelectorAll(".sim-mom");
+    if (ms.length !== antes.length) return;
+    cancelAnimationFrame(rebRaf);
+    var datos = Array.prototype.map.call(ms, function (m, k) {
+      var i = m.querySelector(".sim-mom-bar i"), n = m.querySelector(".sim-mom-v");
+      var fin = i.style.width;
+      i.style.transition = "none"; i.style.width = antes[k].w.toFixed(1) + "%";
+      return { i: i, fin: fin, n: n, de: antes[k].v, a: parseInt(n.textContent.replace(/\D/g, ""), 10) || 0 };
+    });
+    void out.offsetWidth;                                   // fija el punto de partida antes de animar
+    datos.forEach(function (d) { d.i.style.transition = "width .65s cubic-bezier(.34, 1.56, .64, 1)"; d.i.style.width = d.fin; });
+    var t0 = performance.now();
+    (function paso(t) {
+      var k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3);
+      datos.forEach(function (d) { d.n.textContent = nm(d.de + (d.a - d.de) * e) + " N·m"; });
+      if (k < 1) rebRaf = requestAnimationFrame(paso);
+    })(t0);
   }
 
   function nombreEj() { return { sentadilla: S.barra === "overhead" ? "sentadilla overhead" : "sentadilla", muerto: "peso muerto", trap: "peso muerto con trap bar", rumano: "peso muerto rumano", buenos: "buenos días", hip: "hip thrust" }[S.ej]; }
@@ -529,8 +559,8 @@
     var carga = $('[data-sim="carga"]'), max = S.ej === "sentadilla" && S.barra === "copa" ? 50 : S.ej === "sentadilla" && S.barra === "overhead" ? 100 : 200;
     if (+carga.max !== max) { carga.max = max; if (+carga.value > max) { carga.value = max; S.carga = max; $('[data-sim-out="carga"]').textContent = max + " kg"; } }
   }
-  root.addEventListener("input", function (e) { if (e.target.closest("[data-sim]")) { leer(); if (e.target.getAttribute("data-sim") === "prof") parar(); actualizar(); } });
-  root.addEventListener("change", function () { leer(); actualizar(); });
+  root.addEventListener("input", function (e) { if (e.target.closest("[data-sim]")) { leer(); if (e.target.getAttribute("data-sim") === "prof") parar(); actualizar(e.target.type !== "range"); } });
+  root.addEventListener("change", function (e) { leer(); actualizar(e.target.type !== "range"); });
 
   var btn = $(".sim-play"), raf = 0, t0 = 0;
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

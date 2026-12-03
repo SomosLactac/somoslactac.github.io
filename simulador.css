@@ -78,7 +78,7 @@
 .sim-mom { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
 .sim-mom-n { color: var(--bone); font-weight: 700; }
 .sim-mom-v { justify-self: end; color: var(--lime); }
-.sim-mom-bar { grid-column: 1 / -1; height: 8px; background: var(--black); }
+.sim-mom-bar { grid-column: 1 / -1; height: 8px; background: var(--black); overflow: hidden; }
 .sim-mom-bar i { display: block; height: 100%; background: var(--red); transition: width .15s; }
 .sim-mom-d { grid-column: 1 / -1; color: var(--gray); font-family: var(--body); font-size: .92em; }
 
