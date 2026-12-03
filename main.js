@@ -54,12 +54,46 @@
     });
   }
 
+  // Las barras crecen al hacer scroll y su número cuenta a la vez, de 0 a su valor.
+  // Los valores sin número («Sin efecto») se quedan como están.
   function initBars() {
     $$("[data-bars]").forEach(function (fig) {
-      gsap.from($$(".bar", fig), {
-        scaleX: 0, ease: "none", stagger: 0.12,
-        scrollTrigger: { trigger: fig, start: "top 85%", end: "top 40%", scrub: 0.5 }
+      var tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 85%", end: "top 40%", scrub: 0.5 } });
+      $$(".bar-row", fig).forEach(function (row, i) {
+        var bar = $(".bar", row), val = $(".bar-value", row);
+        if (bar) tl.from(bar, { scaleX: 0, ease: "none", duration: 0.5 }, i * 0.12);
+        var txt = val ? val.textContent : "";
+        if (!/\d/.test(txt)) return;
+        // Cuentan todos los números del valor a la vez (también los dos de un rango como «210–420 mg»)
+        var o = { k: 0 };
+        var show = function () {
+          val.textContent = txt.replace(/\d+(?:,\d+)?/g, function (n) {
+            var d = (n.split(",")[1] || "").length;
+            return (parseFloat(n.replace(",", ".")) * o.k).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+          });
+        };
+        tl.to(o, { k: 1, ease: "none", duration: 0.5, onUpdate: show }, i * 0.12);
+        show();
       });
+    });
+  }
+
+  // Los bloques que aún no se ven entran deslizándose hacia arriba al llegar a ellos, escalonados.
+  // Lo que ya se ve al cargar no se toca, para que no parpadee.
+  function initReveal() {
+    var SEL = "main h2, .news-item, .pillar-card, .study, .ficha-text > h3, .ficha-block, .ficha > figure, .term, .tool, .join-form, .idea p, .fuentes";
+    var all = $$(SEL);
+    var els = all.filter(function (el) {
+      var up = el.parentElement && el.parentElement.closest(SEL);
+      return !up && el.getBoundingClientRect().top > window.innerHeight * 0.92;
+    });
+    if (!els.length) return;
+    gsap.set(els, { opacity: 0, y: 28 });
+    ScrollTrigger.batch(els, {
+      start: "top 92%", once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.08, clearProps: "opacity,transform" });
+      }
     });
   }
 
@@ -354,6 +388,7 @@
       safe(initHeroCurve, "initHeroCurve");
       safe(initScrollCharts, "initScrollCharts");
       safe(initBars, "initBars");
+      safe(initReveal, "initReveal");
     }
 
     if (window.__BRAND__) window.__BRAND__.booted = true;
