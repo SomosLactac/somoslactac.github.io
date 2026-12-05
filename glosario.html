@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261206a">
+  <link rel="stylesheet" href="styles.css?v=20261206b">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -226,6 +226,14 @@
   },
   {
    "@type": "DefinedTerm",
+   "@id": "https://somoslactac.github.io/glosario.html#rfd",
+   "name": "RFD (velocidad de desarrollo de la fuerza)",
+   "description": "Lo rápido que subes la fuerza al empezar una contracción explosiva, es decir, la pendiente de la curva de fuerza en el tiempo. En los primeros 50–75 ms depende sobre todo de lo rápido que el sistema nervioso activa el músculo; después pesan más la fuerza máxima y el propio músculo. La mejora sobre todo el entrenamiento explosivo, en el que intentas empujar lo más rápido posible, y también el entrenamiento con cargas pesadas.",
+   "url": "https://somoslactac.github.io/glosario.html#rfd",
+   "inDefinedTermSet": "https://somoslactac.github.io/glosario.html"
+  },
+  {
+   "@type": "DefinedTerm",
    "@id": "https://somoslactac.github.io/glosario.html#sistemas-energeticos",
    "name": "Sistemas energéticos",
    "description": "Vías que reponen el ATP, la molécula que da energía a la contracción, porque el músculo solo guarda una pequeña cantidad. Los fosfágenos (fosfocreatina) y la vía glucolítica (glucógeno) lo reponen sin necesitar oxígeno; la vía oxidativa usa hidratos y grasas con oxígeno. Cuánto aporta cada una depende sobre todo de la intensidad y la duración del esfuerzo.",
@@ -254,6 +262,14 @@
    "name": "Umbral de lactato",
    "description": "Intensidad a la que cambia el comportamiento del lactato en sangre durante una prueba de esfuerzo progresiva. Se suelen distinguir dos: cuando el lactato empieza a subir por encima del reposo, y la intensidad más alta a la que su producción y su eliminación siguen en equilibrio. Hay al menos 25 formas distintas de calcularlo.",
    "url": "https://somoslactac.github.io/glosario.html#umbral-de-lactato",
+   "inDefinedTermSet": "https://somoslactac.github.io/glosario.html"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://somoslactac.github.io/glosario.html#umbral-ventilatorio",
+   "name": "Umbral ventilatorio",
+   "description": "Intensidad a la que cambia tu forma de respirar durante una prueba de esfuerzo progresiva; se mide con un analizador de gases. Hay dos. En el primero, la ventilación empieza a subir más deprisa que el oxígeno que consumes. En el segundo sube también más deprisa que el CO2 que expulsas, porque respirando ya no compensas la acidez. En 22 corredores entrenados, el primero coincidió con el umbral de lactato y el segundo con el punto en que el lactato ya había subido 3 mmol/L; el máximo estado estable de lactato quedó entre los dos.",
+   "url": "https://somoslactac.github.io/glosario.html#umbral-ventilatorio",
    "inDefinedTermSet": "https://somoslactac.github.io/glosario.html"
   },
   {
@@ -328,10 +344,12 @@
       <a href="#maximo-estado-estable">Máximo estado estable de lactato</a>
       <a href="#momento">Momento</a>
       <a href="#repeticiones-maximas">Repeticiones máximas (RM)</a>
+      <a href="#rfd">RFD</a>
       <a href="#sistemas-energeticos">Sistemas energéticos</a>
       <a href="#sobrecarga-progresiva">Sobrecarga progresiva</a>
       <a href="#sobreentrenamiento">Sobreentrenamiento</a>
       <a href="#umbral-de-lactato">Umbral de lactato</a>
+      <a href="#umbral-ventilatorio">Umbral ventilatorio</a>
       <a href="#vo2-max">VO2 máx</a>
       <a href="#zonas-de-entrenamiento">Zonas de entrenamiento</a>
     </nav>
@@ -754,6 +772,32 @@
           <p class="term-meta">Fuente: <a href="https://pubmed.ncbi.nlm.nih.gov/19204579/">ACSM, 2009</a> · Pilar: <a href="aprende.html#adaptacion">Adaptación</a></p>
         </div>
       </article>
+      <article class="term" id="rfd">
+        <h2>RFD (velocidad de desarrollo de la fuerza)</h2>
+        <figure class="term-figure">
+          <svg class="term-chart" viewBox="0 0 480 270" role="img" aria-label="Esquema: dos curvas de fuerza en el tiempo que llegan a la misma fuerza máxima; la de más RFD sube antes. En los primeros 75 ms manda sobre todo el sistema nervioso y después el músculo y la fuerza máxima.">
+            <line class="axis" x1="50" y1="24" x2="50" y2="220"/>
+            <line class="axis" x1="50" y1="220" x2="456" y2="220"/>
+            <line class="tc-dash" x1="151" y1="60" x2="151" y2="220"/>
+            <path class="tc-curve" style="stroke: var(--gray); stroke-width: 3" d="M50 212 C 150 210, 180 80, 300 52 S 420 44, 446 44"/>
+            <path class="tc-curve" d="M50 212 C 100 208, 110 70, 190 48 S 400 44, 446 44"/>
+            <line class="tc-dash" x1="86" y1="196" x2="142" y2="70"/>
+            <text class="tc-accent" x="160" y="128">RFD: la pendiente</text>
+            <text x="100" y="52" text-anchor="middle">Nervios</text>
+            <text x="300" y="30" text-anchor="middle">Músculo y fuerza máxima</text>
+            <text class="tc-accent" x="446" y="160" text-anchor="end">Más RFD</text>
+            <text style="fill: var(--gray)" x="446" y="180" text-anchor="end">Menos RFD</text>
+            <text x="58" y="20">Fuerza</text>
+            <text x="151" y="238" text-anchor="middle">75 ms</text>
+            <text x="456" y="242" text-anchor="end">Tiempo</text>
+            <text class="tc-note" x="50" y="262">Esquema basado en Maffiuletti et al., 2016</text>
+          </svg>
+        </figure>
+        <div class="term-body">
+          <p>Lo rápido que subes la fuerza al empezar una contracción explosiva, es decir, la pendiente de la curva de fuerza en el tiempo. En los primeros 50–75 ms depende sobre todo de lo rápido que el sistema nervioso activa el músculo; después pesan más la fuerza máxima y el propio músculo. La mejora sobre todo el entrenamiento explosivo, en el que intentas empujar lo más rápido posible, y también el entrenamiento con cargas pesadas.</p>
+          <p class="term-meta">Fuente: <a href="https://pubmed.ncbi.nlm.nih.gov/26941023/">Maffiuletti et al., 2016</a> · Pilar: <a href="aprende.html#adaptacion">Adaptación</a></p>
+        </div>
+      </article>
       <article class="term" id="sistemas-energeticos">
         <h2>Sistemas energéticos</h2>
         <img class="term-photo" src="assets/photos/sistemas-energeticos-480.webp" srcset="assets/photos/sistemas-energeticos-480.webp 480w, assets/photos/sistemas-energeticos-800.webp 800w" sizes="(min-width: 960px) 30vw, 100vw" width="480" height="270" alt="Velocista en los tacos de salida, a punto de arrancar." loading="lazy" decoding="async">
@@ -797,6 +841,29 @@
         <div class="term-body">
           <p>Intensidad a la que cambia el comportamiento del lactato en sangre durante una prueba de esfuerzo progresiva. Se suelen distinguir dos: cuando el lactato empieza a subir por encima del reposo, y la intensidad más alta a la que su producción y su eliminación siguen en equilibrio. Hay al menos 25 formas distintas de calcularlo.</p>
           <p class="term-meta">Fuente: <a href="https://pubmed.ncbi.nlm.nih.gov/19453206/">Faude et al., 2009</a> · Pilar: <a href="aprende.html#energia">Energía y motor</a></p>
+        </div>
+      </article>
+      <article class="term" id="umbral-ventilatorio">
+        <h2>Umbral ventilatorio</h2>
+        <figure class="term-figure">
+          <svg class="term-chart" viewBox="0 0 480 270" role="img" aria-label="Esquema: la ventilación sube con la velocidad y se acelera en dos puntos; en 22 corredores, el primer umbral salió entre el 59 y el 65 % de su velocidad aeróbica máxima y el segundo entre el 84 y el 87 %.">
+            <line class="axis" x1="50" y1="24" x2="50" y2="220"/>
+            <line class="axis" x1="50" y1="220" x2="456" y2="220"/>
+            <path class="tc-curve" d="M50 200 L 199 172 L 354 112 Q 410 70, 446 28"/>
+            <circle class="tc-dot" cx="199" cy="172" r="7"/>
+            <circle class="tc-dot" cx="354" cy="112" r="7"/>
+            <text x="199" y="198" text-anchor="middle">Umbral 1</text>
+            <text x="199" y="214" text-anchor="middle">59–65 %</text>
+            <text class="tc-accent" x="354" y="140" text-anchor="middle">Umbral 2</text>
+            <text class="tc-accent" x="354" y="156" text-anchor="middle">84–87 %</text>
+            <text x="58" y="20">Ventilación</text>
+            <text x="456" y="242" text-anchor="end">Velocidad (% de la aeróbica máxima)</text>
+            <text class="tc-note" x="50" y="262">Datos de Cerezuela-Espejo et al., 2018 (22 corredores)</text>
+          </svg>
+        </figure>
+        <div class="term-body">
+          <p>Intensidad a la que cambia tu forma de respirar durante una prueba de esfuerzo progresiva; se mide con un analizador de gases. Hay dos. En el primero, la ventilación empieza a subir más deprisa que el oxígeno que consumes. En el segundo sube también más deprisa que el CO2 que expulsas, porque respirando ya no compensas la acidez. En 22 corredores entrenados, el primero coincidió con el <a href="#umbral-de-lactato">umbral de lactato</a> y el segundo con el punto en que el lactato ya había subido 3 mmol/L; el <a href="#maximo-estado-estable">máximo estado estable de lactato</a> quedó entre los dos.</p>
+          <p class="term-meta">Fuente: <a href="https://pubmed.ncbi.nlm.nih.gov/30319439/">Cerezuela-Espejo et al., 2018</a> · Pilar: <a href="aprende.html#energia">Energía y motor</a></p>
         </div>
       </article>
       <article class="term" id="vo2-max">
