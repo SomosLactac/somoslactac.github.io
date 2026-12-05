@@ -26,18 +26,24 @@
   <link rel="stylesheet" href="styles.css?v=20261203c">
   <script>
     document.documentElement.classList.add("js");
-    // Intro de carga: solo la primera vez en cada pestaña y nunca con «reducir movimiento»
+    // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
+    // tras 30 min sin usarla. Con «reducir movimiento», la versión quieta (sin movimiento, solo se funde).
     try {
-      if (!sessionStorage.getItem("lac-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("lac-intro");
-        setTimeout(function () { document.documentElement.classList.remove("lac-intro"); }, 4500);
-      }
+      (function (r) {
+        var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, ver;
+        if (app) { ver = Date.now() - (+localStorage.getItem("lac-intro-t") || 0) > 18e5; localStorage.setItem("lac-intro-t", String(Date.now())); }
+        else ver = !sessionStorage.getItem("lac-intro");
+        if (!ver) return;
+        r.classList.add("lac-intro");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("lac-intro-quieto");
+        setTimeout(function () { r.classList.remove("lac-intro", "lac-intro-quieto"); }, 4500);
+      })(document.documentElement);
     } catch (e) {}
     setTimeout(function () {
       if (!(window.__BRAND__ && window.__BRAND__.booted)) document.documentElement.classList.remove("js");
     }, 4000);
   </script>
-  <script defer src="intro.js?v=20261203a"></script>
+  <script defer src="intro.js?v=20261205a"></script>
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
@@ -220,7 +226,7 @@
       <p class="footer-tagline">Entiende, aplica, progresa.</p>
       <p class="footer-ig"><a href="https://www.instagram.com/lactac.es/">Instagram: @lactac.es</a> · <a href="https://www.tiktok.com/@somos.lactac">TikTok: @somos.lactac</a></p>
       <p>Contenido general y divulgativo. Si tienes una lesión o necesitas una dieta, consulta con un profesional.</p>
-      <p class="footer-updated">Última actualización: 3 de diciembre de 2026.</p>
+      <p class="footer-updated">Última actualización: 5 de diciembre de 2026.</p>
       <p class="footer-credits">
         <a href="aviso-legal.html">Aviso legal</a>
         <a href="privacidad.html">Privacidad y cookies</a>
