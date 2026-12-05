@@ -362,6 +362,8 @@ h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.14; letter-spacin
 .tool .ficha-block p + p { margin-top: 10px; }
 .tool .fuentes { padding-top: 4px; }
 .tool .fuentes ul { font-size: .85em; }
+.tool-mas p { font-size: .92em; margin: 6px 0 12px; max-width: 72em; }
+.tool-mas p:last-child { margin-bottom: 8px; }
 .tools-note { margin-top: 18px; font-family: var(--mono); font-size: .8em; color: var(--gray); }
 
 /* Glosario */
