@@ -361,6 +361,13 @@
     $$("video[data-autoplay]").forEach(function (v) { v.preload = "auto"; io.observe(v); });
   }
 
+  // Vídeos con sonido (videos.html, Inicio, Sobre Lactac): al darle a uno, se paran los demás.
+  document.addEventListener("play", function (e) {
+    var v = e.target;
+    if (!v || v.tagName !== "VIDEO" || !v.controls) return;
+    $$("video[controls]").forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+  }, true);
+
   // Glosario en tarjetas que giran: delante el término (con su foto o gráfica y su pilar), detrás la definición.
   // Si llegas con un enlace (glosario.html#1rm o #termino dentro de la página), esa tarjeta sale ya girada.
   // Sin JavaScript, el glosario se ve como una lista normal.
@@ -611,7 +618,7 @@
      Índice de la web (buscador, definiciones del glosario y «Sigue por aquí»)
      Se monta leyendo las propias páginas la primera vez que hace falta: así nunca se queda viejo.
      ============================================================= */
-  var PAGINAS = ["glosario.html", "estudios.html", "aprende.html", "por-deporte.html", "herramientas.html"];
+  var PAGINAS = ["glosario.html", "estudios.html", "aprende.html", "por-deporte.html", "herramientas.html", "videos.html"];
   var indiceP = null;
   var limpio = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var norm = function (s) { return limpio(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
@@ -643,6 +650,11 @@
           var h = $("h3", f);
           if (!h || !f.id) return;
           items.push({ tipo: pag === "por-deporte.html" ? "Por deporte" : "Ficha", titulo: limpio(h.textContent), texto: limpio($(".ficha-text", f) ? $(".ficha-text", f).textContent : f.textContent).slice(0, 900), url: pag + "#" + f.id });
+        });
+        $$("article.vid", doc).forEach(function (v) {
+          var h = $("h2", v);
+          if (!h || !v.id) return;
+          items.push({ tipo: "Vídeo", titulo: limpio(h.textContent), texto: limpio(v.textContent).slice(0, 900), url: pag + "#" + v.id });
         });
         $$("article.tool", doc).forEach(function (t) {
           var h = $("h2", t);

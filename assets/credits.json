@@ -193,5 +193,62 @@
       "edicion": "Fragmento de 8 s (del segundo 1 al 9), sin sonido, a 960 px"
     }
   ],
-  "propias": []
+  "propias": [
+    {
+      "archivo": "assets/video/08-tutorial-simulador.mp4, assets/video/08-tutorial-simulador.webp",
+      "titulo": "Tutorial del simulador de ejercicios",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Rodrigo)",
+      "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/09-marca.mp4, assets/video/09-marca.webp",
+      "titulo": "Qué es Lactac",
+      "donde": "Inicio, Sobre Lactac y Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Rodrigo)",
+      "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/01-cafeina.mp4, assets/video/01-cafeina.webp",
+      "titulo": "Reel «¿El café antes de entrenar ayuda?»",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Mateo)",
+      "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/02-mismo-peso.mp4, assets/video/02-mismo-peso.webp",
+      "titulo": "Reel «¿8 semanas con el mismo peso?»",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Mateo)",
+      "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/03-agujetas.mp4, assets/video/03-agujetas.webp",
+      "titulo": "Reel «¿Estirar quita las agujetas?»",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Mateo)",
+      "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/04-reps-80.mp4, assets/video/04-reps-80.webp",
+      "titulo": "Reel «¿Cuántas repeticiones haces al 80 %?»",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Mateo)",
+      "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/05-fc-max.mp4, assets/video/05-fc-max.webp",
+      "titulo": "Reel «¿220 menos tu edad?»",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Mateo)",
+      "licencia": "Propia de Lactac"
+    }
+  ]
 }

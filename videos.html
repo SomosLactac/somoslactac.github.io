@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeos: Lactac</title>
+  <meta name="description" content="Vídeos de Lactac: el tutorial del simulador de ejercicios, qué es Lactac y los reels publicados, con su texto y su fuente.">
+  <link rel="canonical" href="https://somoslactac.github.io/videos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lactac">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Vídeos: Lactac">
+  <meta property="og:description" content="Vídeos de Lactac: el tutorial del simulador de ejercicios, qué es Lactac y los reels publicados, con su texto y su fuente.">
+  <meta property="og:url" content="https://somoslactac.github.io/videos.html">
+  <meta property="og:image" content="https://somoslactac.github.io/assets/og-lactac.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lactac: entiende, aplica, progresa. Fisiología del rendimiento explicada con evidencia.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261205v">
+  <script>
+    document.documentElement.classList.add("js");
+    // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
+    // tras 30 min sin usarla. Con «reducir movimiento», la versión quieta (sin movimiento, solo se funde).
+    try {
+      (function (r) {
+        var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, ver;
+        if (app) { ver = Date.now() - (+localStorage.getItem("lac-intro-t") || 0) > 18e5; localStorage.setItem("lac-intro-t", String(Date.now())); }
+        else ver = !sessionStorage.getItem("lac-intro");
+        if (!ver) return;
+        r.classList.add("lac-intro");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("lac-intro-quieto");
+        setTimeout(function () { r.classList.remove("lac-intro", "lac-intro-quieto"); }, 4500);
+      })(document.documentElement);
+    } catch (e) {}
+    setTimeout(function () {
+      if (!(window.__BRAND__ && window.__BRAND__.booted)) document.documentElement.classList.remove("js");
+    }, 4000);
+  </script>
+  <script defer src="intro.js?v=20261205a"></script>
+  <script defer src="lib/gsap.min.js?v=20261105"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
+  <script defer src="lib/manifest.js?v=20261107"></script>
+  <script defer src="main.js?v=20261205v"></script>
+  <script defer src="lac.js?v=20261203b"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "VideoObject",
+   "name": "Cómo se usa el simulador de ejercicios",
+   "description": "Qué hace cada control, qué significan las barras de trabajo de cada articulación y qué no dice el modelo.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/08-tutorial-simulador.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/08-tutorial-simulador.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT60S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#tutorial-simulador"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Qué es Lactac",
+   "description": "Lactac en 16 segundos: los cuatro pilares y dónde encontrarlo todo.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/09-marca.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/09-marca.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT16S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#que-es-lactac"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "¿El café antes de entrenar ayuda?",
+   "description": "Lo que dice una revisión de 21 metaanálisis sobre la cafeína: si funciona, cuánta tomar y cuándo.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/01-cafeina.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/01-cafeina.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT50S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#reel-cafeina"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "¿8 semanas con el mismo peso?",
+   "description": "Un estudio con 55 mujeres: cuánto crece el músculo si no subes el peso, y cuándo subirlo.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/02-mismo-peso.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/02-mismo-peso.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT46S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#reel-mismo-peso"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "¿Estirar quita las agujetas?",
+   "description": "Qué las alivia según un metaanálisis de 99 estudios, y qué no.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/03-agujetas.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/03-agujetas.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT47S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#reel-agujetas"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "¿Cuántas repeticiones haces al 80 %?",
+   "description": "Por qué las repeticiones al 80 % de tu máximo dependen del ejercicio.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/04-reps-80.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/04-reps-80.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT45S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#reel-reps-80"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "¿220 menos tu edad?",
+   "description": "La fórmula de la frecuencia cardíaca máxima, su error y por qué las zonas por porcentaje no son exactas.",
+   "thumbnailUrl": "https://somoslactac.github.io/assets/video/05-fc-max.webp",
+   "contentUrl": "https://somoslactac.github.io/assets/video/05-fc-max.mp4",
+   "uploadDate": "2026-12-05",
+   "duration": "PT50S",
+   "inLanguage": "es",
+   "embedUrl": "https://somoslactac.github.io/videos.html#reel-fc-max"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <a class="brand" href="index.html" aria-label="Lactac, ir al inicio">
+      <img src="assets/logo/lactac-logo-transparente-para-fondo-oscuro.svg" width="5801" height="2433" alt="">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menú</button>
+    <nav class="nav-links" id="menu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="novedades.html">Novedades</a>
+      <a href="aprende.html">Aprende</a>
+      <a href="por-deporte.html">Por deporte</a>
+      <a href="estudios.html">Estudios</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="herramientas.html">Herramientas</a>
+      <a href="videos.html" aria-current="page">Vídeos</a>
+      <a href="sobre.html">Sobre Lactac</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="page-head wrap">
+      <h1 class="page-title">Vídeos</h1>
+      <p class="page-intro">Vídeos cortos para entender y usar Lactac. Empieza por el tutorial del simulador. Cada vídeo enlaza a su ficha o herramienta, con las fuentes.</p>
+      <svg class="chart page-curve" data-chart="load" viewBox="0 0 1000 120" aria-hidden="true" focusable="false">
+        <line class="axis" x1="0" y1="112" x2="1000" y2="112"/>
+        <path class="draw curve" pathLength="1" d="M0 104 C 260 102, 480 100, 620 92 C 740 84, 820 60, 880 36 S 960 10, 995 6"/>
+      </svg>
+      <button class="lac lac-page" type="button" data-lac="presenta" data-lac-on="chart:930,112" data-lac-cycle="presenta,pulgar,celebra,piensa,corre,curl,presenta" aria-label="Lac, la mascota de Lactac. Púlsalo para que cambie de gesto."></button>
+    </section>
+
+    <section class="vids wrap" aria-label="Vídeos de Lactac">
+      <div class="vid-grid">
+        <article class="vid" id="tutorial-simulador">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/08-tutorial-simulador.webp" aria-label="Vídeo: Cómo se usa el simulador de ejercicios">
+            <source src="assets/video/08-tutorial-simulador.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Tutorial · 1:00</p>
+            <h2>Cómo se usa el simulador de ejercicios</h2>
+            <p>Qué hace cada control, qué significan las barras de trabajo de cada articulación y qué <strong>no</strong> dice el modelo.</p>
+            <p><a class="vid-link" href="herramientas.html#simulador">Abrir el simulador →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>Así se usa el simulador de ejercicios de Lactac. Te enseña, visto de lado, qué hace tu cuerpo en cada ejercicio. Primero, elige el ejercicio: sentadilla, peso muerto, buenos días o hip thrust. Para bajar, arrastra el muñeco por la cadera, o pulsa Repetición. El punto lima es tu centro de gravedad: cae siempre encima del pie. Mueve la cadera atrás o las rodillas adelante, y mira cómo cambia el tronco. Abajo, las barras dicen cuánto trabaja cada articulación. Es el momento: el peso que hay encima por su distancia a la articulación. Cambia dónde va la barra: con la barra baja, el tronco se inclina más. Con el tobillo limitado, las rodillas no avanzan y el tronco se tumba. Y con la cuña bajo el talón, el tronco vuelve a ir más vertical. Con un fémur más largo, la cadera va más atrás y trabaja más. Y con Comparar, fijas una postura y la ves junto a la nueva. Ojo: es un modelo quieto, visto de lado y con supuestos. No mide tu cuerpo ni la velocidad: sirve para entender las fuerzas. Pruébalo gratis en la web de Lactac, en Herramientas.</p>
+            </details>
+          </div>
+        </article>
+        <article class="vid" id="que-es-lactac">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/09-marca.webp" aria-label="Vídeo: Qué es Lactac">
+            <source src="assets/video/09-marca.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Lactac · 0:16</p>
+            <h2>Qué es Lactac</h2>
+            <p>Lactac en 16 segundos: los cuatro pilares y dónde encontrarlo todo.</p>
+            <p><a class="vid-link" href="aprende.html">Ver los cuatro pilares →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>Esto es Lactac: fisiología del rendimiento para amateurs exigentes. Cuatro pilares: energía, adaptación, fatiga y combustible. Todo explicado con estudios y con herramientas gratis. Entra en somos lactac punto github punto io.</p>
+            </details>
+          </div>
+        </article>
+        <article class="vid" id="reel-cafeina">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/01-cafeina.webp" aria-label="Vídeo: ¿El café antes de entrenar ayuda?">
+            <source src="assets/video/01-cafeina.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Reel · Combustible · 0:50</p>
+            <h2>¿El café antes de entrenar ayuda?</h2>
+            <p>Lo que dice una revisión de 21 metaanálisis sobre la cafeína: si funciona, cuánta tomar y cuándo.</p>
+            <p><a class="vid-link" href="aprende.html#cafeina">Leer la ficha →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>Te tomas un café antes de entrenar. ¿Te ayuda… o es costumbre? Una revisión de 21 metaanálisis lo tiene claro: funciona. Aguantas más, levantas más y saltas más alto. Y donde más se nota es en la resistencia. Pero hay un detalle que casi nadie cuenta. En los estudios, casi siempre se toma en cápsulas, con la dosis exacta. Pero en un café, la cafeína cambia mucho según el café y cómo lo prepares. ¿Cuánta? Entre 3 y 6 mg por kilo, una hora antes. Para 70 kilos, son unos 200 mg: el tope por toma de la EFSA. ¿Y si tomas muchísima? No hace falta, y da más efectos secundarios. Y si entrenas por la tarde, te puede costar el sueño. Pruébala en un entreno, nunca por primera vez en una competición. Guárdalo, y únete a la comunidad de Lactac: el enlace, en la bio.</p>
+            </details>
+          </div>
+        </article>
+        <article class="vid" id="reel-mismo-peso">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/02-mismo-peso.webp" aria-label="Vídeo: ¿8 semanas con el mismo peso?">
+            <source src="assets/video/02-mismo-peso.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Reel · Adaptación · 0:46</p>
+            <h2>¿8 semanas con el mismo peso?</h2>
+            <p>Un estudio con 55 mujeres: cuánto crece el músculo si no subes el peso, y cuándo subirlo.</p>
+            <p><a class="vid-link" href="aprende.html#mismo-peso">Leer la ficha →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>¿Qué le pasa a tu músculo si entrenas 8 semanas con el mismo peso? Un estudio lo probó con 55 mujeres que no entrenaban. Entrenaron el tríceps, y cada brazo seguía un plan distinto. En 8 semanas: sin entrenar, creció un 1,8 %. Con el mismo peso, un 11,6 %. Y subiendo el peso, un 22,9 %. Subiendo el peso, creció casi el doble. Pero subir peso no es la única forma de progresar. En gente que ya entrenaba, sumar repeticiones dio un resultado parecido. ¿Cómo aplicarlo? Si te sobran una o dos repeticiones de las que buscas… …sube el peso entre un 2 y un 10 %. Eso sí: es un solo estudio, en principiantes y en el tríceps. Comenta PESO y te mando la ficha de la web de Lactac.</p>
+            </details>
+          </div>
+        </article>
+        <article class="vid" id="reel-agujetas">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/03-agujetas.webp" aria-label="Vídeo: ¿Estirar quita las agujetas?">
+            <source src="assets/video/03-agujetas.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Reel · Fatiga · 0:47</p>
+            <h2>¿Estirar quita las agujetas?</h2>
+            <p>Qué las alivia según un metaanálisis de 99 estudios, y qué no.</p>
+            <p><a class="vid-link" href="aprende.html#agujetas">Leer la ficha →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>¿Estirar te quita las agujetas? Salen sobre todo al estrenar un ejercicio o al volver tras un parón. Y más cuando el músculo frena el peso: la fase excéntrica. Un metaanálisis de 99 estudios comparó qué las alivia. El masaje fue lo que más las redujo. Después, la recuperación activa y la ropa de compresión. El frío y el agua fría también ayudaron, pero menos. ¿Y estirar? No las reduce. Una revisión Cochrane de 12 estudios llega a lo mismo. La buena noticia: tras la primera sesión, el músculo queda protegido. Con la misma carga, la vez siguiente tendrás menos agujetas. Ojo: en casi ningún estudio se pudo ocultar qué técnica recibían. Parte puede ser placebo. Comenta AGUJETAS y te mando la ficha de la web de Lactac.</p>
+            </details>
+          </div>
+        </article>
+        <article class="vid" id="reel-reps-80">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/04-reps-80.webp" aria-label="Vídeo: ¿Cuántas repeticiones haces al 80 %?">
+            <source src="assets/video/04-reps-80.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Reel · Adaptación · 0:45</p>
+            <h2>¿Cuántas repeticiones haces al 80 %?</h2>
+            <p>Por qué las repeticiones al 80 % de tu máximo dependen del ejercicio.</p>
+            <p><a class="vid-link" href="herramientas.html#1rm">Abrir la calculadora de 1RM →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>Reto: al 80 % de tu máximo, ¿cuántas repeticiones haces? Muchas tablas dan el mismo número para cualquier ejercicio. Pero un metaanálisis con 7289 personas vio que depende del ejercicio. En prensa de piernas, al 80 % salen unas 13. En press de banca, unas 9. Cuatro repeticiones de diferencia con el mismo porcentaje. ¿Por qué importa? Si estimas tu 1RM con la tabla equivocada… …puedes pasarte o quedarte corto con el peso. Cómo aplicarlo: usa la tabla de tu ejercicio. Y si puedes, haz la prueba con 5 repeticiones: en un estudio, fueron las que mejor lo predijeron. Eso sí: son medias de grupo. Tu número puede ser otro. Comenta 1RM y te mando la calculadora de la web de Lactac.</p>
+            </details>
+          </div>
+        </article>
+        <article class="vid" id="reel-fc-max">
+          <video controls playsinline preload="none" width="720" height="1280" poster="assets/video/05-fc-max.webp" aria-label="Vídeo: ¿220 menos tu edad?">
+            <source src="assets/video/05-fc-max.mp4" type="video/mp4">
+          </video>
+          <div class="vid-body">
+            <p class="vid-meta">Reel · Energía · 0:50</p>
+            <h2>¿220 menos tu edad?</h2>
+            <p>La fórmula de la frecuencia cardíaca máxima, su error y por qué las zonas por porcentaje no son exactas.</p>
+            <p><a class="vid-link" href="herramientas.html#zonas">Abrir las zonas →</a></p>
+            <details class="vid-texto">
+              <summary>Texto del vídeo</summary>
+              <p>¿Calculas tu frecuencia máxima con 220 menos tu edad? Es la más famosa… y en personas mayores se queda corta. Un metaanálisis con más de 18 000 personas propuso otra: 208 menos 0,7 por tu edad. Con 60 años, la clásica da 160. La nueva, 166. Pero las dos son medias de grupo: el error típico es de unos 11 latidos. Si te haces una prueba de esfuerzo, usa ese valor. Y aquí viene el giro: las zonas por porcentaje tampoco son exactas. En 100 personas, el umbral de lactato salió entre el 60 y el 90 % de su frecuencia máxima. Dos personas en la misma zona pueden ir a esfuerzos muy distintos. Tómalo como guía para empezar. Para afinar, zonas basadas en tus umbrales medidos. Comenta ZONAS y te mando la calculadora de la web de Lactac.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+      <p class="vid-nota">Hechos por Lactac con animación por código. La voz es sintética, generada con IA (ElevenLabs). Los reels se publicaron en <a href="https://www.instagram.com/lactac.es/">Instagram</a> y <a href="https://www.tiktok.com/@somos.lactac">TikTok</a>; por eso terminan pidiendo un comentario. Contenido divulgativo: no sustituye a un profesional.</p>
+    </section>
+    <div class="page-end"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <img class="footer-logo" src="assets/logo/lactac-logo-transparente-para-fondo-oscuro.svg" width="5801" height="2433" alt="Lactac" loading="lazy">
+      <p class="footer-tagline">Entiende, aplica, progresa.</p>
+      <p class="footer-ig"><a href="https://www.instagram.com/lactac.es/">Instagram: @lactac.es</a> · <a href="https://www.tiktok.com/@somos.lactac">TikTok: @somos.lactac</a></p>
+      <p>Contenido general y divulgativo. Si tienes una lesión o necesitas una dieta, consulta con un profesional.</p>
+      <p class="footer-updated">Última actualización: 5 de diciembre de 2026.</p>
+      <p class="footer-credits">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad y cookies</a>
+        <a href="creditos.html">Créditos fotográficos</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
