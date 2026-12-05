@@ -837,8 +837,8 @@
   };
   var FICHA_HERRAMIENTAS = {
     "vo2-max-todo": ["zonas"], "mismo-peso": ["cuanto-subir", "1rm"], "ritmo-running": ["zonas", "fc-max"],
-    "progresar-fuerza": ["1rm", "cuanto-subir", "simulador"], "hyrox": ["zonas"], "balonmano-partido": ["zonas"],
-    "balonmano-lanzamiento": ["1rm"]
+    "progresar-fuerza": ["1rm", "cuanto-subir", "simulador"], "tiempo-hyrox": ["zonas"], "partido-balonmano": ["zonas"],
+    "lanzamiento-balonmano": ["1rm"]
   };
   function initSigue() {
     var fichas = $$("main article.ficha").filter(function (f) { return f.id && !f.classList.contains("study-featured") && $(".ficha-text", f); });
