@@ -24,6 +24,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open ? "Cerrar" : "Menú";
     };
+    $$(".nav-links a", nav).forEach(function (a, i) { a.style.setProperty("--i", i); });
     toggle.addEventListener("click", function () { set(!nav.classList.contains("is-open")); });
     $$(".nav-links a", nav).forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
   }
@@ -214,27 +215,112 @@
         lacDijo = true;
       }, 700);
     };
+    // Lo que escribes se guarda solo en este navegador (localStorage «lac-calc»), para no repetirlo.
+    // Un enlace puede traer los datos dentro: herramientas.html?zonas-edad=30#zonas (id del campo)
+    // o ?edad=30 (nombre del campo, rellena todas las calculadoras que lo tengan).
+    var GUARDA = "lac-calc";
+    var guardado = {};
+    try { guardado = JSON.parse(localStorage.getItem(GUARDA) || "{}") || {}; } catch (_) {}
+    var params = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { params[k] = v; }); } catch (_) {}
+    var forms = {};
+    var guarda = function () {
+      var datos = {};
+      $$("[data-tool] [name]").forEach(function (el) { if (el.id && el.value !== "") datos[el.id] = el.value; });
+      try { localStorage.setItem(GUARDA, JSON.stringify(datos)); } catch (_) {}
+    };
+    var enlace = function (form) {
+      var art = form.closest("article"), q = [];
+      $$("[name]", form).forEach(function (el) { if (el.id && el.value !== "") q.push(encodeURIComponent(el.id) + "=" + encodeURIComponent(el.value)); });
+      return location.origin + location.pathname + (q.length ? "?" + q.join("&") : "") + (art && art.id ? "#" + art.id : "");
+    };
+    // Pasa un dato de una calculadora a otra, la calcula y lleva a ella
+    var pasa = function (tool, valores) {
+      var f = forms[tool];
+      if (!f) return;
+      Object.keys(valores).forEach(function (k) { if (f.form.elements[k]) f.form.elements[k].value = valores[k]; });
+      f.run();
+      guarda();
+      var art = f.form.closest("article");
+      art.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      art.classList.remove("is-flash"); void art.offsetWidth; art.classList.add("is-flash");
+      var foco = f.form.querySelector("input");
+      if (foco) setTimeout(function () { foco.focus({ preventScroll: true }); }, reduced ? 0 : 600);
+    };
+    var CONEXIONES = {
+      fcmax: function (form) {
+        var e = num(form, "edad");
+        return { texto: "Ver mis zonas con " + fmt(e, 0) + " años →", hace: function () { pasa("zonas", { fcmax: "", edad: form.elements.edad.value }); } };
+      },
+      "1rm": function (form) {
+        var p = num(form, "peso");
+        return { texto: "Cuánto subir desde " + fmt(p, 1) + " kg →", hace: function () { pasa("subir", { peso: form.elements.peso.value }); } };
+      }
+    };
     $$("[data-tool]").forEach(function (form) {
-      var fn = calc[form.getAttribute("data-tool")];
+      var tool = form.getAttribute("data-tool");
+      var fn = calc[tool];
       var out = form.parentNode.querySelector(".tool-result");
       if (!fn || !out) return;
       var lastOk = "";
+      // Botones bajo el resultado: compartirlo y pasarlo a otra calculadora
+      var acc = document.createElement("div");
+      acc.className = "tool-actions";
+      acc.hidden = true;
+      var bShare = boton("Compartir resultado", "mini-share");
+      var bPasa = CONEXIONES[tool] ? boton("", "mini-go") : null;
+      if (bPasa) acc.appendChild(bPasa);
+      acc.appendChild(bShare);
+      out.parentNode.insertBefore(acc, out.nextSibling);
+      bShare.addEventListener("click", function () {
+        var h = form.closest("article").querySelector("h2");
+        var r = out.querySelector("strong");
+        compartir(bShare, { title: (h ? h.textContent : "Lactac") + " · Lactac", text: (h ? h.textContent + ": " : "") + (r ? r.textContent : ""), url: enlace(form) });
+      });
       var run = function () {
         var res = fn(form);
         out.innerHTML = res[1];
         out.classList.toggle("is-error", res[0] === false);
+        acc.hidden = res[0] !== true;
         if (res[0] === true) {
           countUp(out);
+          if (bPasa) { var c = CONEXIONES[tool](form); bPasa.textContent = c.texto; bPasa.onclick = c.hace; }
           if (res[1] !== lastOk) { lastOk = res[1]; lacReacts(); }
         } else {
           cancelAnimationFrame(out._raf);
           out.removeAttribute("aria-busy");
         }
       };
-      form.addEventListener("input", run);
-      form.addEventListener("change", run);
+      forms[tool] = { form: form, run: run };
+      // Primero lo guardado; encima, lo que traiga el enlace
+      var lleno = false;
+      $$("[name]", form).forEach(function (el) {
+        var v = el.id && params[el.id] != null ? params[el.id] : params[el.name] != null ? params[el.name] : el.id ? guardado[el.id] : null;
+        if (v == null) return;
+        if (el.tagName === "SELECT" && !$$("option", el).some(function (o) { return o.value === v; })) return;
+        el.value = String(v).slice(0, 12);
+        lleno = true;
+      });
+      if (lleno) run();
+      form.addEventListener("input", function () { run(); guarda(); });
+      form.addEventListener("change", function () { run(); guarda(); });
       form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
     });
+    if (Object.keys(params).length) guarda();
+    // «Borrar mis datos»: vacía las calculadoras y lo guardado
+    var nota = $("[data-tools-note]");
+    if (nota && Object.keys(forms).length) {
+      var borra = boton("Borrar mis datos", "mini-link");
+      borra.addEventListener("click", function () {
+        try { localStorage.removeItem(GUARDA); } catch (_) {}
+        Object.keys(forms).forEach(function (k) { forms[k].form.reset(); forms[k].run(); });
+        borra.textContent = "Borrados";
+        lacDice("encoge", "Borrado. Empezamos de cero.");
+        setTimeout(function () { borra.textContent = "Borrar mis datos"; }, 2000);
+      });
+      nota.appendChild(document.createTextNode(" "));
+      nota.appendChild(borra);
+    }
   }
 
   // Formularios de mensajes (Contacto y Glosario): se envían a Google Forms sin salir de la página.
@@ -521,6 +607,320 @@
     });
   }
 
+  /* =============================================================
+     Índice de la web (buscador, definiciones del glosario y «Sigue por aquí»)
+     Se monta leyendo las propias páginas la primera vez que hace falta: así nunca se queda viejo.
+     ============================================================= */
+  var PAGINAS = ["glosario.html", "estudios.html", "aprende.html", "por-deporte.html", "herramientas.html"];
+  var indiceP = null;
+  var limpio = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
+  var norm = function (s) { return limpio(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  function cargaIndice() {
+    if (indiceP) return indiceP;
+    indiceP = Promise.all(PAGINAS.map(function (p) {
+      return fetch("/" + p).then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (html) { return [p, html ? new DOMParser().parseFromString(html, "text/html") : null]; })
+        .catch(function () { return [p, null]; });
+    })).then(function (docs) {
+      var items = [], terms = {}, studies = {};
+      docs.forEach(function (d) {
+        var pag = d[0], doc = d[1];
+        if (!doc) return;
+        $$("article.term", doc).forEach(function (t) {
+          var h = $("h2", t), def = $$(".term-body p:not(.term-meta)", t).map(function (p) { return limpio(p.textContent); }).join(" ");
+          if (!h) return;
+          terms[t.id] = { nombre: limpio(h.textContent), def: def };
+          items.push({ tipo: "Glosario", titulo: limpio(h.textContent), texto: def, url: pag + "#" + t.id });
+        });
+        $$("article.study, article.study-featured", doc).forEach(function (s) {
+          var h = $("h3", s), meta = $(".ficha-meta", s);
+          if (!h || !s.id) return;
+          var fuente = $$(".ficha-block", s).pop();
+          studies[s.id] = { titulo: limpio(h.textContent), cita: fuente ? limpio(fuente.textContent).replace(/^Fuente\s*/, "") : "", usos: $$(".study-uses a", s).map(function (a) { return a.getAttribute("href"); }) };
+          items.push({ tipo: "Estudio", titulo: limpio(h.textContent), texto: (meta ? limpio(meta.textContent) + " · " : "") + limpio(s.textContent).slice(0, 600), url: pag + "#" + s.id });
+        });
+        if (pag !== "estudios.html") $$("article.ficha", doc).forEach(function (f) {
+          var h = $("h3", f);
+          if (!h || !f.id) return;
+          items.push({ tipo: pag === "por-deporte.html" ? "Por deporte" : "Ficha", titulo: limpio(h.textContent), texto: limpio($(".ficha-text", f) ? $(".ficha-text", f).textContent : f.textContent).slice(0, 900), url: pag + "#" + f.id });
+        });
+        $$("article.tool", doc).forEach(function (t) {
+          var h = $("h2", t);
+          if (!h || !t.id) return;
+          items.push({ tipo: "Herramienta", titulo: limpio(h.textContent), texto: limpio(($("p", t) || t).textContent), url: pag + "#" + t.id });
+        });
+      });
+      items.forEach(function (it) { it.nt = norm(it.titulo); it.nx = norm(it.texto); });
+      return { items: items, terms: terms, studies: studies };
+    });
+    return indiceP;
+  }
+  // Rutas absolutas: así valen también desde 404.html, que GitHub sirve en cualquier dirección
+  var ruta = function (u) { return "/" + u; };
+
+  /* ---------- a) Buscador: botón de lupa en el menú y Ctrl+K (o «/») ---------- */
+  function initSearch() {
+    var nav = $("[data-nav]");
+    if (!nav || !window.fetch || !window.DOMParser) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-search";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Buscar</span><kbd>Ctrl K</kbd>';
+    btn.setAttribute("aria-label", "Buscar en Lactac (Ctrl + K)");
+    var toggle = $("[data-menu-toggle]", nav);
+    nav.insertBefore(btn, toggle || null);
+
+    var dlg = document.createElement("dialog");
+    dlg.className = "search";
+    dlg.setAttribute("aria-label", "Buscar en Lactac");
+    dlg.innerHTML = '<form class="search-box" method="dialog" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+      '<input type="search" name="q" placeholder="Busca un término, un estudio o una ficha" autocomplete="off" spellcheck="false" aria-label="Qué buscas" aria-controls="search-res" aria-autocomplete="list">' +
+      '<button type="button" class="search-close" aria-label="Cerrar">Esc</button></form>' +
+      '<p class="search-hint" aria-live="polite"></p><ul class="search-res" id="search-res" role="listbox" aria-label="Resultados"></ul>';
+    document.body.appendChild(dlg);
+    var input = $("input", dlg), list = $(".search-res", dlg), hint = $(".search-hint", dlg), sel = -1, res = [];
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var trozo = function (it, q) {
+      var i = it.nx.indexOf(q.split(" ")[0]);
+      if (i < 0) return it.texto.slice(0, 120) + (it.texto.length > 120 ? "…" : "");
+      var a = Math.max(0, i - 50);
+      return (a ? "…" : "") + it.texto.slice(a, a + 140) + "…";
+    };
+    var PESO = { Herramienta: 3, Glosario: 2, Ficha: 2, "Por deporte": 2, Estudio: 0 };
+    function busca() {
+      var q = norm(input.value);
+      sel = -1;
+      if (!q) { list.innerHTML = ""; hint.textContent = "Escribe para buscar en el glosario, los estudios, las fichas y las herramientas."; return; }
+      cargaIndice().then(function (ix) {
+        var palabras = q.split(" ");
+        res = ix.items.map(function (it) {
+          if (!palabras.every(function (w) { return it.nt.indexOf(w) > -1 || it.nx.indexOf(w) > -1; })) return null;
+          var s = PESO[it.tipo] || 0;
+          if (it.nt === q) s += 40; else if (it.nt.indexOf(q) === 0) s += 25; else if (it.nt.indexOf(q) > -1) s += 15;
+          palabras.forEach(function (w) { if (it.nt.indexOf(w) > -1) s += 5; });
+          return { it: it, s: s };
+        }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 12).map(function (r) { return r.it; });
+        list.innerHTML = res.map(function (it, i) {
+          return '<li role="option" id="sr-' + i + '" aria-selected="false"><a href="' + esc(ruta(it.url)) + '"><span class="search-tipo">' + esc(it.tipo) + '</span><strong>' + esc(it.titulo) + '</strong><span class="search-txt">' + esc(trozo(it, q)) + '</span></a></li>';
+        }).join("");
+        hint.textContent = res.length ? res.length + (res.length === 1 ? " resultado" : " resultados") : "No hay nada con «" + input.value.trim() + "». Prueba con otra palabra.";
+      });
+    }
+    function marca(i) {
+      var lis = $$("li", list);
+      if (!lis.length) return;
+      sel = (i + lis.length) % lis.length;
+      lis.forEach(function (li, k) { li.setAttribute("aria-selected", String(k === sel)); });
+      input.setAttribute("aria-activedescendant", "sr-" + sel);
+      lis[sel].scrollIntoView({ block: "nearest" });
+    }
+    function abre() {
+      if (dlg.open) return;
+      cargaIndice();
+      dlg.showModal();
+      input.select();
+      busca();
+    }
+    btn.addEventListener("click", abre);
+    $$("[data-open-search]").forEach(function (b) { b.addEventListener("click", abre); });
+    $(".search-close", dlg).addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    // Al ir a un resultado de la misma página, se cierra el buscador
+    list.addEventListener("click", function (e) { if (e.target.closest("a")) dlg.close(); });
+    input.addEventListener("input", busca);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); marca(sel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); marca(sel - 1); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        var a = $$("li a", list)[sel < 0 ? 0 : sel];
+        if (a) { dlg.close(); location.href = a.href; }
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      var escribiendo = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
+      if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); abre(); }
+      else if (e.key === "/" && !escribiendo && !dlg.open) { e.preventDefault(); abre(); }
+    });
+  }
+
+  /* ---------- e) Compartir: navigator.share y, si no hay, copiar el enlace ---------- */
+  function boton(texto, clase) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mini-btn" + (clase ? " " + clase : ""); b.textContent = texto;
+    return b;
+  }
+  function compartir(b, datos) {
+    var orig = b.textContent;
+    var aviso = function (t) { b.textContent = t; setTimeout(function () { b.textContent = orig; }, 2200); };
+    if (navigator.share) {
+      navigator.share(datos).catch(function () {});
+      return;
+    }
+    var copia = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(datos.url) : Promise.reject();
+    copia.then(function () { aviso("Enlace copiado"); lacDice("pulgar", "¡Enlace copiado!"); }, function () { window.prompt("Copia el enlace:", datos.url); });
+  }
+  function lacDice(pose, frase) { if (window.LAC && window.LAC.reacciona) window.LAC.reacciona(pose, frase); }
+
+  /* ---------- c) Definición del glosario al pasar el ratón (o al tocar en el móvil) ---------- */
+  function initGlossaryTips() {
+    var enlaces = $$('main a[href^="glosario.html#"]');
+    if (!enlaces.length || !/aprende|por-deporte|herramientas/.test(location.pathname) || !window.fetch) return;
+    var tip = document.createElement("div");
+    tip.className = "gl-tip";
+    tip.id = "gl-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.hidden = true;
+    document.body.appendChild(tip);
+    var actual = null, timer = 0, raton = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    function coloca(a) {
+      var r = a.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 24);
+      tip.style.width = w + "px";
+      var x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+      tip.style.left = x + "px";
+      var h = tip.offsetHeight, arriba = r.top - h - 10 > 64;
+      tip.style.top = (arriba ? r.top - h - 10 : r.bottom + 10) + "px";
+      tip.classList.toggle("is-below", !arriba);
+    }
+    function muestra(a) {
+      var id = decodeURIComponent(a.getAttribute("href").split("#")[1] || "");
+      cargaIndice().then(function (ix) {
+        var t = ix.terms[id];
+        if (!t || (actual && actual !== a)) return;
+        actual = a;
+        tip.innerHTML = "<strong></strong><p></p>" + (raton ? "" : '<a class="gl-tip-go">Ver en el glosario →</a>');
+        tip.firstChild.textContent = t.nombre;
+        tip.children[1].textContent = t.def;
+        var go = $(".gl-tip-go", tip);
+        if (go) go.href = a.getAttribute("href");
+        tip.hidden = false;
+        a.setAttribute("aria-describedby", "gl-tip");
+        coloca(a);
+        tip.classList.remove("is-in");
+        void tip.offsetWidth;
+        tip.classList.add("is-in");
+      });
+    }
+    function oculta() {
+      clearTimeout(timer);
+      if (actual) actual.removeAttribute("aria-describedby");
+      actual = null;
+      tip.hidden = true;
+    }
+    enlaces.forEach(function (a) {
+      a.addEventListener("mouseenter", function () { if (!raton) return; clearTimeout(timer); timer = setTimeout(function () { actual = null; muestra(a); }, 220); });
+      a.addEventListener("mouseleave", function () { if (raton) { clearTimeout(timer); timer = setTimeout(oculta, 120); } });
+      a.addEventListener("focus", function () { actual = null; muestra(a); });
+      a.addEventListener("blur", function () { setTimeout(function () { if (!tip.contains(document.activeElement)) oculta(); }, 0); });
+      // En el móvil, el primer toque enseña la definición; el enlace «Ver en el glosario» lleva a él
+      // (lo que cuenta es si ya estaba abierta al empezar el toque, no tras el focus que el toque provoca)
+      a.addEventListener("pointerdown", function () { a._abierta = actual === a && !tip.hidden; });
+      a.addEventListener("click", function (e) {
+        if (raton || a._abierta) return;
+        e.preventDefault();
+        actual = null;
+        muestra(a);
+      });
+    });
+    tip.addEventListener("mouseenter", function () { clearTimeout(timer); });
+    tip.addEventListener("mouseleave", function () { if (raton) timer = setTimeout(oculta, 120); });
+    document.addEventListener("click", function (e) { if (actual && !tip.contains(e.target) && e.target.closest("a") !== actual) oculta(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") oculta(); });
+    window.addEventListener("scroll", function () { if (actual) coloca(actual); }, { passive: true });
+  }
+
+  /* ---------- d) «Sigue por aquí» al final de cada ficha: herramienta, términos y estudios ---------- */
+  var HERRAMIENTAS = {
+    "1rm": "1RM estimado", "cuanto-subir": "Cuánto subir el peso", "fc-max": "Frecuencia cardíaca máxima",
+    "zonas": "Zonas por frecuencia cardíaca", "simulador": "Simulador de ejercicios"
+  };
+  var FICHA_HERRAMIENTAS = {
+    "vo2-max-todo": ["zonas"], "mismo-peso": ["cuanto-subir", "1rm"], "ritmo-running": ["zonas", "fc-max"],
+    "progresar-fuerza": ["1rm", "cuanto-subir", "simulador"], "hyrox": ["zonas"], "balonmano-partido": ["zonas"],
+    "balonmano-lanzamiento": ["1rm"]
+  };
+  function initSigue() {
+    var fichas = $$("main article.ficha").filter(function (f) { return f.id && !f.classList.contains("study-featured") && $(".ficha-text", f); });
+    if (!fichas.length) return;
+    fichas.forEach(function (f) {
+      var txt = $(".ficha-text", f);
+      var uniq = function (sel) {
+        var vistos = {};
+        return $$(sel, f).filter(function (a) { var h = a.getAttribute("href"); if (vistos[h]) return false; vistos[h] = 1; return true; });
+      };
+      var terminos = uniq('a[href^="glosario.html#"]').slice(0, 6);
+      var estudios = uniq('a[href^="estudios.html#"]').slice(0, 4);
+      var tools = FICHA_HERRAMIENTAS[f.id] || [];
+      var box = document.createElement("aside");
+      box.className = "sigue";
+      box.setAttribute("aria-label", "Sigue por aquí");
+      var html = '<p class="sigue-title">Sigue por aquí</p>';
+      if (tools.length) html += '<div class="sigue-row"><span>Pruébalo</span><ul>' + tools.map(function (t) { return '<li><a class="sigue-tool" href="herramientas.html#' + t + '">' + HERRAMIENTAS[t] + " →</a></li>"; }).join("") + "</ul></div>";
+      if (terminos.length) html += '<div class="sigue-row"><span>Términos</span><ul>' + terminos.map(function (a) { return '<li><a href="' + a.getAttribute("href") + '" data-sigue-term>' + limpio(a.textContent) + "</a></li>"; }).join("") + "</ul></div>";
+      if (estudios.length) html += '<div class="sigue-row"><span>Estudios</span><ul>' + estudios.map(function (a) { return '<li><a href="' + a.getAttribute("href") + '" data-sigue-study>' + limpio(a.textContent) + "</a></li>"; }).join("") + "</ul></div>";
+      box.innerHTML = html;
+      var share = boton("Compartir esta ficha", "mini-share");
+      share.addEventListener("click", function () {
+        compartir(share, { title: limpio($("h3", f).textContent) + " · Lactac", text: limpio($("h3", f).textContent), url: location.origin + location.pathname + "#" + f.id });
+      });
+      box.appendChild(share);
+      txt.appendChild(box);
+    });
+    // Con el índice cargado, los nombres de los términos salen como en el glosario y los estudios con su pregunta
+    cargaIndice().then(function (ix) {
+      // Fichas que citan PubMed directamente: sus estudios salen del «Lo usamos en» de Estudios
+      fichas.forEach(function (f) {
+        var box = $(".sigue", f);
+        if (!box || $("[data-sigue-study]", box)) return;
+        var pag = location.pathname.split("/").pop() || "index.html";
+        var ids = Object.keys(ix.studies).filter(function (id) { return ix.studies[id].usos.indexOf(pag + "#" + f.id) > -1; }).slice(0, 4);
+        if (!ids.length) return;
+        var row = document.createElement("div");
+        row.className = "sigue-row";
+        row.innerHTML = "<span>Estudios</span><ul>" + ids.map(function (id) {
+          return '<li><a href="estudios.html#' + id + '" class="sigue-study"></a></li>';
+        }).join("") + "</ul>";
+        $$(".sigue-study", row).forEach(function (a, k) { a.textContent = ix.studies[ids[k]].titulo; });
+        box.insertBefore(row, $(".mini-btn", box));
+      });
+      $$("[data-sigue-term]").forEach(function (a) { var t = ix.terms[a.getAttribute("href").split("#")[1]]; if (t) a.textContent = t.nombre; });
+      $$("[data-sigue-study]").forEach(function (a) { var s = ix.studies[a.getAttribute("href").split("#")[1]]; if (s) { a.title = s.titulo; a.insertAdjacentHTML("beforeend", '<span class="sigue-q"></span>'); a.lastChild.textContent = s.titulo; } });
+    });
+  }
+
+  /* ---------- h) El subrayado de puntos de los enlaces al glosario se dibuja al llegar a él ---------- */
+  function initUnderline() {
+    if (reduced || !window.IntersectionObserver) return;
+    var els = $$('main a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"]');
+    if (!els.length) return;
+    document.documentElement.classList.add("u-draw");
+    var io = new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.style.transitionDelay = (k++ * 70) + "ms";
+        e.target.classList.add("is-drawn");
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    els.forEach(function (a) { io.observe(a); });
+  }
+
+  /* ---------- f) Contador de visitas sin cookies (GoatCounter) ----------
+     Apagado hasta que haya cuenta: pon aquí el código (lo de antes de .goatcounter.com, p. ej. "lactac")
+     y añade a privacidad.html el párrafo preparado en claude-setup/memoria/project-lactac-web.md.
+     Solo cuenta en la web publicada, nunca en local. */
+  var GOATCOUNTER = "";
+  function initStats() {
+    if (!GOATCOUNTER || location.hostname !== "somoslactac.github.io") return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + GOATCOUNTER + ".goatcounter.com/count");
+    document.head.appendChild(s);
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -531,8 +931,12 @@
     safe(initTilt, "initTilt");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
+    safe(initSearch, "initSearch");
+    safe(initSigue, "initSigue");
     safe(initTools, "initTools");
+    safe(initGlossaryTips, "initGlossaryTips");
     safe(initMessageForms, "initMessageForms");
+    safe(initStats, "initStats");
     safe(initClips, "initClips");
     safe(initTicker, "initTicker");
     safe(initStudyFilter, "initStudyFilter");
@@ -547,6 +951,7 @@
         safe(initBars, "initBars");
         safe(initReveal, "initReveal");
         safe(initTimelineScroll, "initTimelineScroll");
+        safe(initUnderline, "initUnderline");
       });
     }
 

@@ -21,7 +21,7 @@
   <link rel="icon" href="/assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261203c">
+  <link rel="stylesheet" href="/styles.css?v=20261205b">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -45,7 +45,7 @@
   <script defer src="/lib/gsap.min.js?v=20261105"></script>
   <script defer src="/lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="/lib/manifest.js?v=20261107"></script>
-  <script defer src="/main.js?v=20261203e"></script>
+  <script defer src="/main.js?v=20261205b"></script>
   <script defer src="/lac.js?v=20261203b"></script>
 </head>
 <body>
@@ -73,7 +73,12 @@
       <p class="ficha-meta">Error 404</p>
       <h1 class="page-title">Esta página no existe</h1>
       <p class="page-intro">Puede que el enlace esté mal escrito o que la página haya cambiado de sitio. Empieza por aquí:</p>
-      <p><a class="btn" href="/index.html">Ir al inicio</a></p>
+      <p class="page-actions"><a class="btn" href="/index.html">Ir al inicio</a> <button class="btn btn-ghost" type="button" data-open-search>Buscar en Lactac</button></p>
+      <svg class="chart page-curve" data-chart="load" viewBox="0 0 1000 120" aria-hidden="true" focusable="false">
+        <line class="axis" x1="0" y1="112" x2="1000" y2="112"/>
+        <path class="draw curve" pathLength="1" d="M0 104 C 260 102, 480 100, 620 92 C 740 84, 820 60, 880 36 S 960 10, 995 6"/>
+      </svg>
+      <button class="lac lac-page" type="button" data-lac="encoge" data-lac-on="chart:930,112" data-lac-hello="Aquí no hay nada…" data-lac-cycle="encoge,piensa,senala" data-lac-says="Aquí no hay nada…|¿Dónde se habrá metido?|Prueba con el buscador." aria-label="Lac, la mascota de Lactac. Púlsalo para que hable."></button>
     </section>
 
     <section class="who wrap">

@@ -371,6 +371,17 @@ a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"] {
   text-underline-offset: .24em;
   transition: color .2s;
 }
+/* Con JavaScript y sin «reducir movimiento», los puntos se dibujan de izquierda a derecha al llegar a ellos (initUnderline) */
+.u-draw a[href^="glosario.html#"], .u-draw .term-body p:not(.term-meta) a[href^="#"] {
+  text-decoration: none;
+  background-image: repeating-linear-gradient(90deg, var(--lime) 0 2px, transparent 2px 5px);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: .14em;
+  transition: background-size .7s cubic-bezier(.3, .7, .3, 1), color .2s;
+}
+.u-draw a.is-drawn[href^="glosario.html#"], .u-draw .term-body p:not(.term-meta) a.is-drawn[href^="#"] { background-size: 100% 2px; }
 @media (hover: hover) {
   a[href^="glosario.html#"]:hover, .term-body p:not(.term-meta) a[href^="#"]:hover { color: var(--lime); }
 }
@@ -678,3 +689,100 @@ html.lac-intro body { visibility: hidden; }
 }
 .news-date.is-on .tl-dot, .no-anim .tl-dot { background: var(--lime); box-shadow: 0 0 0 4px rgba(200, 255, 0, .18); transform: scale(1.15); }
 @media (prefers-reduced-motion: reduce) { .tl-dot { background: var(--lime); transition: none; } }
+
+/* =============================================================
+   Buscador (initSearch): botón de lupa en el menú y ventana con Ctrl+K
+   ============================================================= */
+.nav-search {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px;
+  border: 1.5px solid var(--line); background: transparent; color: var(--bone);
+  font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.nav-search kbd { font-family: var(--mono); font-size: .72rem; color: var(--gray); border: 1px solid var(--line); padding: 1px 5px; }
+@media (hover: hover) { .nav-search:hover { border-color: var(--lime); color: var(--lime); } }
+@media (min-width: 900px) { .nav-links { margin-left: auto; } .nav-search span { display: none; } }
+@media (max-width: 899px) {
+  .nav-search { margin-left: auto; border-color: var(--bone); }
+  .nav-search kbd { display: none; }
+  .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.search {
+  width: min(680px, calc(100vw - 24px)); max-height: min(78vh, 720px); margin: 10vh auto auto; padding: 0;
+  border: 1.5px solid var(--line); background: var(--graphite); color: var(--bone);
+  display: none; flex-direction: column; overflow: hidden;
+}
+.search[open] { display: flex; }
+.search::backdrop { background: rgba(10, 10, 10, .78); backdrop-filter: blur(3px); }
+.search-box { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-bottom: 1px solid var(--line); color: var(--lime); }
+.search-box input { flex: 1; min-width: 0; min-height: 52px; border: 0; background: transparent; color: var(--bone); font: inherit; font-size: 1.05rem; outline: none; }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-close { padding: 6px 10px; border: 1px solid var(--line); background: transparent; color: var(--gray); font-family: var(--mono); font-size: .75rem; cursor: pointer; }
+.search-hint { padding: 10px 18px 0; font-family: var(--mono); font-size: .78rem; color: var(--gray); }
+.search-res { list-style: none; padding: 8px; overflow-y: auto; }
+.search-res a { display: grid; gap: 2px; padding: 10px 12px; text-decoration: none; border-left: 3px solid transparent; }
+.search-res li[aria-selected="true"] a, .search-res a:focus-visible { background: rgba(200, 255, 0, .08); border-left-color: var(--lime); outline: none; }
+@media (hover: hover) { .search-res a:hover { background: rgba(200, 255, 0, .08); border-left-color: var(--lime); } }
+.search-tipo { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--lime); }
+.search-res strong { font-size: 1rem; }
+.search-txt { font-size: .85rem; color: var(--gray); }
+
+/* Definición del glosario al pasar el ratón o tocar (initGlossaryTips) */
+.gl-tip {
+  position: fixed; z-index: 60; padding: 14px 16px; background: var(--graphite); border: 1.5px solid var(--lime);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .5); font-size: .88rem; line-height: 1.5; pointer-events: auto;
+}
+.gl-tip strong { display: block; margin-bottom: 4px; color: var(--lime); font-family: var(--display); font-stretch: 125%; font-weight: 900; }
+.gl-tip-go { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: .78rem; color: var(--lime); }
+.gl-tip.is-in { animation: gl-tip-in .18s ease-out; }
+@keyframes gl-tip-in { from { opacity: 0; transform: translateY(4px); } }
+.gl-tip.is-below.is-in { animation-name: gl-tip-in-b; }
+@keyframes gl-tip-in-b { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Botones pequeños: compartir, pasar a otra calculadora, borrar datos */
+.mini-btn {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px;
+  border: 1.5px solid var(--line); background: transparent; color: var(--bone);
+  font: inherit; font-family: var(--mono); font-size: .8rem; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s;
+}
+@media (hover: hover) { .mini-btn:hover { border-color: var(--lime); color: var(--lime); } }
+.mini-go { border-color: var(--lime); color: var(--lime); }
+@media (hover: hover) { .mini-go:hover { background: var(--lime); color: var(--black); } }
+.mini-share::before { content: "↗"; margin-right: 6px; }
+.mini-link { min-height: 0; padding: 0; border: 0; text-decoration: underline; text-underline-offset: .2em; color: var(--gray); font-size: inherit; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-actions[hidden] { display: none; }
+.tool.is-flash { animation: tool-flash 1.2s ease-out; }
+@keyframes tool-flash { 0%, 30% { box-shadow: inset 0 0 0 2px var(--lime); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
+
+/* «Sigue por aquí» al final de cada ficha (initSigue) */
+.sigue { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line); background: rgba(243, 243, 238, .03); display: grid; gap: 12px; }
+.sigue-title { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 1.05rem; color: var(--lime); }
+.sigue-row { display: grid; gap: 4px 16px; grid-template-columns: minmax(0, 1fr); }
+.sigue-row > span { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gray); }
+.sigue-row ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .92rem; }
+.sigue-q { display: block; font-size: .82em; color: var(--gray); }
+.sigue .mini-btn { justify-self: start; }
+@media (min-width: 720px) { .sigue-row { grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; } }
+main .sigue p, main .sigue li { text-align: left; }
+@media (prefers-reduced-motion: reduce) { .gl-tip.is-in, .tool.is-flash { animation: none; } }
+
+/* Menú del móvil en cascada: los enlaces entran uno detrás de otro al abrirlo */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .js .nav.is-open .nav-links a { animation: menu-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateX(-14px); } }
+
+/* Cambio de página suave entre páginas de la web (View Transitions; donde no hay soporte, cambia como siempre) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav { view-transition-name: lac-nav; }
+  ::view-transition-old(root) { animation: vt-out .18s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* 404: botones uno al lado del otro */
+.page-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-ghost { background: transparent; color: var(--bone); border: 1.5px solid var(--bone); font: inherit; font-weight: 700; cursor: pointer; }
+@media (hover: hover) { .btn-ghost:hover { background: transparent; color: var(--lime); border-color: var(--lime); } }
