@@ -87,4 +87,71 @@ Leyenda: ✅ hecho en esta rama · ⏸️ propuesto, no hecho (ver apartado 5).
 | Fotos propias de Óscar entrenando y de la comunidad | Alto | Alto (necesita fotos) | ⏸️ |
 | Testimonios o preguntas reales de la comunidad | Alto | Medio (necesita permiso) | ⏸️ |
 
-<!-- Los apartados 4 a 6 se completan al acabar la implementación. -->
+---
+
+## 4. Cambios implementados (antes / después)
+
+Commits en la rama, en orden: `526614d` (diagnóstico y capturas del antes), `d6b6fe0` (menú), `6adee3d` (interfaz), `b3b105e` (portada), `eacbb07` (Sobre Lactac) y el último con las capturas del después y este documento.
+
+| Página | Antes | Después | Qué cambia |
+|---|---|---|---|
+| Inicio, escritorio | ![](redesign/antes/index-escritorio-pliegue.png) | ![](redesign/despues/index-escritorio-pliegue.png) | Dos caminos (pilares o calculadora) y seis preguntas de entrada; «Únete» en el menú. |
+| Inicio, móvil | ![](redesign/antes/index-movil.jpg) | ![](redesign/despues/index-movil.jpg) | Preguntas en un carril que se desliza; pilares con «Empieza por»; calculadora en vivo; comunidad con Óscar antes de las novedades. |
+| Aprende | ![](redesign/antes/aprende-escritorio.jpg) | ![](redesign/despues/aprende-escritorio.jpg) | Índice en píldoras fijo que marca el pilar; texto a la izquierda; «1 min de lectura · 4 fuentes · Ir a cómo aplicarlo»; el esquema acompaña al leer. |
+| Por deporte | ![](redesign/antes/por-deporte-escritorio.jpg) | ![](redesign/despues/por-deporte-escritorio.jpg) | Lo mismo que Aprende, con barra de progreso de lectura. |
+| Glosario, móvil | ![](redesign/antes/glosario-movil-pliegue.png) | ![](redesign/despues/glosario-movil-pliegue.png) | Los 29 términos pasan de 29 líneas de texto a un carril de píldoras. |
+| Estudios | ![](redesign/antes/estudios-escritorio-pliegue.png) | ![](redesign/despues/estudios-escritorio-pliegue.png) | El filtro por pilar, en píldoras y fijo al bajar. |
+| Herramientas | ![](redesign/antes/herramientas-escritorio.jpg) | ![](redesign/despues/herramientas-escritorio.jpg) | Menú nuevo y texto a la izquierda; la página no cambia de estructura. |
+| Sobre Lactac | ![](redesign/antes/sobre-escritorio.jpg) | ![](redesign/despues/sobre-escritorio.jpg) | Sin justificado; correo, Instagram y TikTok como botones. |
+
+El resto de vistas (Vídeos, Novedades y las versiones de móvil de todas) están en las dos carpetas con el mismo nombre de archivo.
+
+**Lista de cambios**
+- **Menú** (13 páginas): Aprende, Por deporte, Herramientas, Vídeos, Glosario, Estudios, Novedades, Sobre Lactac y el botón lima **Únete** (lleva a la comunidad de la portada). «Inicio» sale del menú porque el logo ya lleva al inicio. Entre 1100 y 1365 px el menú es algo más compacto y ahora cabe en una línea (antes saltaba a dos hasta 1365 px; entre 900 y 1099 px sigue en dos, como antes).
+- **Portada** (`index.html`):
+  - Hero con dos botones («Elige por dónde empezar» y «Prueba una calculadora») y **«¿Qué quieres entender hoy?»** con seis preguntas que llevan a su ficha (ritmo al correr, fuerza, agujetas, cafeína, Hyrox, VO2 máx).
+  - Pilares: «Elige por dónde empezar»; cada tarjeta enseña **«Empieza por» + la pregunta de su ficha** en vez de «1 ficha».
+  - **«Pruébalo con tus números»:** deslizador de edad que calcula en vivo la FC máxima con Tanaka (208 − 0,7 × edad, la misma fórmula que Herramientas, con enlace a su ficha de Estudios) y «Ver mis zonas» lleva a `herramientas.html?edad=X#zonas` ya rellenado. Si la persona ya usó las calculadoras, empieza con su edad. Al lado, accesos al simulador, al 1RM y a «Cuánto subir el peso».
+  - **Comunidad con persona:** el texto real de Óscar de Sobre Lactac (sin cambiar una palabra), Instagram, TikTok y «Escríbeme», junto al formulario de Brevo, que no se ha tocado.
+  - «Lo último» pasa a llamarse «Lo nuevo en Lactac» y va después de la comunidad. `python Lactac/Web/lo_ultimo.py` sigue funcionando (probado).
+- **Estilo** (`styles.css`, al final, bloque «Rediseño 6-dic»):
+  - Texto corrido a la izquierda: fuera el justificado con guiones.
+  - Inter en vez de monoespaciada para «Qué se sabe / Cómo aplicarlo / Qué no se sabe», «Fuentes», índices, subtítulos de pilar y etiquetas del formulario. La mono queda para datos, gráficas y unidades.
+  - Fotos de los pilares con algo de color (`grayscale(.3)` en vez de `.85`); al pasar el ratón, a color.
+  - Botón secundario con contorno (`.btn-ghost`) y píldoras para preguntas, redes e índices.
+- **Interacción** (`main.js`, funciones `initNavHeight`, `initTry`, `initFichaBar`, `initSubnavSpy` e `initProgress`):
+  - Índice de Aprende, Por deporte, Glosario y Estudios **fijo bajo el menú** al bajar, que **marca la sección en la que estás** y se desliza solo para enseñarla. En Estudios sigue siendo el filtro de siempre.
+  - Cada ficha: **minutos de lectura** (calculados con sus palabras), **número de fuentes** y **«Ir a cómo aplicarlo ↓»**, que destaca el bloque un momento al llegar.
+  - **Barra de progreso de lectura** lima arriba en las páginas con varias fichas.
+  - En escritorio, **el esquema de la ficha se queda fijo al lado** mientras lees, en vez de flotar en medio de un hueco.
+- **Sobre Lactac:** correo y redes como botones.
+
+**Accesibilidad y rendimiento.** Sin librerías nuevas: unas 105 líneas de JavaScript y 150 de CSS. Las píldoras y los botones miden al menos 40 px de alto. El foco se ve en todo (contorno lima). Con «reducir movimiento» el número de la calculadora cambia sin contar, el destello de «Cómo aplicarlo» no sale y las fichas se ven enteras (probado). El texto gris sobre grafito tiene un contraste de 5:1.
+
+---
+
+## 5. Propuesto, pero no implementado
+
+| Idea | Por qué no |
+|---|---|
+| «En corto»: resumen de dos líneas al principio de cada ficha | Es contenido nuevo sobre datos científicos: tiene que escribirlo o aprobarlo Óscar, con sus fuentes. |
+| Página «Empieza aquí» o test de 3 preguntas (deporte, objetivo, duda) que recomiende fichas | Esfuerzo alto y necesita decidir qué recomendar a cada perfil. Las preguntas del hero cubren de momento la entrada por la duda. |
+| Fotos propias de Óscar entrenando y de la comunidad | Hacen falta las fotos (y sus créditos). Es lo que más humanizaría la web. |
+| Testimonios o preguntas reales de la comunidad | Necesitan permiso de quien las escribe. |
+| Barra de pestañas abajo en el móvil (como una app) | Competiría con Lac, que acompaña en la esquina de abajo, y con el menú. Mejor decidirlo viendo el uso real (GoatCounter). |
+| Guardar fichas «para luego» | Útil, pero esfuerzo medio y sin datos de que se eche en falta. |
+| Cabeceras distintas por página (no siempre título + curva + Lac) | La curva con Lac es parte de la marca; solo la he dejado igual de alta. Se puede dar a cada página su propio esquema más adelante. |
+| Lighthouse | No lo he pasado en esta rama (necesita descargar la herramienta). Conviene pasarlo antes de publicar; los cambios no añaden imágenes ni librerías. |
+
+---
+
+## 6. Cómo revisarlo y publicarlo
+
+1. Abre la web en local desde la rama:
+   ```powershell
+   cd "D:\OSCAR - CLAUDE\Lactac Web"; git switch redesign/ux-menos-clinica; python -m http.server 8765
+   ```
+   y entra en http://localhost:8765. Prueba en el móvil la portada, Aprende y el Glosario.
+2. Decide lo que hay en «Lo que tienes que decidir» del resumen (justificado, «Inicio» fuera del menú, fotos con color y la frase de la comunidad). Cualquier cambio se puede deshacer por commits: cada parte va en el suyo.
+3. Antes de publicar, **quita las capturas y este documento de lo que se publica** (GitHub Pages publicaría `redesign/` y `REDESIGN.md`): por ejemplo, `git rm -r redesign REDESIGN.md` en un commit final de la rama, o guárdalos en el repo grande (`OSCAR - CLAUDE`).
+4. Hay que hacer el merge con `main` (`git switch main; git merge redesign/ux-menos-clinica`) y el push solo cuando tú lo digas. La rama `videos-06-07` toca también `index.html` y `novedades.html` (las novedades de los reels): si se publica antes, al juntarlas habrá que resolver «Lo nuevo en Lactac» en la portada (volver a lanzar `python Lactac/Web/lo_ultimo.py`).
