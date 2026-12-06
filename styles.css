@@ -936,3 +936,4 @@ html:has(.subnav) { scroll-padding-top: calc(var(--nav-h) + 104px); }
   .nav-links .nav-cta { padding: 7px 14px; }
   .nav { gap: 4px 20px; }
 }
+.contact-chips { margin-block: 4px 24px; }
