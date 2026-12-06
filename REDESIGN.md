@@ -128,6 +128,29 @@ El resto de vistas (Vídeos, Novedades y las versiones de móvil de todas) está
 
 **Accesibilidad y rendimiento.** Sin librerías nuevas: unas 105 líneas de JavaScript y 150 de CSS. Las píldoras y los botones miden al menos 40 px de alto. El foco se ve en todo (contorno lima). Con «reducir movimiento» el número de la calculadora cambia sin contar, el destello de «Cómo aplicarlo» no sale y las fichas se ven enteras (probado). El texto gris sobre grafito tiene un contraste de 5:1.
 
+### Build y verificación
+
+La web es HTML estático y no tiene compilación, así que la «build» es `redesign/build.py`: falla (código 1) si encuentra cualquier problema. Comprueba:
+- que el HTML de las 13 páginas está bien cerrado;
+- que los 5 JavaScript no tienen errores de sintaxis (`node --check`);
+- los 536 enlaces internos: que el archivo existe y, si llevan `#ancla`, que el id existe;
+- que `styles.css` y `main.js` llevan la misma versión de caché en todas las páginas;
+- que el menú es igual en todas las páginas.
+
+```
+> python redesign/build.py
+Páginas: 13 · enlaces internos revisados: 536
+BUILD OK: HTML, JavaScript, enlaces, anclas, caché y menú correctos.
+```
+
+He comprobado que de verdad detecta fallos: con un ancla rota a propósito (`aprende.html#no-existe`) sale `BUILD FALLIDA` y código 1.
+
+Además, en un Chrome sin ventana, en escritorio (1366 px) y móvil (390 px):
+- **Consola:** 0 errores en las 9 páginas principales (`redesign/despues/errores-consola.txt`).
+- **Funciones de siempre:** el filtro de Estudios, `herramientas.html?edad=45#zonas` (calcula 177 ppm y las zonas), el formulario de Brevo (sigue enviando a la misma dirección) y `python Lactac/Web/lo_ultimo.py`.
+- **Lo nuevo:** la calculadora de la portada (45 años → 177 ppm, 60 → 166), el índice que marca la sección, «Ir a cómo aplicarlo» y el menú del móvil.
+- **Desbordes:** la página no se sale del ancho en ninguna de las anchuras probadas, de 375 a 1920 px.
+
 ---
 
 ## 5. Propuesto, pero no implementado
