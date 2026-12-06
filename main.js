@@ -933,6 +933,106 @@
     document.head.appendChild(s);
   }
 
+  /* ---------- Rediseño 6-dic (REDESIGN.md) ---------- */
+
+  // Alto real del menú fijo, para que el índice de cada página se pegue justo debajo
+  function initNavHeight() {
+    var nav = $("[data-nav]");
+    if (!nav) return;
+    var set = function () { if (!nav.classList.contains("is-open")) document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px"); };
+    set();
+    window.addEventListener("resize", set, { passive: true });
+  }
+
+  // Portada: FC máxima estimada en vivo con la edad (misma fórmula que la calculadora: Tanaka, 208 − 0,7 × edad)
+  function initTry() {
+    var form = $("[data-try]");
+    if (!form) return;
+    var range = $("input[type=range]", form), edad = $("[data-try-edad]", form), fc = $("[data-try-fc]", form), link = $("[data-try-link]", form);
+    var raf;
+    var pinta = function () {
+      var e = +range.value, v = Math.round(208 - 0.7 * e);
+      edad.textContent = e;
+      link.href = "herramientas.html?edad=" + e + "#zonas";
+      cancelAnimationFrame(raf);
+      var from = +fc.textContent || v;
+      if (reduced || from === v) { fc.textContent = v; return; }
+      var t0 = performance.now();
+      var step = function (t) {
+        var k = Math.min(1, (t - t0) / 260);
+        fc.textContent = Math.round(from + (v - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    // Si la persona ya usó las calculadoras, empieza con su edad
+    try { var g = JSON.parse(localStorage.getItem("lac-calc") || "{}"); var e0 = Math.round(parseFloat(String(g["fcmax-edad"] || g["zonas-edad"] || "").replace(",", "."))); if (e0 >= 18 && e0 <= 90) range.value = e0; } catch (_) {}
+    range.addEventListener("input", pinta);
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+    pinta();
+  }
+
+  // Índice de la página: marca la sección que estás leyendo y la mantiene a la vista en el carril
+  function initSubnavSpy() {
+    var nav = $(".subnav");
+    if (!nav || nav.classList.contains("is-filter") || !("IntersectionObserver" in window)) return;
+    var links = $$('a[href^="#"]', nav);
+    var map = links.map(function (a) { return { a: a, el: document.getElementById(a.getAttribute("href").slice(1)) }; }).filter(function (x) { return x.el; });
+    if (!map.length) return;
+    var actual = null;
+    var marca = function (x) {
+      if (actual === x) return;
+      if (actual) actual.a.classList.remove("is-here");
+      actual = x;
+      if (!x) return;
+      x.a.classList.add("is-here");
+      var izq = x.a.offsetLeft - nav.offsetLeft, der = izq + x.a.offsetWidth;
+      if (izq < nav.scrollLeft || der > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: izq - 16, behavior: reduced ? "auto" : "smooth" });
+    };
+    var calc = function () {
+      var y = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 68) + nav.offsetHeight + 40, hit = null;
+      map.forEach(function (x) { if (x.el.getBoundingClientRect().top <= y) hit = x; });
+      marca(hit);
+    };
+    var tick = false;
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; calc(); }); } }, { passive: true });
+    calc();
+  }
+
+  // Cada ficha dice cuánto se tarda en leer, cuántas fuentes tiene y lleva directo a «Cómo aplicarlo»
+  function initFichaBar() {
+    $$("main article.ficha").forEach(function (f) {
+      var txt = $(".ficha-text", f), h = txt && $("h3", txt), apply = $(".ficha-apply[id]", f);
+      if (!h || !apply || f.classList.contains("study-featured")) return;
+      var palabras = 0;
+      $$(".ficha-block p", txt).forEach(function (p) { palabras += p.textContent.trim().split(/\s+/).length; });
+      var min = Math.max(1, Math.round(palabras / 200));
+      var fuentes = $$("details.fuentes li", f).length;
+      var bar = document.createElement("div");
+      bar.className = "ficha-bar";
+      bar.innerHTML = "<span>" + min + " min de lectura</span>" + (fuentes ? "<span>" + fuentes + (fuentes === 1 ? " fuente" : " fuentes") + "</span>" : "") +
+        '<a class="ficha-jump" href="#' + apply.id + '">Ir a cómo aplicarlo ↓</a>';
+      h.insertAdjacentElement("afterend", bar);
+    });
+  }
+
+  // Barra fina de progreso en las páginas con varias fichas
+  function initProgress() {
+    if ($$("main article.ficha").length < 2) return;
+    var bar = document.createElement("div");
+    bar.className = "read-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var tick = false;
+    var pinta = function () {
+      tick = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+    };
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(pinta); } }, { passive: true });
+    pinta();
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -953,6 +1053,11 @@
     safe(initTicker, "initTicker");
     safe(initStudyFilter, "initStudyFilter");
     safe(initTimeline, "initTimeline");
+    safe(initNavHeight, "initNavHeight");
+    safe(initTry, "initTry");
+    safe(initFichaBar, "initFichaBar");
+    safe(initSubnavSpy, "initSubnavSpy");
+    safe(initProgress, "initProgress");
 
     if (!reduced && window.gsap && window.ScrollTrigger) {
       try { gsap.registerPlugin(ScrollTrigger); } catch (_) {}

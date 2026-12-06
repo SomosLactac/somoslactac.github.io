@@ -105,16 +105,7 @@ img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-underline-offset: .18em; }
 p { text-wrap: pretty; }
-/* Texto corrido justificado desde 720 px, con guiones para que no queden huecos grandes. En móvil va a la izquierda porque las líneas cortas abren huecos. Las etiquetas y listas de enlaces siguen a la izquierda. */
-@media (min-width: 720px) {
-  main p:not(.news-tag, .ficha-meta, .bars-source, .covers, .study-uses, .term-back-title),
-  main li:not(.news-item),
-  .footer p {
-    text-align: justify;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-  }
-}
+/* Texto corrido a la izquierda (rediseño 6-dic: el justificado con guiones daba aspecto de artículo científico). */
 h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 900; font-stretch: 125%; }
 h2 { font-size: clamp(1.8rem, 5vw, 3.9rem); line-height: 1.04; letter-spacing: -.015em; }
 h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.14; letter-spacing: -.005em; }
@@ -297,7 +288,7 @@ h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.14; letter-spacin
 .pillar-photo {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   background: var(--graphite);
-  filter: grayscale(.85) contrast(1.08) brightness(.78);
+  filter: grayscale(.3) saturate(.9) contrast(1.05) brightness(.8);
   transition: filter .4s;
 }
 .pillar-text .pillar-photo { margin-top: 28px; border-bottom: 3px solid var(--lime); }
@@ -306,7 +297,7 @@ h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.14; letter-spacin
   width: calc(100% + var(--card-pad) * 2); max-width: none;
   margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 6px;
 }
-@media (hover: hover) { .pillar-card:hover .pillar-photo { filter: grayscale(.2) contrast(1.05) brightness(.85); } }
+@media (hover: hover) { .pillar-card:hover .pillar-photo { filter: grayscale(0) contrast(1.05) brightness(.9); } }
 
 /* Vídeo corto en bucle dentro de una ficha */
 .ficha-side { min-width: 0; display: grid; gap: 40px; align-content: center; }
@@ -399,7 +390,7 @@ a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"] {
 .term-photo, .study-photo {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   background: var(--graphite);
-  filter: grayscale(.85) contrast(1.08) brightness(.78);
+  filter: grayscale(.3) saturate(.9) contrast(1.05) brightness(.8);
 }
 .term-photo { max-width: 420px; margin-block: 6px 4px; border-bottom: 3px solid var(--lime); }
 
@@ -806,3 +797,142 @@ main .sigue p, main .sigue li { text-align: left; }
 .vid-nota { margin-top: clamp(40px, 5vw, 64px); max-width: 46em; font-size: .9rem; color: var(--gray); }
 .vid-solo { margin: 0; max-width: 340px; }
 .vid-solo figcaption { margin-top: 10px; font-family: var(--mono); font-size: .75rem; color: var(--gray); }
+
+/* =============================================================
+   Rediseño 6-dic: menos clínica, más cercana
+   (rama redesign/ux-menos-clinica; detalle en REDESIGN.md)
+   ============================================================= */
+:root { --nav-h: 68px; --pill: 999px; }
+
+/* Botón secundario: contorno, para el segundo camino */
+.btn-ghost { background: transparent; color: var(--bone); box-shadow: inset 0 0 0 1.5px var(--line); }
+@media (hover: hover) { .btn-ghost:hover { background: transparent; color: var(--lime); box-shadow: inset 0 0 0 1.5px var(--lime); } }
+.section-sub { max-width: 36em; margin-top: -8px; margin-bottom: clamp(24px, 3vw, 40px); color: var(--gray); font-size: 1.04em; }
+
+/* Menú: «Únete» destacado */
+.nav-links .nav-cta { padding: 8px 18px; margin-block: 2px; background: var(--lime); color: var(--black); font-weight: 700; border-radius: var(--pill); box-shadow: none; }
+@media (hover: hover) { .nav-links .nav-cta:hover { background: var(--bone); box-shadow: none; } }
+@media (max-width: 899px) { .js .nav-links .nav-cta { align-self: flex-start; margin-top: 10px; padding: 10px 22px; } }
+
+/* Portada: dos caminos y preguntas de entrada */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+.ask-title { margin-bottom: 12px; font-weight: 600; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 46em; padding: 0; list-style: none; }
+.ask-chips a {
+  display: inline-block; padding: 9px 16px; border: 1px solid var(--line); border-radius: var(--pill);
+  background: rgba(10, 10, 10, .72); font-size: .9em; text-decoration: none;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+@media (hover: hover) { .ask-chips a:hover { border-color: var(--lime); color: var(--lime); } }
+.ask-chips a:active { background: var(--lime); color: var(--black); }
+@media (min-width: 1024px) { .hero-text .ask-chips { max-width: 40em; } }
+
+/* Pilares: la pregunta con la que empieza cada uno */
+.pillar-start { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; color: var(--bone); }
+.pillar-start span { display: block; margin-bottom: 2px; font-size: .8em; font-weight: 500; color: var(--lime); }
+.pillar-card .pillar-num { color: var(--gray); }
+
+/* Pruébalo: calculadora en vivo en la portada */
+.try { display: grid; gap: clamp(28px, 5vw, 72px); padding-block: var(--gap-section) 0; scroll-margin-top: 24px; }
+.try h2 { margin-bottom: 20px; }
+.try-tools { display: grid; gap: 10px; padding: 0; list-style: none; }
+.try-tools a {
+  display: grid; gap: 2px; padding: 16px 52px 16px 20px; position: relative;
+  background: var(--graphite); text-decoration: none; border-radius: 6px;
+  box-shadow: inset 3px 0 0 transparent; transition: box-shadow .2s;
+}
+.try-tools a::after { content: "↗"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--lime); }
+.try-tools span { color: var(--gray); font-size: .9em; }
+@media (hover: hover) { .try-tools a:hover { box-shadow: inset 3px 0 0 var(--lime); } }
+.try-card {
+  display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3.4vw, 44px);
+  background: var(--graphite); border: 1px solid var(--line); border-radius: 10px;
+}
+.try-title { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.15; }
+.try-label { font-weight: 600; }
+.try-label output { color: var(--lime); font-family: var(--mono); }
+.try-range { width: 100%; height: 44px; accent-color: var(--lime); cursor: pointer; }
+.try-result { font-family: var(--display); font-weight: 900; font-stretch: 125%; line-height: 1; }
+.try-result strong { font-size: clamp(3.6rem, 9vw, 6rem); color: var(--lime); font-variant-numeric: tabular-nums; }
+.try-result span { font-family: var(--mono); font-weight: 500; font-size: 1rem; color: var(--gray); }
+.try-note { font-size: .88em; color: var(--gray); }
+.try-card .btn { justify-self: start; }
+@media (min-width: 960px) { .try { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; } }
+
+/* Comunidad con persona */
+.who-card { margin: 28px 0 0; padding: 22px 24px; border-left: 4px solid var(--lime); background: var(--graphite); border-radius: 0 8px 8px 0; }
+.who-card blockquote { font-size: 1.02em; line-height: 1.55; }
+.who-card figcaption { margin-top: 12px; font-weight: 700; }
+.who-card figcaption a { text-decoration: none; }
+.who-card figcaption a::before { content: "— "; color: var(--lime); }
+.social-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+.social-chips a { display: inline-block; padding: 9px 16px; border: 1px solid var(--line); border-radius: var(--pill); font-size: .9em; text-decoration: none; transition: border-color .2s, color .2s; }
+@media (hover: hover) { .social-chips a:hover { border-color: var(--lime); color: var(--lime); } }
+.join { padding-block: var(--gap-section) 0; }
+.latest-more { margin-top: 28px; }
+.who#video { padding-bottom: var(--gap-section); }
+
+/* Menos letra de laboratorio: la monoespaciada queda para datos y unidades */
+.ficha-block h4 { font-family: var(--body); font-size: .95em; font-weight: 700; letter-spacing: .01em; }
+.fuentes summary { font-family: var(--body); font-weight: 600; }
+.covers { font-family: var(--body); color: var(--gray); }
+.join-form > label { font-family: var(--body); font-weight: 600; }
+
+/* Cabecera de las páginas interiores: más corta */
+.page-head { padding-top: 112px; }
+.page-curve { margin-top: 20px; }
+.has-lac .page-head:has(.lac) .page-curve { margin-top: calc(clamp(110px, 12vw, 190px) * .55); }
+
+/* Índice de cada página: píldoras fijas bajo el menú que marcan dónde estás */
+html:has(.subnav) { scroll-padding-top: calc(var(--nav-h) + 104px); }
+.subnav {
+  position: sticky; top: var(--nav-h); z-index: 30;
+  flex-wrap: nowrap; gap: 8px; margin-top: 24px; padding-block: 10px;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  font-family: var(--body); font-size: .9em;
+  background: linear-gradient(var(--black) 82%, rgba(10, 10, 10, 0));
+}
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a {
+  flex: none; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--pill);
+  color: var(--bone); white-space: nowrap; transition: border-color .2s, color .2s, background-color .2s;
+}
+@media (hover: hover) { .subnav a:hover { color: var(--lime); border-color: var(--lime); } }
+.subnav a.is-here, .subnav.is-filter a[aria-current] { background: var(--lime); border-color: var(--lime); color: var(--black); box-shadow: none; }
+@media (min-width: 900px) { .subnav:not([aria-label="Términos"]) { flex-wrap: wrap; } }
+
+/* Ficha: cuánto se tarda y salto a lo práctico */
+.ficha-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -6px 0 18px; font-size: .85em; color: var(--gray); }
+.ficha-bar .ficha-jump {
+  padding: 7px 14px; border-radius: var(--pill); background: rgba(200, 255, 0, .12); color: var(--lime);
+  font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s;
+}
+@media (hover: hover) { .ficha-bar .ficha-jump:hover { background: var(--lime); color: var(--black); } }
+.ficha-apply:target { animation: aplica-flash 1.2s ease-out; }
+@keyframes aplica-flash { from { background: rgba(200, 255, 0, .32); } to { background: rgba(200, 255, 0, .09); } }
+
+/* Progreso de lectura en páginas largas */
+.read-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 3px; background: var(--lime); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha-apply:target { animation: none; }
+}
+@media (max-width: 719px) {
+  /* En el móvil, las preguntas en un carril que se desliza */
+  .ask-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .ask-chips::-webkit-scrollbar { display: none; }
+  .ask-chips a { white-space: nowrap; }
+  .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+}
+@media (min-width: 960px) {
+  /* El esquema de la ficha te acompaña mientras lees, en vez de quedarse en medio de un hueco */
+  .ficha > figure { align-self: start; position: sticky; top: calc(var(--nav-h) + 84px); }
+}
+@media (min-width: 960px) and (min-height: 860px) {
+  .ficha > .ficha-side { align-self: start; position: sticky; top: calc(var(--nav-h) + 84px); }
+}
+@media (min-width: 900px) and (max-width: 1365px) {
+  .nav-links { gap: 0 16px; font-size: .86rem; }
+  .nav-links .nav-cta { padding: 7px 14px; }
+  .nav { gap: 4px 20px; }
+}
