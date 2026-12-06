@@ -80,7 +80,21 @@
           <span class="accent">progresa.</span>
         </h1>
         <p class="hero-sub">Fisiología del rendimiento explicada con evidencia, para amateurs exigentes que entrenan en serio y quieren entender qué pasa dentro de su cuerpo.</p>
-        <a class="btn" href="aprende.html">Ver los cuatro pilares</a>
+        <div class="hero-actions">
+          <a class="btn" href="#pilares">Elige por dónde empezar</a>
+          <a class="btn btn-ghost" href="#pruebalo">Prueba una calculadora</a>
+        </div>
+        <div class="ask">
+          <p class="ask-title" id="ask-title">¿Qué quieres entender hoy?</p>
+          <ul class="ask-chips" aria-labelledby="ask-title">
+            <li><a href="por-deporte.html#ritmo-running">Qué decide mi ritmo al correr</a></li>
+            <li><a href="por-deporte.html#progresar-fuerza">Por qué no progreso en fuerza</a></li>
+            <li><a href="aprende.html#agujetas">Qué hago con las agujetas</a></li>
+            <li><a href="aprende.html#cafeina">Si la cafeína me ayuda</a></li>
+            <li><a href="por-deporte.html#tiempo-hyrox">Qué decide mi tiempo en Hyrox</a></li>
+            <li><a href="aprende.html#vo2-max-todo">Si el VO2 máx lo es todo</a></li>
+          </ul>
+        </div>
       </div>
       <svg class="chart chart-hero" data-chart="load" viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Esquema de una curva de lactato: plana al principio y, a partir del umbral, se dispara al subir la intensidad.">
         <defs>
@@ -105,8 +119,125 @@
         aria-label="Lac, la mascota de Lactac. Púlsalo para que hable."></button>
     </section>
 
+    <section class="pillars-home wrap" id="pilares">
+      <h2>Elige por dónde empezar</h2>
+      <p class="section-sub">Cuatro pilares para entender qué pasa dentro de tu cuerpo cuando entrenas. Cada uno empieza por una pregunta.</p>
+      <div class="pillar-cards">
+        <a class="pillar-card" href="aprende.html#energia">
+          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="corre" aria-hidden="true"></span>
+          <img class="pillar-photo" src="assets/photos/energia-800.webp" srcset="assets/photos/energia-800.webp 800w, assets/photos/energia-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
+          <span class="pillar-num">01</span>
+          <h3>Energía y motor</h3>
+          <p>Sistemas energéticos, lactato, umbrales, VO2 máx, zonas.</p>
+          <span class="pillar-start"><span>Empieza por</span> ¿El VO2 máx lo es todo?</span>
+        </a>
+        <a class="pillar-card" href="aprende.html#adaptacion">
+          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="curl" aria-hidden="true"></span>
+          <img class="pillar-photo" src="assets/photos/adaptacion-800.webp" srcset="assets/photos/adaptacion-800.webp 800w, assets/photos/adaptacion-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
+          <span class="pillar-num">02</span>
+          <h3>Adaptación</h3>
+          <p>Cómo responde el cuerpo a la carga: fuerza, hipertrofia, resistencia, sobrecarga.</p>
+          <span class="pillar-start"><span>Empieza por</span> ¿Qué pasa si entrenas siempre con el mismo peso?</span>
+        </a>
+        <a class="pillar-card" href="aprende.html#fatiga">
+          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="bosteza" aria-hidden="true"></span>
+          <img class="pillar-photo" src="assets/photos/fatiga-800.webp" srcset="assets/photos/fatiga-800.webp 800w, assets/photos/fatiga-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
+          <span class="pillar-num">03</span>
+          <h3>Fatiga y recuperación</h3>
+          <p>Agujetas, sueño, carga, sobreentrenamiento.</p>
+          <span class="pillar-start"><span>Empieza por</span> ¿Qué funciona de verdad contra las agujetas?</span>
+        </a>
+        <a class="pillar-card" href="aprende.html#combustible">
+          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="taza" aria-hidden="true"></span>
+          <img class="pillar-photo" src="assets/photos/combustible-800.webp" srcset="assets/photos/combustible-800.webp 800w, assets/photos/combustible-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
+          <span class="pillar-num">04</span>
+          <h3>Combustible</h3>
+          <p>Nutrición solo para rendir: hidratos, proteína, hidratación, cafeína.</p>
+          <span class="pillar-start"><span>Empieza por</span> ¿La cafeína mejora el rendimiento?</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="try wrap" id="pruebalo">
+      <div class="try-text">
+        <h2>Pruébalo con tus números</h2>
+        <p class="section-sub">La fisiología se entiende mejor con tus datos. Mueve tu edad y mira tu frecuencia cardíaca máxima estimada: de ahí salen tus zonas.</p>
+        <ul class="try-tools">
+          <li><a href="herramientas.html#simulador"><strong>Simulador de ejercicios</strong><span>Mueve el muñeco y mira qué articulación trabaja más.</span></a></li>
+          <li><a href="herramientas.html#1rm"><strong>1RM estimado</strong><span>Tu máximo a partir de una serie, sin probarlo.</span></a></li>
+          <li><a href="herramientas.html#cuanto-subir"><strong>Cuánto subir el peso</strong><span>El siguiente peso que toca probar.</span></a></li>
+        </ul>
+      </div>
+      <form class="try-card" data-try aria-labelledby="try-title">
+        <p class="try-title" id="try-title">Frecuencia cardíaca máxima estimada</p>
+        <label class="try-label" for="try-edad">Tu edad: <output for="try-edad" data-try-edad>30</output> años</label>
+        <input class="try-range" id="try-edad" name="edad" type="range" min="18" max="90" step="1" value="30">
+        <p class="try-result" aria-live="polite"><strong data-try-fc>187</strong> <span>ppm</span></p>
+        <p class="try-note">Con la fórmula de <a href="estudios.html#tanaka-2001">Tanaka et al., 2001</a> (208 − 0,7 × edad). Es una estimación: tu FC máxima real puede ser bastante distinta.</p>
+        <a class="btn" href="herramientas.html?edad=30#zonas" data-try-link>Ver mis zonas</a>
+      </form>
+    </section>
+
+    <div class="ticker wrap" data-ticker aria-hidden="true"></div>
+
+    <section class="idea wrap">
+      <h2>Para quien entrena en serio y quiere entender qué pasa dentro de su cuerpo.</h2>
+      <p class="idea-sub">Fuerza, resistencia, Hyrox, CrossFit o entrenamiento híbrido: la fisiología que hay detrás, sea cual sea tu deporte.</p>
+      <div class="rules">
+        <div>
+          <h3>Cada dato, con su fuente.</h3>
+          <p>Lo que leas aquí, puedes ir a comprobarlo.</p>
+        </div>
+        <div>
+          <h3>Honestos con lo que no se sabe.</h3>
+          <p>Si la evidencia es un solo estudio, te lo decimos.</p>
+        </div>
+        <div>
+          <h3>Sin promesas.</h3>
+          <p>Ni kilos, ni porcentajes de mejora, ni plazos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="join wrap" id="comunidad">
+      <div class="join-text">
+        <h2>Únete a la comunidad <span class="accent">Lactac.</span></h2>
+        <p class="section-sub">Detrás de Lactac hay una persona que lee lo que escribes.</p>
+        <ul class="join-list">
+          <li>Recibe las fichas y los estudios nuevos.</li>
+          <li>Propón temas para las próximas fichas.</li>
+          <li>Pregunta tus dudas de fisiología del rendimiento.</li>
+        </ul>
+        <figure class="who-card">
+          <blockquote>Soy Óscar. Tengo el grado superior en Condicionamiento Físico y Fitness y estudio Ciencias de la Actividad Física y del Deporte. Lactac nace para compartir lo que aprendo sobre el rendimiento basado en la ciencia y consejos de suplementación.</blockquote>
+          <figcaption><a href="sobre.html">Óscar, de Lactac</a></figcaption>
+        </figure>
+        <ul class="social-chips">
+          <li><a href="https://www.instagram.com/lactac.es/">Instagram @lactac.es</a></li>
+          <li><a href="https://www.tiktok.com/@somos.lactac">TikTok @somos.lactac</a></li>
+          <li><a href="sobre.html#contacto">Escríbeme</a></li>
+        </ul>
+        <p class="join-note">Las dudas se responden de forma general. Si tienes una lesión o necesitas una dieta, consulta con un profesional.</p>
+      </div>
+      <!-- Formulario «Comunidad Lactac» de Brevo, con el diseño de la web. -->
+      <form class="join-form" method="post" action="https://de83f04d.sibforms.com/serve/MUIFANGVhciqbj1fe3E9Mh1OP9P4E4p5TLR9kGx_rdqRFphSxk8FHAoAgDPdAJeH6Q7vlBAPZ5bq5UYARHXiPAccqTpTXoYK5i1GTmYYoGkVT5zRqSYPMTc9cvrrQguqYfqOhBRfIhKQtdNy1sERKqSmfY6Iu5wfGTZQ31tuyYD3XXBSgmXZljEFFW5TCEeRllDNMiZ1lU4rT42mnA==">
+        <button class="lac lac-join" type="button" data-lac="presenta" data-lac-on="top" data-lac-cycle="pulgar,celebra,presenta" aria-label="Lac, la mascota de Lactac"></button>
+        <label for="join-email">Tu correo</label>
+        <input id="join-email" name="EMAIL" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <label class="join-consent">
+          <input type="checkbox" required>
+          <span>He leído la <a href="privacidad.html">política de privacidad</a> y quiero recibir correos de Lactac.</span>
+        </label>
+        <input class="join-check" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="es">
+        <input type="hidden" name="html_type" value="simple">
+        <button class="btn" type="submit">Unirme</button>
+        <p class="join-small">Puedes darte de baja cuando quieras desde cualquier correo.</p>
+      </form>
+    </section>
+
     <section class="latest wrap">
-      <h2>Lo último</h2>
+      <h2>Lo nuevo en Lactac</h2>
       <!-- Las tres primeras novedades de novedades.html -->
       <ul class="news-list">
         <li class="news-item">
@@ -131,66 +262,7 @@
           </div>
         </li>
       </ul>
-      <p class="latest-more"><a href="novedades.html">Ver todas las novedades</a></p>
-    </section>
-
-    <section class="pillars-home wrap">
-      <h2>Cuatro pilares</h2>
-      <div class="pillar-cards">
-        <a class="pillar-card" href="aprende.html#energia">
-          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="corre" aria-hidden="true"></span>
-          <img class="pillar-photo" src="assets/photos/energia-800.webp" srcset="assets/photos/energia-800.webp 800w, assets/photos/energia-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
-          <span class="pillar-num">01</span>
-          <h3>Energía y motor</h3>
-          <p>Sistemas energéticos, lactato, umbrales, VO2 máx, zonas.</p>
-          <span class="pillar-count">1 ficha</span>
-        </a>
-        <a class="pillar-card" href="aprende.html#adaptacion">
-          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="curl" aria-hidden="true"></span>
-          <img class="pillar-photo" src="assets/photos/adaptacion-800.webp" srcset="assets/photos/adaptacion-800.webp 800w, assets/photos/adaptacion-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
-          <span class="pillar-num">02</span>
-          <h3>Adaptación</h3>
-          <p>Cómo responde el cuerpo a la carga: fuerza, hipertrofia, resistencia, sobrecarga.</p>
-          <span class="pillar-count">1 ficha</span>
-        </a>
-        <a class="pillar-card" href="aprende.html#fatiga">
-          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="bosteza" aria-hidden="true"></span>
-          <img class="pillar-photo" src="assets/photos/fatiga-800.webp" srcset="assets/photos/fatiga-800.webp 800w, assets/photos/fatiga-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
-          <span class="pillar-num">03</span>
-          <h3>Fatiga y recuperación</h3>
-          <p>Agujetas, sueño, carga, sobreentrenamiento.</p>
-          <span class="pillar-count">1 ficha</span>
-        </a>
-        <a class="pillar-card" href="aprende.html#combustible">
-          <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="taza" aria-hidden="true"></span>
-          <img class="pillar-photo" src="assets/photos/combustible-800.webp" srcset="assets/photos/combustible-800.webp 800w, assets/photos/combustible-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
-          <span class="pillar-num">04</span>
-          <h3>Combustible</h3>
-          <p>Nutrición solo para rendir: hidratos, proteína, hidratación, cafeína.</p>
-          <span class="pillar-count">1 ficha</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="ticker wrap" data-ticker aria-hidden="true"></div>
-
-    <section class="idea wrap">
-      <h2>Para quien entrena en serio y quiere entender qué pasa dentro de su cuerpo.</h2>
-      <p class="idea-sub">Fuerza, resistencia, Hyrox, CrossFit o entrenamiento híbrido: la fisiología que hay detrás, sea cual sea tu deporte.</p>
-      <div class="rules">
-        <div>
-          <h3>Cada dato, con su fuente.</h3>
-          <p>Lo que leas aquí, puedes ir a comprobarlo.</p>
-        </div>
-        <div>
-          <h3>Honestos con lo que no se sabe.</h3>
-          <p>Si la evidencia es un solo estudio, te lo decimos.</p>
-        </div>
-        <div>
-          <h3>Sin promesas.</h3>
-          <p>Ni kilos, ni porcentajes de mejora, ni plazos.</p>
-        </div>
-      </div>
+      <p class="latest-more"><a class="btn btn-ghost" href="novedades.html">Ver todas las novedades</a></p>
     </section>
 
     <section class="who wrap" id="video">
@@ -203,33 +275,6 @@
           <figcaption>Voz sintética, generada con IA. <a href="videos.html">Ver todos los vídeos →</a></figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="join wrap" id="comunidad">
-      <div class="join-text">
-        <h2>Únete a la comunidad <span class="accent">Lactac.</span></h2>
-        <ul class="join-list">
-          <li>Recibe las fichas y los estudios nuevos.</li>
-          <li>Propón temas para las próximas fichas.</li>
-          <li>Pregunta tus dudas de fisiología del rendimiento.</li>
-        </ul>
-        <p class="join-note">Las dudas se responden de forma general. Si tienes una lesión o necesitas una dieta, consulta con un profesional.</p>
-      </div>
-      <!-- Formulario «Comunidad Lactac» de Brevo, con el diseño de la web. -->
-      <form class="join-form" method="post" action="https://de83f04d.sibforms.com/serve/MUIFANGVhciqbj1fe3E9Mh1OP9P4E4p5TLR9kGx_rdqRFphSxk8FHAoAgDPdAJeH6Q7vlBAPZ5bq5UYARHXiPAccqTpTXoYK5i1GTmYYoGkVT5zRqSYPMTc9cvrrQguqYfqOhBRfIhKQtdNy1sERKqSmfY6Iu5wfGTZQ31tuyYD3XXBSgmXZljEFFW5TCEeRllDNMiZ1lU4rT42mnA==">
-        <button class="lac lac-join" type="button" data-lac="presenta" data-lac-on="top" data-lac-cycle="pulgar,celebra,presenta" aria-label="Lac, la mascota de Lactac"></button>
-        <label for="join-email">Tu correo</label>
-        <input id="join-email" name="EMAIL" type="email" autocomplete="email" placeholder="tu@correo.com" required>
-        <label class="join-consent">
-          <input type="checkbox" required>
-          <span>He leído la <a href="privacidad.html">política de privacidad</a> y quiero recibir correos de Lactac.</span>
-        </label>
-        <input class="join-check" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="locale" value="es">
-        <input type="hidden" name="html_type" value="simple">
-        <button class="btn" type="submit">Unirme</button>
-        <p class="join-small">Puedes darte de baja cuando quieras desde cualquier correo.</p>
-      </form>
     </section>
   </main>
 
