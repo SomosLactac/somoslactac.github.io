@@ -257,6 +257,14 @@
       "autor": "Lactac (vídeo propio, animado con código)",
       "voz": "Sintética, ElevenLabs (voz Mateo)",
       "licencia": "Propia de Lactac"
+    },
+    {
+      "archivo": "assets/video/07-simulador.mp4, assets/video/07-simulador.webp",
+      "titulo": "Reel «¿Por qué te inclinas tanto en la sentadilla?»",
+      "donde": "Vídeos",
+      "autor": "Lactac (vídeo propio, animado con código)",
+      "voz": "Sintética, ElevenLabs (voz Rodrigo)",
+      "licencia": "Propia de Lactac"
     }
   ]
 }
