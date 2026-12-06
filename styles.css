@@ -937,3 +937,82 @@ html:has(.subnav) { scroll-padding-top: calc(var(--nav-h) + 104px); }
   .nav { gap: 4px 20px; }
 }
 .contact-chips { margin-block: 4px 24px; }
+
+/* =============================================================
+   Ideas de Mobbin (6-dic): pasos del lema, tres datos, pilares con más preguntas y citas con número volado
+   ============================================================= */
+/* Así se usa Lactac: los tres pasos del lema, unidos por una curva de lactato */
+.steps { padding-block: var(--gap-section) 0; }
+.steps h2, .facts h2 { margin-bottom: 20px; }
+.steps-body { position: relative; }
+.steps-curve { display: none; }
+.steps-list { display: grid; gap: 14px; padding: 0; list-style: none; counter-reset: none; }
+.steps-list li {
+  position: relative; display: grid; gap: 8px; align-content: start;
+  padding: clamp(20px, 2.6vw, 32px); background: var(--graphite);
+  box-shadow: inset 0 -3px 0 transparent; transition: box-shadow .25s;
+}
+.steps-list h3 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1; }
+.steps-list h3 a { text-decoration: none; }
+.steps-list h3 a::after { content: ""; position: absolute; inset: 0; }
+.steps-list p { color: var(--gray); max-width: 30em; }
+.step-num {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1.5px solid var(--lime); color: var(--lime); font-weight: 700;
+}
+.steps-list li:last-child .step-num { background: var(--lime); color: var(--black); }
+.step-go { margin-top: 6px; font-weight: 600; color: var(--lime); }
+.step-go::after { content: " ↓"; }
+.steps-list li:not(:last-child) .step-go::after { content: " →"; }
+@media (hover: hover) { .steps-list li:hover { box-shadow: inset 0 -3px 0 var(--lime); } }
+.steps-list li:focus-within { outline: 2px solid var(--lime); outline-offset: 3px; }
+.steps-list h3 a:focus-visible { outline: none; }
+@media (min-width: 860px) {
+  .steps-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .steps-body { padding-top: 80px; }
+  .steps-curve {
+    display: block; position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 64px; overflow: visible;
+  }
+  .steps-curve path { fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; }
+  .steps.is-draw .steps-curve { clip-path: inset(-10px 100% -10px 0); animation: steps-draw 1.6s cubic-bezier(.6,0,.2,1) forwards; }
+}
+@keyframes steps-draw { to { clip-path: inset(-10px 0 -10px 0); } }
+
+/* La fisiología, en tres datos: el número manda y la gráfica lo demuestra */
+.facts { padding-block: var(--gap-section) 0; scroll-margin-top: 24px; }
+.facts-grid { display: grid; gap: 16px; }
+.fact { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: clamp(22px, 3vw, 36px); background: var(--graphite); }
+.fact-num {
+  font-family: var(--display); font-weight: 900; font-stretch: 125%;
+  font-size: clamp(3.4rem, 7vw, 5.6rem); line-height: .9; color: var(--lime); letter-spacing: -.02em;
+}
+.fact-num span { font-size: .4em; letter-spacing: 0; margin-left: .08em; }
+.fact-text { font-size: 1.08em; font-weight: 600; max-width: 22em; }
+.fact .bars { align-self: stretch; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.fact .bars figcaption { font-family: var(--body); font-size: .85em; color: var(--gray); }
+.fact .bar-track { height: 14px; }
+.fact-go { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--bone); text-decoration-color: var(--lime); }
+@media (min-width: 960px) { .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Pilares: la tarjeta lleva al pilar y, dentro, cada pregunta a su sitio */
+.pillar-card .pillar-link { text-decoration: none; }
+.pillar-card .pillar-link::after { content: ""; position: absolute; inset: 0; }
+.pillar-card:focus-within { outline: 2px solid var(--lime); outline-offset: 3px; }
+.pillar-card .pillar-link:focus-visible { outline: none; }
+.pillar-start a, .pillar-more a { position: relative; z-index: 1; }
+.pillar-start a { text-decoration: none; }
+.pillar-start a:hover, .pillar-more a:hover { text-decoration: underline; text-decoration-color: var(--lime); }
+.pillar-more { display: grid; gap: 6px; margin-top: -4px; padding: 0; list-style: none; font-size: .92em; }
+.pillar-more a { display: inline-block; padding-block: 3px; color: var(--gray); text-decoration: none; }
+.pillar-more a::before { content: "→ "; color: var(--lime); }
+
+/* Citas con número volado: el texto se lee sin paréntesis y cada número lleva a su estudio */
+sup.cite { font-size: .7em; line-height: 0; margin-left: .05em; font-family: var(--mono); font-weight: 600; }
+sup.cite a {
+  padding: .1em .12em;
+  color: var(--lime); text-decoration: none; border-radius: 3px;
+}
+sup.cite a:hover, sup.cite a:focus-visible { background: var(--lime); color: var(--black); }
+sup.cite span { color: var(--gray); }
+.fuentes-num { padding-left: 1.6em; }
+.fuentes-num li::marker { color: var(--lime); font-family: var(--mono); font-size: .9em; }

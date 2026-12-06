@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261206r2">
+  <link rel="stylesheet" href="styles.css?v=20261206m1">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -47,7 +47,7 @@
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261206r1"></script>
+  <script defer src="main.js?v=20261206m1"></script>
   <script defer src="lac.js?v=20261203b"></script>
 </head>
 <body>
@@ -119,42 +119,133 @@
         aria-label="Lac, la mascota de Lactac. Púlsalo para que hable."></button>
     </section>
 
+    <section class="steps wrap" aria-labelledby="steps-title">
+      <h2 id="steps-title">Así se usa Lactac</h2>
+      <p class="section-sub">Tres pasos, los mismos del lema.</p>
+      <div class="steps-body">
+        <svg class="steps-curve" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M2 64 C 320 63, 560 59, 700 52 S 940 30, 1030 18 S 1150 4, 1198 2"/>
+        </svg>
+        <ol class="steps-list">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3><a href="aprende.html">Entiende</a></h3>
+            <p>Fichas que explican qué pasa en tu cuerpo cuando entrenas, con cada dato y su fuente.</p>
+            <span class="step-go" aria-hidden="true">Ir a Aprende</span>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3><a href="herramientas.html">Aplica</a></h3>
+            <p>Calculadoras y un simulador para llevarlo a tus números.</p>
+            <span class="step-go" aria-hidden="true">Ir a Herramientas</span>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3><a href="#comunidad">Progresa</a></h3>
+            <p>Únete a la comunidad y entérate de cada ficha nueva.</p>
+            <span class="step-go" aria-hidden="true">Unirme</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="pillars-home wrap" id="pilares">
       <h2>Elige por dónde empezar</h2>
-      <p class="section-sub">Cuatro pilares para entender qué pasa dentro de tu cuerpo cuando entrenas. Cada uno empieza por una pregunta.</p>
+      <p class="section-sub">Cuatro pilares para entender qué pasa dentro de tu cuerpo cuando entrenas. Empieza por una pregunta o elige la que más te toque.</p>
       <div class="pillar-cards">
-        <a class="pillar-card" href="aprende.html#energia">
+        <article class="pillar-card">
           <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="corre" aria-hidden="true"></span>
           <img class="pillar-photo" src="assets/photos/energia-800.webp" srcset="assets/photos/energia-800.webp 800w, assets/photos/energia-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
           <span class="pillar-num">01</span>
-          <h3>Energía y motor</h3>
+          <h3><a class="pillar-link" href="aprende.html#energia">Energía y motor</a></h3>
           <p>Sistemas energéticos, lactato, umbrales, VO2 máx, zonas.</p>
-          <span class="pillar-start"><span>Empieza por</span> ¿El VO2 máx lo es todo?</span>
-        </a>
-        <a class="pillar-card" href="aprende.html#adaptacion">
+          <div class="pillar-start"><span>Empieza por</span> <a href="aprende.html#vo2-max-todo">¿El VO2 máx lo es todo?</a></div>
+          <ul class="pillar-more" aria-label="Más de Energía y motor">
+              <li><a href="por-deporte.html#ritmo-running">¿Qué decide tu ritmo al correr?</a></li>
+              <li><a href="por-deporte.html#tiempo-hyrox">¿Qué decide tu tiempo en Hyrox?</a></li>
+              <li><a href="glosario.html#umbral-de-lactato">¿Qué es el umbral de lactato?</a></li>
+          </ul>
+        </article>
+        <article class="pillar-card">
           <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="curl" aria-hidden="true"></span>
           <img class="pillar-photo" src="assets/photos/adaptacion-800.webp" srcset="assets/photos/adaptacion-800.webp 800w, assets/photos/adaptacion-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
           <span class="pillar-num">02</span>
-          <h3>Adaptación</h3>
+          <h3><a class="pillar-link" href="aprende.html#adaptacion">Adaptación</a></h3>
           <p>Cómo responde el cuerpo a la carga: fuerza, hipertrofia, resistencia, sobrecarga.</p>
-          <span class="pillar-start"><span>Empieza por</span> ¿Qué pasa si entrenas siempre con el mismo peso?</span>
-        </a>
-        <a class="pillar-card" href="aprende.html#fatiga">
+          <div class="pillar-start"><span>Empieza por</span> <a href="aprende.html#mismo-peso">¿Qué pasa si entrenas siempre con el mismo peso?</a></div>
+          <ul class="pillar-more" aria-label="Más de Adaptación">
+              <li><a href="por-deporte.html#progresar-fuerza">¿Qué te hace progresar en fuerza?</a></li>
+              <li><a href="por-deporte.html#lanzamiento-balonmano">¿Qué hace que lances más fuerte?</a></li>
+              <li><a href="glosario.html#sobrecarga-progresiva">¿Qué es la sobrecarga progresiva?</a></li>
+          </ul>
+        </article>
+        <article class="pillar-card">
           <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="bosteza" aria-hidden="true"></span>
           <img class="pillar-photo" src="assets/photos/fatiga-800.webp" srcset="assets/photos/fatiga-800.webp 800w, assets/photos/fatiga-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
           <span class="pillar-num">03</span>
-          <h3>Fatiga y recuperación</h3>
+          <h3><a class="pillar-link" href="aprende.html#fatiga">Fatiga y recuperación</a></h3>
           <p>Agujetas, sueño, carga, sobreentrenamiento.</p>
-          <span class="pillar-start"><span>Empieza por</span> ¿Qué funciona de verdad contra las agujetas?</span>
-        </a>
-        <a class="pillar-card" href="aprende.html#combustible">
+          <div class="pillar-start"><span>Empieza por</span> <a href="aprende.html#agujetas">¿Qué funciona de verdad contra las agujetas?</a></div>
+          <ul class="pillar-more" aria-label="Más de Fatiga y recuperación">
+              <li><a href="glosario.html#efecto-serie-repetida">¿Qué es el efecto de la serie repetida?</a></li>
+              <li><a href="glosario.html#sobreentrenamiento">¿Qué es el sobreentrenamiento?</a></li>
+          </ul>
+        </article>
+        <article class="pillar-card">
           <span class="lac lac-card" data-lac="normal" data-lac-on="img" data-lac-hover="taza" aria-hidden="true"></span>
           <img class="pillar-photo" src="assets/photos/combustible-800.webp" srcset="assets/photos/combustible-800.webp 800w, assets/photos/combustible-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="800" height="450" alt="" loading="lazy" decoding="async">
           <span class="pillar-num">04</span>
-          <h3>Combustible</h3>
+          <h3><a class="pillar-link" href="aprende.html#combustible">Combustible</a></h3>
           <p>Nutrición solo para rendir: hidratos, proteína, hidratación, cafeína.</p>
-          <span class="pillar-start"><span>Empieza por</span> ¿La cafeína mejora el rendimiento?</span>
-        </a>
+          <div class="pillar-start"><span>Empieza por</span> <a href="aprende.html#cafeina">¿La cafeína mejora el rendimiento?</a></div>
+          <ul class="pillar-more" aria-label="Más de Combustible">
+              <li><a href="glosario.html#glucogeno">¿Qué es el glucógeno?</a></li>
+              <li><a href="glosario.html#efsa">¿Qué es la EFSA?</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="facts wrap" id="datos" aria-labelledby="facts-title">
+      <h2 id="facts-title">La fisiología, en tres datos</h2>
+      <p class="section-sub">Cada uno sale de un estudio que puedes leer entero en su ficha.</p>
+      <div class="facts-grid">
+        <article class="fact">
+          <p class="fact-num">22,9<span> %</span></p>
+          <p class="fact-text">creció el tríceps en 8 semanas subiendo el peso. Con el mismo peso, la mitad.</p>
+          <figure class="bars" data-bars>
+            <figcaption>Crecimiento del tríceps en 8 semanas</figcaption>
+            <div class="bar-row is-key"><span class="bar-label">Subiendo peso</span><span class="bar-track"><span class="bar" style="--v:100%"></span></span><span class="bar-value">22,9 %</span></div>
+            <div class="bar-row"><span class="bar-label">Mismo peso</span><span class="bar-track"><span class="bar" style="--v:50.7%"></span></span><span class="bar-value">11,6 %</span></div>
+            <div class="bar-row"><span class="bar-label">Sin entrenar</span><span class="bar-track"><span class="bar" style="--v:7.9%"></span></span><span class="bar-value">1,8 %</span></div>
+            <p class="bars-source">55 mujeres que no entrenaban. Fuente: <a href="estudios.html#kassiano-2026">Kassiano et al., 2026</a></p>
+          </figure>
+          <a class="fact-go" href="aprende.html#mismo-peso">¿Qué pasa si entrenas siempre con el mismo peso?</a>
+        </article>
+        <article class="fact">
+          <p class="fact-num">48,5<span> %</span></p>
+          <p class="fact-text">del tiempo de Hyrox se va en correr los 8 km, en los 100 mejores hombres PRO.</p>
+          <figure class="bars" data-bars>
+            <figcaption>Reparto del tiempo en Hyrox</figcaption>
+            <div class="bar-row is-key"><span class="bar-label">Correr 8 km</span><span class="bar-track"><span class="bar" style="--v:100%"></span></span><span class="bar-value">48,5 %</span></div>
+            <div class="bar-row"><span class="bar-label">8 estaciones</span><span class="bar-track"><span class="bar" style="--v:90.1%"></span></span><span class="bar-value">43,7 %</span></div>
+            <div class="bar-row"><span class="bar-label">Rox Zone</span><span class="bar-track"><span class="bar" style="--v:15.1%"></span></span><span class="bar-value">7,3 %</span></div>
+            <p class="bars-source">Temporada 2024/25. Fuente: <a href="estudios.html#rappelt-2026">Rappelt et al., 2026</a></p>
+          </figure>
+          <a class="fact-go" href="por-deporte.html#tiempo-hyrox">¿Qué decide tu tiempo en Hyrox?</a>
+        </article>
+        <article class="fact">
+          <p class="fact-num">2,3<span>/min</span></p>
+          <p class="fact-text">frenadas intensas por minuto en un partido de balonmano: tres veces más que aceleraciones.</p>
+          <figure class="bars" data-bars>
+            <figcaption>Acciones intensas por minuto en pista</figcaption>
+            <div class="bar-row is-key"><span class="bar-label">Frenadas</span><span class="bar-track"><span class="bar" style="--v:100%"></span></span><span class="bar-value">2,3</span></div>
+            <div class="bar-row"><span class="bar-label">Cambios de dirección</span><span class="bar-track"><span class="bar" style="--v:43.5%"></span></span><span class="bar-value">1,0</span></div>
+            <div class="bar-row"><span class="bar-label">Aceleraciones</span><span class="bar-track"><span class="bar" style="--v:30.4%"></span></span><span class="bar-value">0,7</span></div>
+            <p class="bars-source">Selección noruega femenina, 9 partidos. Fuente: <a href="estudios.html#luteberget-2017">Luteberget y Spencer, 2017</a></p>
+          </figure>
+          <a class="fact-go" href="por-deporte.html#partido-balonmano">¿Qué pide un partido de balonmano?</a>
+        </article>
       </div>
     </section>
 

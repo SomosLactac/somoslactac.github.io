@@ -1033,6 +1033,16 @@
     pinta();
   }
 
+  // Portada, «Así se usa Lactac»: la curva que une los tres pasos se dibuja al llegar a ella (una vez).
+  // Con movimiento reducido o sin IntersectionObserver se queda dibujada desde el principio.
+  function initSteps() {
+    var sec = $(".steps");
+    if (!sec || reduced || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { sec.classList.add("is-draw"); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(sec);
+  }
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -1058,6 +1068,7 @@
     safe(initFichaBar, "initFichaBar");
     safe(initSubnavSpy, "initSubnavSpy");
     safe(initProgress, "initProgress");
+    safe(initSteps, "initSteps");
 
     if (!reduced && window.gsap && window.ScrollTrigger) {
       try { gsap.registerPlugin(ScrollTrigger); } catch (_) {}
