@@ -1245,6 +1245,98 @@
     pinta();
   }
 
+  /* ---------- Tu Hyrox (por-deporte.html#tu-hyrox): qué parte de tu tiempo es correr ----------
+     Datos de la ficha #tiempo-hyrox: Rappelt 2026 (48,5 / 43,7 / 7,3 %), Brandt 2025 (más del 60 % corriendo)
+     y Gutiérrez-Hellín 2026 (16,1 → 13,6 km/h). No guarda nada. */
+  function leeTiempo(v) {
+    v = String(v || "").trim();
+    if (!v) return null;
+    var p = v.split(/[:.,']/);
+    if (p.length > 3 || p.some(function (x) { return !/^\d+$/.test(x); })) return NaN;
+    var n = p.map(Number);
+    if (n.length === 1) return n[0] * 60;
+    if (n.length === 2) return n[1] < 60 ? n[0] * 60 + n[1] : NaN;
+    return n[1] < 60 && n[2] < 60 ? n[0] * 3600 + n[1] * 60 + n[2] : NaN;
+  }
+  function escribeTiempo(seg) {
+    seg = Math.round(seg);
+    var h = Math.floor(seg / 3600), m = Math.floor(seg % 3600 / 60), s = seg % 60;
+    var dd = function (x) { return (x < 10 ? "0" : "") + x; };
+    return (h ? h + ":" + dd(m) : m) + ":" + dd(s);
+  }
+  function initHyrox() {
+    var tool = $("#tu-hyrox"), form = tool && $("form[data-hyrox]", tool);
+    if (!form) return;
+    var out = $(".hyx-res", tool), comp = $(".hyx-comp", tool), barTu = $(".hyx-tu", tool);
+    var pc = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " %"; };
+    var cite = function (n, id, txt) { return '<sup class="cite"><a href="estudios.html#' + id + '" aria-label="Fuente ' + n + ": " + txt + '">' + n + "</a></sup>"; };
+    function modo() { return $("input[name=modo]:checked", form).value; }
+    function cambiaModo() {
+      $$("[data-hyx-modo]", form).forEach(function (g) {
+        var on = g.getAttribute("data-hyx-modo") === modo();
+        g.hidden = !on;
+        $$("input", g).forEach(function (i) { i.disabled = !on; });
+      });
+      calcula();
+    }
+    function error(t) { out.classList.add("is-error"); out.textContent = t; comp.hidden = true; }
+    function calcula() {
+      out.classList.remove("is-error");
+      var f = form.elements, carrera = 0, est = 0, falta = 0, malo = "", c1 = null, c8 = null, largas = [];
+      function lee(nombre, etiqueta, min, max, que) {
+        var t = leeTiempo(f[nombre].value);
+        if (t === null) { falta++; return null; }
+        if (isNaN(t)) { malo = malo || "No entiendo «" + f[nombre].value.trim() + "» en " + etiqueta + ". Escríbelo como 4:30 o 4.30."; return null; }
+        if (t < min || t > max) { malo = malo || "En " + etiqueta + ", " + escribeTiempo(t) + " parece una errata: para " + que + " aceptamos de " + escribeTiempo(min) + " a " + escribeTiempo(max) + "."; return null; }
+        return t;
+      }
+      if (modo() === "total") {
+        carrera = lee("carrera", "la carrera", 16 * 60, 160 * 60, "los 8 km juntos") || 0;
+        est = lee("estaciones", "las estaciones", 8 * 20, 8 * 1800, "las 8 estaciones juntas") || 0;
+      } else {
+        for (var i = 1; i <= 8; i++) {
+          var c = lee("c" + i, "la carrera " + i, 120, 1200, "un tramo de carrera"), e = lee("e" + i, "la estación " + i, 20, 1800, "una estación");
+          if (c !== null) { carrera += c; if (i === 1) c1 = c; if (i === 8) c8 = c; }
+          if (e !== null) { est += e; largas.push([i, e]); }
+        }
+      }
+      var rox = leeTiempo(f.rox.value);
+      if (rox !== null && (isNaN(rox) || rox > 3600)) malo = malo || "No entiendo la Rox Zone. Escríbela como 6:30 (como mucho, 60 minutos).";
+      if (malo) return error(malo);
+      if (falta) {
+        out.textContent = modo() === "total" ? "Rellena tu carrera y tus estaciones." : "Faltan " + falta + " tiempos: rellena las 8 carreras y las 8 estaciones.";
+        comp.hidden = true; return;
+      }
+      var r = rox || 0, total = carrera + est + r;
+      var pr = carrera / total * 100, pe = est / total * 100, px = r / total * 100;
+      var html = "<strong>Correr: " + pc(pr) + "</strong>" +
+        "de tu tiempo (" + escribeTiempo(carrera) + " de " + escribeTiempo(total) + "). Estaciones: " + pc(pe) + (r ? "; Rox Zone: " + pc(px) : "") + ".";
+      html += '<span class="hyx-ref">' + (r
+        ? "En el top 100 de hombres PRO de 2024/25, correr fue el 48,5 %"
+        : "Sin Rox Zone, en el top 100 de hombres PRO de 2024/25 correr sale el 52,6 % (con ella, el 48,5 %)") +
+        cite(1, "rappelt-2026", "Rappelt et al., 2026") +
+        ", y en 11 amateurs en un Hyrox simulado, más del 60 %" + cite(2, "brandt-2025", "Brandt et al., 2025") + ".</span>";
+      if (c1 && c8) {
+        var d = (c8 / c1 - 1) * 100;
+        html += '<span class="hyx-ref">Tu carrera 8 (' + escribeTiempo(c8) + ") te llevó un " + pc(Math.abs(d)) + (d >= 0 ? " más" : " menos") + " que la 1 (" + escribeTiempo(c1) + "). En 24 hombres de PRO, el último km costó un 18 % más que el primero" +
+          cite(3, "gutierrez-hellin-2026", "Gutiérrez-Hellín et al., 2026") + ".</span>";
+      }
+      if (largas.length === 8) {
+        largas.sort(function (x, y) { return y[1] - x[1]; });
+        html += '<span class="hyx-ref">Tu estación más larga: la ' + largas[0][0] + " (" + escribeTiempo(largas[0][1]) + ").</span>";
+      }
+      out.innerHTML = html;
+      var w = [pr, pe, px];
+      $$(":scope > span", barTu).forEach(function (s, k) { s.style.setProperty("--w", w[k].toFixed(1)); });
+      $(".hy-run b", barTu).textContent = pc(pr);
+      $(".hy-est b", barTu).textContent = pc(pe);
+      comp.hidden = false;
+    }
+    $$("input[name=modo]", form).forEach(function (r) { r.addEventListener("change", cambiaModo); });
+    form.addEventListener("input", function (e) { if (e.target.name !== "modo") calcula(); });
+    cambiaModo();
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -1257,6 +1349,7 @@
     safe(initScrolly, "initScrolly");
     safe(initCalc, "initCalc");
     safe(initElige, "initElige");
+    safe(initHyrox, "initHyrox");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
     safe(initSearch, "initSearch");

@@ -1147,3 +1147,24 @@ sup.cite span { color: var(--gray); }
 .is-elige .elige-pista { display: inline; }
 .elige-dice { margin: 0; padding: 12px 14px; background: var(--black); border-left: 3px solid var(--lime); font-size: .92em; }
 @media (prefers-reduced-motion: reduce) { .scrolly-bars .bar-row, .has-scrolly .scrolly-esquema .flow-box { transition: none; } }
+
+/* ---------- Tu Hyrox (por-deporte.html#tu-hyrox) ---------- */
+.hyx { margin-top: clamp(24px, 3vw, 40px); }
+.hyx-modo { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; border: 0; margin: 0 0 4px; }
+.hyx-modo legend { width: 100%; margin-bottom: 8px; font-size: .92em; }
+.hyx-modo label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.hyx-modo input { width: 20px; height: 20px; accent-color: var(--lime); }
+.hyx-grupo { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.hyx-grupo[hidden] { display: none; }
+.hyx-tramos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.hyx-par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hyx-par .tool-input input { min-height: 44px; padding: 0 10px; }
+@media (min-width: 720px) { .hyx-grupo:not(.hyx-tramos) { grid-template-columns: 1fr 1fr; } }
+.hyx-pista { font-family: var(--mono); font-size: .8em; color: var(--gray); }
+.hyx-ref { display: block; margin-top: 10px; color: var(--bone); font-family: var(--body); font-size: .92em; }
+.hyx-comp { margin: 0; }
+.hyx-fila { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 10px; }
+.hyx-quien { font-family: var(--mono); font-size: .8em; color: var(--gray); }
+.hyx-fila .hy-bar { margin-top: 0; }
+.hyx-tu .hy-run { background: var(--lime); }
+@media (prefers-reduced-motion: no-preference) { .hyx-tu > span { transition: width .45s ease; } }

@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208h1">
+  <link rel="stylesheet" href="styles.css?v=20261209a1">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -45,7 +45,7 @@
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261208h1"></script>
+  <script defer src="main.js?v=20261209a1"></script>
   <script defer src="lac.js?v=20261203b"></script>
   <script type="application/ld+json" id="ld-lactac">
 {
@@ -375,6 +375,83 @@
             </ol>
           </details>
         </div>
+      </article>
+      <article class="tool hyx" id="tu-hyrox" data-buscar>
+        <h2>Tu Hyrox: ¿cuánto de tu tiempo es correr?</h2>
+        <p>Pon los tiempos de tu última carrera y mira qué parte se te fue corriendo, al lado del reparto de los mejores y del de un grupo de amateurs. Lo que escribes no se guarda ni se envía.</p>
+        <form class="tool-form hyx-form" data-hyrox novalidate onsubmit="return false">
+          <fieldset class="hyx-modo">
+            <legend>Cómo tienes tus tiempos</legend>
+            <label><input type="radio" name="modo" value="total" checked> Total de cada parte</label>
+            <label><input type="radio" name="modo" value="tramos"> Tramo a tramo</label>
+          </fieldset>
+          <div class="hyx-grupo" data-hyx-modo="total">
+            <div class="tool-field"><label for="hyx-carrera">Carrera, los 8 km juntos</label><span class="tool-input"><input id="hyx-carrera" name="carrera" type="text" inputmode="decimal" autocomplete="off" placeholder="h:mm:ss o mm:ss"></span></div>
+            <div class="tool-field"><label for="hyx-estaciones">Estaciones, las 8 juntas</label><span class="tool-input"><input id="hyx-estaciones" name="estaciones" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+          </div>
+          <div class="hyx-grupo hyx-tramos" data-hyx-modo="tramos" hidden>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c1">Carrera 1</label><span class="tool-input"><input id="hyx-c1" name="c1" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e1">Estación 1</label><span class="tool-input"><input id="hyx-e1" name="e1" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c2">Carrera 2</label><span class="tool-input"><input id="hyx-c2" name="c2" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e2">Estación 2</label><span class="tool-input"><input id="hyx-e2" name="e2" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c3">Carrera 3</label><span class="tool-input"><input id="hyx-c3" name="c3" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e3">Estación 3</label><span class="tool-input"><input id="hyx-e3" name="e3" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c4">Carrera 4</label><span class="tool-input"><input id="hyx-c4" name="c4" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e4">Estación 4</label><span class="tool-input"><input id="hyx-e4" name="e4" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c5">Carrera 5</label><span class="tool-input"><input id="hyx-c5" name="c5" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e5">Estación 5</label><span class="tool-input"><input id="hyx-e5" name="e5" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c6">Carrera 6</label><span class="tool-input"><input id="hyx-c6" name="c6" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e6">Estación 6</label><span class="tool-input"><input id="hyx-e6" name="e6" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c7">Carrera 7</label><span class="tool-input"><input id="hyx-c7" name="c7" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e7">Estación 7</label><span class="tool-input"><input id="hyx-e7" name="e7" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+                <div class="hyx-par">
+                  <div class="tool-field"><label for="hyx-c8">Carrera 8</label><span class="tool-input"><input id="hyx-c8" name="c8" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                  <div class="tool-field"><label for="hyx-e8">Estación 8</label><span class="tool-input"><input id="hyx-e8" name="e8" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+                </div>
+          </div>
+          <div class="tool-field"><label for="hyx-rox">Rox Zone (si la tienes)</label><span class="tool-input"><input id="hyx-rox" name="rox" type="text" inputmode="decimal" autocomplete="off" placeholder="mm:ss"></span></div>
+          <p class="hyx-pista">Escribe los tiempos como 4:30 o 4.30 (minutos y segundos), o 1:05:20 si pasa de la hora.</p>
+        </form>
+        <output class="tool-result hyx-res" aria-live="polite">Rellena tu carrera y tus estaciones.</output>
+        <figure class="hyx-comp" hidden>
+          <div class="hyx-fila"><span class="hyx-quien">Tú</span><div class="hy-bar hyx-tu" style="--run: 1; --est: 1; --rox: 1" aria-hidden="true"><span class="hy-run" style="--w: 0"><b>Correr</b></span><span class="hy-est" style="--w: 0"><b>Estaciones</b></span><span class="hy-rox" style="--w: 0"></span></div></div>
+          <div class="hyx-fila"><span class="hyx-quien">Top 100 PRO, hombres</span><div class="hy-bar" style="--run: 1; --est: 1; --rox: 1" aria-hidden="true"><span class="hy-run" style="--w: 48.5"><b>48,5 %</b></span><span class="hy-est" style="--w: 43.7"><b>43,7 %</b></span><span class="hy-rox" style="--w: 7.3"></span></div></div>
+          <p class="hy-leyenda" aria-hidden="true"><span>Correr</span><span>Estaciones</span><span>Rox Zone</span></p>
+          <figcaption class="bars-source">Top 100 de hombres PRO, temporada 2024/25. Fuente: <a href="estudios.html#rappelt-2026">Rappelt et al., 2026</a></figcaption>
+        </figure>
+        <details class="fuentes tool-mas">
+          <summary>Cómo se calcula</summary>
+          <p>Sumamos tus partes y dividimos cada una entre el total. Si no pones la Rox Zone, el total es carrera más estaciones, y te enseñamos también el reparto de los mejores sin Rox Zone (52,6 % correr), que sale de sus dos datos: 48,5 / (48,5 + 43,7)<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>.</p>
+          <p>Tramo a tramo, además comparamos tu carrera 8 con tu carrera 1. En 24 hombres de PRO, la velocidad pasó de 16,1 km/h en el primer kilómetro a 13,6 en el último<sup class="cite"><a href="estudios.html#gutierrez-hellin-2026" aria-label="Fuente 3: Gutiérrez-Hellín et al., 2026">3</a></sup>: a la misma distancia, eso es tardar un 18 % más en el último (16,1 / 13,6). Ese 18 % es una cuenta nuestra con sus dos datos.</p>
+        </details>
+        <details class="fuentes tool-mas">
+          <summary>Límites</summary>
+          <p>El reparto de los mejores es solo de hombres del top 100 de PRO; de mujeres y de otras categorías no tenemos el dato. El de los amateurs sale de 11 personas en un Hyrox simulado, con las carreras en cinta<sup class="cite"><a href="estudios.html#brandt-2025" aria-label="Fuente 2: Brandt et al., 2025">2</a></sup>, y no consta cómo contaron la Rox Zone.</p>
+          <p>Hasta 2024/25 los tramos de carrera no medían lo mismo en todas las sedes<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>: si tu carrera es de antes, compara con cuidado. Del estudio del ritmo solo hemos podido leer el resumen<sup class="cite"><a href="estudios.html#gutierrez-hellin-2026" aria-label="Fuente 3: Gutiérrez-Hellín et al., 2026">3</a></sup>. Que tu reparto se parezca o no al de otros no dice qué tienes que entrenar: son descripciones, no causas.</p>
+          <p>Para cazar erratas, la calculadora no acepta tramos de carrera de menos de 2 minutos o más de 20, ni estaciones de menos de 20 segundos o más de 30 minutos. Esos topes son nuestros, no de un estudio.</p>
+        </details>
+        <details class="fuentes">
+          <summary>Referencias</summary>
+          <ol class="fuentes-num">
+            <li><a href="estudios.html#rappelt-2026">Rappelt et al., 2026</a> Front Physiol. Casi 40 000 resultados PRO y ELITE de siete temporadas.</li>
+            <li><a href="estudios.html#brandt-2025">Brandt et al., 2025</a> Front Physiol. Hyrox simulado con 11 atletas amateur.</li>
+            <li><a href="estudios.html#gutierrez-hellin-2026">Gutiérrez-Hellín et al., 2026</a> Int J Sports Physiol Perform. Intensidad de carrera en el Hyrox de Madrid 2025 (solo resumen leído).</li>
+          </ol>
+        </details>
       </article>
       <div class="sport-more">
         <p class="ficha-meta">Sigue por aquí</p>
