@@ -1337,6 +1337,95 @@
     cambiaModo();
   }
 
+  /* ---------- Curva de lactato de Inicio: un punto que se arrastra (ratón, dedo y flechas) ----------
+     Las zonas salen del glosario (Faude 2009): por debajo del umbral 1, entre los dos y por encima del 2.
+     La curva es un esquema: no da límites numéricos, así que las zonas se describen sin números. */
+  var ZONAS_HC = [
+    { n: "Zona 1 · Por debajo del umbral 1", t: "El lactato en sangre todavía no ha empezado a subir por encima del de reposo." },
+    { n: "Zona 2 · Entre los dos umbrales", t: "El lactato ya sube, pero su producción y su eliminación aún se equilibran. El umbral 2 es la intensidad más alta a la que siguen en equilibrio." },
+    { n: "Zona 3 · Por encima del umbral 2", t: "La eliminación ya no compensa la producción: mientras mantengas el esfuerzo, el lactato sigue subiendo." }
+  ];
+  function initCurvaLactato() {
+    var box = $("[data-hc]"), svg = $(".chart-hero"), curva = svg && $(".curve", svg);
+    if (!box || !curva || !curva.getTotalLength) return;
+    var hero = box.parentNode, punto = $(".hc-punto", box), lect = $(".hc-lectura", box);
+    var U1 = 600, U2 = 723, X0 = 20, X1 = 985;
+    // Puntos de la curva, de izquierda a derecha, para saber la altura en cada x
+    var L = curva.getTotalLength(), pts = [];
+    for (var i = 0; i <= 400; i++) { var q = curva.getPointAtLength(L * i / 400); pts.push([q.x, q.y]); }
+    function yEn(x) {
+      for (var k = 1; k < pts.length; k++) if (pts[k][0] >= x) {
+        var a = pts[k - 1], b = pts[k], f = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * f;
+      }
+      return pts[pts.length - 1][1];
+    }
+    var x = 420, zona = -1, tocado = false;
+    var escritorio = matchMedia("(min-width: 1024px)");
+    function coloca() {
+      var m = svg.getScreenCTM(), hr = hero.getBoundingClientRect();
+      if (!m) return;
+      var pt = svg.createSVGPoint(); pt.x = x; pt.y = yEn(x);
+      var p = pt.matrixTransform(m);
+      var px = p.x - hr.left, py = p.y - hr.top;
+      punto.style.left = px + "px"; punto.style.top = py + "px";
+      if (escritorio.matches) {
+        var w = lect.offsetWidth, h = lect.offsetHeight, derecha = x < 560;
+        var lx = derecha ? px + 28 : px - 28 - w;
+        var ly = Math.max(96, Math.min(py - h - 24, hr.height - h - 16));
+        lect.style.left = Math.max(8, Math.min(lx, hr.width - w - 8)) + "px";
+        lect.style.top = ly + "px";
+      } else { lect.style.left = ""; lect.style.top = ""; }
+    }
+    function pinta() {
+      var z = x < U1 ? 0 : x < U2 ? 1 : 2;
+      var v = Math.round((x - X0) / (X1 - X0) * 100);
+      punto.setAttribute("aria-valuenow", v);
+      punto.setAttribute("aria-valuetext", ZONAS_HC[z].n);
+      if (z !== zona) {
+        zona = z;
+        $(".hc-zona", lect).textContent = ZONAS_HC[z].n;
+        $(".hc-txt", lect).textContent = ZONAS_HC[z].t;
+        box.setAttribute("data-zona", z + 1);
+      }
+      coloca();
+    }
+    function mueve(nx) { x = Math.max(X0, Math.min(X1, nx)); if (!tocado) { tocado = true; box.classList.add("is-tocado"); } pinta(); }
+    function xDeRaton(e) {
+      var m = svg.getScreenCTM(); if (!m) return x;
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      return pt.matrixTransform(m.inverse()).x;
+    }
+    punto.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      punto.setPointerCapture(e.pointerId);
+      box.classList.add("is-arrastrando");
+      punto.focus({ preventScroll: true });
+    });
+    punto.addEventListener("pointermove", function (e) { if (punto.hasPointerCapture(e.pointerId)) mueve(xDeRaton(e)); });
+    var suelta = function () { box.classList.remove("is-arrastrando"); };
+    punto.addEventListener("pointerup", suelta);
+    punto.addEventListener("pointercancel", suelta);
+    punto.addEventListener("keydown", function (e) {
+      var paso = (X1 - X0) / 50, k = e.key;
+      if (k === "ArrowRight" || k === "ArrowUp") mueve(x + paso);
+      else if (k === "ArrowLeft" || k === "ArrowDown") mueve(x - paso);
+      else if (k === "PageUp") mueve(x + paso * 5);
+      else if (k === "PageDown") mueve(x - paso * 5);
+      else if (k === "Home") mueve(X0);
+      else if (k === "End") mueve(X1);
+      else if (k === "Escape") { box.classList.remove("is-tocado"); tocado = false; return; }
+      else return;
+      e.preventDefault();
+    });
+    window.addEventListener("resize", coloca);
+    if (escritorio.addEventListener) escritorio.addEventListener("change", coloca);
+    box.hidden = false;
+    pinta();
+    // Aparece cuando la curva ya está dibujada
+    trasIntro(function () { setTimeout(function () { box.classList.add("is-listo"); coloca(); }, reduced ? 0 : 2200); });
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -1350,6 +1439,7 @@
     safe(initCalc, "initCalc");
     safe(initElige, "initElige");
     safe(initHyrox, "initHyrox");
+    safe(initCurvaLactato, "initCurvaLactato");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
     safe(initSearch, "initSearch");

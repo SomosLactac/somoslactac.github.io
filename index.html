@@ -96,24 +96,36 @@
           </ul>
         </div>
       </div>
-      <svg class="chart chart-hero" data-chart="load" viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Esquema de una curva de lactato: plana al principio y, a partir del umbral, se dispara al subir la intensidad.">
+      <svg class="chart chart-hero" data-chart="load" viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Esquema de una curva de lactato: plana al principio; a partir del umbral 1 empieza a subir y, pasado el umbral 2, se dispara al subir la intensidad.">
         <defs>
           <linearGradient id="zona-roja" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#FF4D2E" stop-opacity="0"/>
             <stop offset="1" stop-color="#FF4D2E" stop-opacity=".3"/>
           </linearGradient>
         </defs>
-        <rect class="after" fill="url(#zona-roja)" x="600" y="0" width="400" height="520"/>
+        <rect class="after" fill="url(#zona-roja)" x="723" y="0" width="277" height="520"/>
         <line class="axis" x1="0" y1="520" x2="1000" y2="520"/>
         <line class="after zone-line" x1="600" y1="462" x2="600" y2="520"/>
+        <line class="after zone-line" x1="723" y1="397" x2="723" y2="520"/>
         <path class="draw curve" pathLength="1" d="M0 500 C 250 492, 470 488, 600 462 C 720 436, 790 330, 850 220 S 930 60, 990 40"/>
         <circle class="after dot" cx="600" cy="462" r="9"/>
-        <text class="after" x="588" y="436" text-anchor="end">Umbral</text>
+        <circle class="after dot" cx="723" cy="397" r="9"/>
+        <text class="after" x="588" y="436" text-anchor="end">Umbral 1</text>
+        <text class="after" x="711" y="378" text-anchor="end">Umbral 2</text>
         <text x="820" y="60" text-anchor="end">Lactato</text>
         <text x="995" y="552" text-anchor="end">Intensidad</text>
         <text x="0" y="552">Esquema, no son datos reales</text>
       </svg>
-      <button class="lac lac-hero" type="button" data-lac="normal" data-lac-on="chart:760,520" data-lac-delay="1300" data-lac-hello="¡Hola! Soy Lac."
+      <div class="hc" data-hc hidden>
+        <div class="hc-punto" role="slider" tabindex="0" aria-label="Intensidad en la curva de lactato" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-describedby="hc-lectura"><span class="hc-pista" aria-hidden="true">Arrástrame</span></div>
+        <div class="hc-lectura" id="hc-lectura" aria-live="polite">
+          <p class="hc-zona"></p>
+          <p class="hc-txt"></p>
+          <p class="hc-energia">¿Qué sistema pone la energía? Depende sobre todo de la intensidad y de cuánto dura el esfuerzo (<a href="estudios.html#hargreaves-2020">Hargreaves y Spriet, 2020</a>). Si vas a tope, el aeróbico pone más de la mitad a partir de los 78,6 segundos: <a href="aprende.html#a-tope">míralo en la ficha</a> (<a href="estudios.html#gastin-2026">Gastin y Suppiah, 2026</a>).</p>
+          <p class="hc-fuente">Zonas y umbrales: <a href="estudios.html#faude-2009">Faude et al., 2009</a> · <a href="glosario.html#zonas-de-entrenamiento">Zonas en el glosario</a>. La curva es un esquema: dónde caen tus umbrales solo lo dice una prueba de esfuerzo.</p>
+        </div>
+      </div>
+      <button class="lac lac-hero" type="button" data-lac="normal" data-lac-on="chart:890,520" data-lac-delay="1300" data-lac-hello="¡Hola! Soy Lac."
         data-lac-cycle="senala,corre,piensa,pulgar,curl,celebra"
         data-lac-says="Esta es la curva de lactato.|Pasado el umbral, se dispara.|Aquí cada dato lleva su fuente.|Si no se sabe, te lo digo.|Entiende, aplica…|¡…y progresa!"
         aria-label="Lac, la mascota de Lactac. Púlsalo para que hable."></button>
