@@ -1138,6 +1138,29 @@
     });
   }
 
+  // Fichas «toca y elige»: en una gráfica de barras con data-elige, cada fila con data-dice se puede tocar;
+  // se resalta y su explicación sale en [data-elige-dice]. La que ya lleva .is-key es la de partida.
+  function initElige() {
+    $$("figure[data-elige]").forEach(function (fig) {
+      var filas = $$(".bar-row[data-dice]", fig), dice = $("[data-elige-dice]", fig);
+      if (!filas.length || !dice) return;
+      function elige(f) {
+        filas.forEach(function (g) { g.classList.toggle("is-key", g === f); g.setAttribute("aria-pressed", g === f ? "true" : "false"); });
+        dice.textContent = $(".bar-label", f).textContent + ": " + f.getAttribute("data-dice").replace(/^./, function (c) { return c.toLowerCase(); });
+      }
+      filas.forEach(function (f) {
+        f.setAttribute("role", "button");
+        f.setAttribute("tabindex", "0");
+        f.setAttribute("aria-pressed", f.classList.contains("is-key") ? "true" : "false");
+        f.addEventListener("click", function () { elige(f); });
+        f.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elige(f); }
+        });
+      });
+      fig.classList.add("is-elige");
+    });
+  }
+
   // Fichas que se cuentan al bajar: el paso que está a media pantalla manda en la gráfica fija (.scrolly-fig).
   // Pieza común para todas las fichas; cada paso (li.paso) dice qué cambia con atributos:
   //   data-slot-NOMBRE="texto"  → escribe ese texto en el [data-slot="NOMBRE"] de la gráfica
@@ -1233,6 +1256,7 @@
     safe(initFoco, "initFoco");
     safe(initScrolly, "initScrolly");
     safe(initCalc, "initCalc");
+    safe(initElige, "initElige");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
     safe(initSearch, "initSearch");

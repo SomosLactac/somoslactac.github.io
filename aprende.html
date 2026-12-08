@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208g9">
+  <link rel="stylesheet" href="styles.css?v=20261208h1">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -45,7 +45,7 @@
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261208g9"></script>
+  <script defer src="main.js?v=20261208h1"></script>
   <script defer src="lac.js?v=20261203b"></script>
   <script type="application/ld+json" id="ld-lactac">
 {
@@ -60,7 +60,7 @@
    "url": "https://somoslactac.github.io/aprende.html#vo2-max-todo",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "El VO2 máx es la cantidad máxima de oxígeno que puedes consumir y marca el techo de tu rendimiento de resistencia: nadie aguanta mucho tiempo por encima del 100 % de su VO2 máx. Pero no lo explica todo. En resistencia pesan tres factores: el VO2 máx, el umbral de lactato y la eficiencia, es decir, cuánto oxígeno te cuesta ir a una velocidad o potencia. En corredores de élite con un VO2 máx parecido, la economía de carrera predice mejor el rendimiento que el VO2 máx. Y la velocidad en el umbral, que reúne los tres factores, es el mejor predictor fisiológico en carrera de fondo. No midas tu progreso solo por el VO2 máx: mejorar el umbral y la economía también te hace más rápido. El VO2 máx sí se entrena: en 37 estudios con gente sedentaria o poco activa, el entrenamiento interválico lo subió una media de 0,51 litros por minuto en 6 a 13 semanas. Para la economía, el entrenamiento de fuerza es una de las vías que se estudian."
+    "text": "Baja y mira cómo encaja cada pieza del rendimiento de resistencia. VO2 máx×Umbral de lactato ↓ Oxígeno que puedes sostener×Eficiencia ↓ Velocidad o potencia Esquema basado en Joyner y Coyle, 2008 El techo. El VO2 máx es la cantidad máxima de oxígeno que puedes consumir y marca el techo de tu rendimiento de resistencia: nadie aguanta mucho tiempo por encima del 100 % de su VO2 máx. Tres piezas. Pero no lo explica todo. En resistencia pesan tres factores: el VO2 máx, el umbral de lactato y la eficiencia, es decir, cuánto oxígeno te cuesta ir a una velocidad o potencia. La eficiencia decide. En corredores de élite con un VO2 máx parecido, la economía de carrera predice mejor el rendimiento que el VO2 máx. Y la velocidad en el umbral, que reúne los tres factores, es el mejor predictor fisiológico en carrera de fondo. No midas tu progreso solo por el VO2 máx: mejorar el umbral y la economía también te hace más rápido. El VO2 máx sí se entrena: en 37 estudios con gente sedentaria o poco activa, el entrenamiento interválico lo subió una media de 0,51 litros por minuto en 6 a 13 semanas. Para la economía, el entrenamiento de fuerza es una de las vías que se estudian."
    }
   },
   {
@@ -78,7 +78,7 @@
    "url": "https://somoslactac.github.io/aprende.html#mismo-peso",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Un estudio repartió en tres grupos los brazos de 55 mujeres que no entrenaban. En 8 semanas, el tríceps creció un 11,6 % con el mismo peso y un 22,9 % subiéndolo. Sin entrenar, un 1,8 %. Subir peso no es la única forma de progresar: en otros dos estudios, sumar repeticiones dio un crecimiento parecido. Si te sobran una o dos repeticiones de las que buscas, sube el peso entre un 2 y un 10 %. Sumar repeticiones es otra forma de progresar."
+    "text": "Baja y mira cómo creció el músculo en cada grupo. Sin entrenar 1,8 % crecimiento del tríceps en 8 semanas Sin entrenar1,8 % Mismo peso11,6 % Subiendo peso22,9 % Fuente: Kassiano et al., 2026 Sentadilla con barra. Vídeo de Tima Miroshnichenko (Pexels) Sin entrenar. Un estudio repartió en tres grupos los brazos de 55 mujeres que no entrenaban. En 8 semanas, el tríceps del grupo que no entrenó creció un 1,8 %. Mismo peso. Entrenando siempre con el mismo peso, el tríceps creció un 11,6 %. Subiendo peso. Subiendo el peso, un 22,9 %: casi el doble que con el mismo peso. Otra forma de progresar. Subir peso no es la única forma de progresar: en otros dos estudios, sumar repeticiones dio un crecimiento parecido. Si te sobran una o dos repeticiones de las que buscas, sube el peso entre un 2 y un 10 %. Sumar repeticiones es otra forma de progresar."
    }
   },
   {
@@ -163,14 +163,29 @@
         </svg>
         <figcaption>Esquema, no son datos reales</figcaption>
       </figure>
-      <article class="ficha" id="vo2-max-todo">
+      <article class="ficha ficha-scrolly" id="vo2-max-todo">
         <div class="ficha-text">
           <h3>¿El VO2 máx lo es todo?</h3>
           <section class="ficha-block">
             <h4>Qué se sabe</h4>
-            <p>El <a href="glosario.html#vo2-max">VO2 máx</a> es la cantidad máxima de oxígeno que puedes consumir y marca el techo de tu rendimiento de resistencia: nadie aguanta mucho tiempo por encima del 100 % de su VO2 máx<sup class="cite"><a href="estudios.html#bassett-2000" aria-label="Fuente 1: Bassett y Howley, 2000">1</a></sup>.</p>
-            <p>Pero no lo explica todo. En resistencia pesan tres factores: el VO2 máx, el <a href="glosario.html#umbral-de-lactato">umbral de lactato</a> y la eficiencia, es decir, cuánto oxígeno te cuesta ir a una velocidad o potencia<sup class="cite"><a href="estudios.html#joyner-2008" aria-label="Fuente 2: Joyner y Coyle, 2008">2</a></sup>.</p>
-            <p>En corredores de élite con un VO2 máx parecido, la <a href="glosario.html#economia-de-carrera">economía de carrera</a> predice mejor el rendimiento que el VO2 máx<sup class="cite"><a href="estudios.html#saunders-2004" aria-label="Fuente 3: Saunders et al., 2004">3</a></sup>. Y la velocidad en el umbral, que reúne los tres factores, es el mejor predictor fisiológico en carrera de fondo<sup class="cite"><a href="estudios.html#bassett-2000" aria-label="Fuente 1: Bassett y Howley, 2000">1</a></sup>.</p>
+            <p>Baja y mira cómo encaja cada pieza del rendimiento de resistencia.</p>
+            <div class="scrolly">
+              <figure class="scrolly-fig scrolly-esquema" data-paso="1" aria-label="Esquema: el VO2 máx y el umbral de lactato marcan el oxígeno que puedes sostener; con la eficiencia, eso da tu velocidad o potencia.">
+                <div class="flow scrolly-flow" aria-hidden="true">
+                  <div class="flow-step"><span class="flow-box fb-vo2">VO2 máx</span><span class="flow-op">×</span><span class="flow-box fb-umb">Umbral de lactato</span></div>
+                  <span class="flow-arrow">↓</span>
+                  <div class="flow-step"><span class="flow-box flow-mid fb-mid">Oxígeno que puedes sostener</span><span class="flow-op">×</span><span class="flow-box fb-efi">Eficiencia</span></div>
+                  <span class="flow-arrow">↓</span>
+                  <div class="flow-step"><span class="flow-box flow-key fb-key">Velocidad o potencia</span></div>
+                </div>
+                <p class="bars-source">Esquema basado en <a href="estudios.html#joyner-2008">Joyner y Coyle, 2008</a></p>
+              </figure>
+              <ol class="scrolly-pasos">
+                <li class="paso"><p><strong>El techo.</strong> El <a href="glosario.html#vo2-max">VO2 máx</a> es la cantidad máxima de oxígeno que puedes consumir y marca el techo de tu rendimiento de resistencia: nadie aguanta mucho tiempo por encima del 100 % de su VO2 máx<sup class="cite"><a href="estudios.html#bassett-2000" aria-label="Fuente 1: Bassett y Howley, 2000">1</a></sup>.</p></li>
+                <li class="paso"><p><strong>Tres piezas.</strong> Pero no lo explica todo. En resistencia pesan tres factores: el VO2 máx, el <a href="glosario.html#umbral-de-lactato">umbral de lactato</a> y la eficiencia, es decir, cuánto oxígeno te cuesta ir a una velocidad o potencia<sup class="cite"><a href="estudios.html#joyner-2008" aria-label="Fuente 2: Joyner y Coyle, 2008">2</a></sup>.</p></li>
+                <li class="paso"><p><strong>La eficiencia decide.</strong> En corredores de élite con un VO2 máx parecido, la <a href="glosario.html#economia-de-carrera">economía de carrera</a> predice mejor el rendimiento que el VO2 máx<sup class="cite"><a href="estudios.html#saunders-2004" aria-label="Fuente 3: Saunders et al., 2004">3</a></sup>. Y la velocidad en el umbral, que reúne los tres factores, es el mejor predictor fisiológico en carrera de fondo<sup class="cite"><a href="estudios.html#bassett-2000" aria-label="Fuente 1: Bassett y Howley, 2000">1</a></sup>.</p></li>
+              </ol>
+            </div>
           </section>
           <section class="ficha-block ficha-apply" id="vo2-max-todo-aplicar">
             <h4>Cómo aplicarlo</h4>
@@ -191,15 +206,6 @@
             </ol>
           </details>
         </div>
-        <figure class="flow" aria-label="Esquema: el VO2 máx y el umbral de lactato marcan el oxígeno que puedes sostener; con la eficiencia, eso da tu velocidad o potencia.">
-          <figcaption class="flow-title">Qué decide tu rendimiento de resistencia</figcaption>
-          <div class="flow-step"><span class="flow-box">VO2 máx</span><span class="flow-op" aria-hidden="true">×</span><span class="flow-box">Umbral de lactato</span></div>
-          <span class="flow-arrow" aria-hidden="true">↓</span>
-          <div class="flow-step"><span class="flow-box flow-mid">Oxígeno que puedes sostener</span><span class="flow-op" aria-hidden="true">×</span><span class="flow-box">Eficiencia</span></div>
-          <span class="flow-arrow" aria-hidden="true">↓</span>
-          <div class="flow-step"><span class="flow-box flow-key">Velocidad o potencia</span></div>
-          <p class="bars-source">Esquema basado en <a href="estudios.html#joyner-2008">Joyner y Coyle, 2008</a></p>
-        </figure>
       </article>
       <article class="ficha ficha-scrolly" id="a-tope">
         <div class="ficha-text">
@@ -269,13 +275,37 @@
         <p class="covers">Cómo responde el cuerpo a la carga: fuerza, <a href="glosario.html#hipertrofia">hipertrofia</a>, resistencia, <a href="glosario.html#sobrecarga-progresiva">sobrecarga</a>.</p>
         <img class="pillar-photo" src="assets/photos/adaptacion-800.webp" srcset="assets/photos/adaptacion-800.webp 800w, assets/photos/adaptacion-1600.webp 1600w" sizes="(min-width: 960px) 40vw, 100vw" width="800" height="450" alt="Peso muerto con barra cargada, a punto de despegar del suelo." loading="lazy" decoding="async">
       </div>
-      <article class="ficha" id="mismo-peso">
+      <article class="ficha ficha-scrolly" id="mismo-peso">
         <div class="ficha-text">
           <h3>¿Qué pasa si entrenas siempre con el mismo peso?</h3>
           <section class="ficha-block">
             <h4>Qué se sabe</h4>
-            <p>Un estudio<sup class="cite"><a href="estudios.html#kassiano-2026" aria-label="Fuente 1: Kassiano et al., 2026">1</a></sup> repartió en tres grupos los brazos de 55 mujeres que no entrenaban. En 8 semanas, el tríceps creció un 11,6 % con el mismo peso y un 22,9 % subiéndolo. Sin entrenar, un 1,8 %.</p>
-            <p>Subir peso no es la única forma de progresar: en otros dos estudios<sup class="cite"><a href="estudios.html#plotkin-2022" aria-label="Fuente 2: Plotkin et al., 2022">2</a><span aria-hidden="true">,</span><a href="estudios.html#chaves-2024" aria-label="Fuente 3: Chaves et al., 2024">3</a></sup>, sumar repeticiones dio un crecimiento parecido.</p>
+            <p>Baja y mira cómo creció el músculo en cada grupo.</p>
+            <div class="scrolly">
+              <figure class="scrolly-fig scrolly-mismo-peso" data-paso="1" aria-label="Gráfica: crecimiento del tríceps en 8 semanas. Sin entrenar, 1,8 %; con el mismo peso, 11,6 %; subiendo el peso, 22,9 %.">
+                <div class="scrolly-read" aria-hidden="true">
+                  <span class="scrolly-k" data-slot="k">Sin entrenar</span>
+                  <span class="scrolly-t" data-slot="t">1,8 %</span>
+                  <span class="scrolly-k" data-slot="nota">crecimiento del tríceps en 8 semanas</span>
+                </div>
+                <div class="bars scrolly-bars scrolly-grupos" data-solo="1 2 3">
+                  <div class="bar-row g1"><span class="bar-label">Sin entrenar</span><span class="bar-track"><span class="bar" style="--v:7.9%"></span></span><span class="bar-value">1,8 %</span></div>
+                  <div class="bar-row g2"><span class="bar-label">Mismo peso</span><span class="bar-track"><span class="bar" style="--v:50.7%"></span></span><span class="bar-value">11,6 %</span></div>
+                  <div class="bar-row g3 is-key"><span class="bar-label">Subiendo peso</span><span class="bar-track"><span class="bar" style="--v:100%"></span></span><span class="bar-value">22,9 %</span></div>
+                  <p class="bars-source">Fuente: <a href="estudios.html#kassiano-2026">Kassiano et al., 2026</a></p>
+                </div>
+                <figure class="clip scrolly-clip" data-solo="4">
+                  <video src="assets/video/sentadilla.mp4" poster="assets/video/sentadilla-poster.webp" width="960" height="540" muted loop playsinline preload="none" data-autoplay aria-label="Vídeo sin sonido: sentadilla con barra, repetición tras repetición."></video>
+                  <figcaption>Sentadilla con barra. Vídeo de <a href="https://www.pexels.com/video/side-view-of-a-man-doing-barbell-squats-5319759/">Tima Miroshnichenko</a> (Pexels)</figcaption>
+                </figure>
+              </figure>
+              <ol class="scrolly-pasos">
+                <li class="paso" data-slot-k="Sin entrenar" data-slot-t="1,8 %" data-slot-nota="crecimiento del tríceps en 8 semanas"><p><strong>Sin entrenar.</strong> Un estudio<sup class="cite"><a href="estudios.html#kassiano-2026" aria-label="Fuente 1: Kassiano et al., 2026">1</a></sup> repartió en tres grupos los brazos de 55 mujeres que no entrenaban. En 8 semanas, el tríceps del grupo que no entrenó creció un 1,8 %.</p></li>
+                <li class="paso" data-slot-k="Mismo peso" data-slot-t="11,6 %" data-slot-nota="crecimiento del tríceps en 8 semanas"><p><strong>Mismo peso.</strong> Entrenando siempre con el mismo peso, el tríceps creció un 11,6 %.</p></li>
+                <li class="paso" data-slot-k="Subiendo peso" data-slot-t="22,9 %" data-slot-nota="crecimiento del tríceps en 8 semanas"><p><strong>Subiendo peso.</strong> Subiendo el peso, un 22,9 %: casi el doble que con el mismo peso.</p></li>
+                <li class="paso" data-slot-k="Sumando repeticiones" data-slot-t="parecido" data-slot-nota="a subir el peso, en otros dos estudios"><p><strong>Otra forma de progresar.</strong> Subir peso no es la única forma de progresar: en otros dos estudios<sup class="cite"><a href="estudios.html#plotkin-2022" aria-label="Fuente 2: Plotkin et al., 2022">2</a><span aria-hidden="true">,</span><a href="estudios.html#chaves-2024" aria-label="Fuente 3: Chaves et al., 2024">3</a></sup>, sumar repeticiones dio un crecimiento parecido.</p></li>
+              </ol>
+            </div>
           </section>
           <section class="ficha-block ficha-apply" id="mismo-peso-aplicar">
             <h4>Cómo aplicarlo</h4>
@@ -295,31 +325,6 @@
               <li><a href="estudios.html#currier-2026">Currier et al., 2026.</a> Revisión del Colegio Americano de Medicina del Deporte (ACSM). Peso y fuerza máxima.</li>
             </ol>
           </details>
-        </div>
-        <div class="ficha-side">
-        <figure class="clip">
-          <video src="assets/video/sentadilla.mp4" poster="assets/video/sentadilla-poster.webp" width="960" height="540" muted loop playsinline preload="none" data-autoplay aria-label="Vídeo sin sonido: sentadilla con barra, repetición tras repetición."></video>
-          <figcaption>Sentadilla con barra. Vídeo de <a href="https://www.pexels.com/video/side-view-of-a-man-doing-barbell-squats-5319759/">Tima Miroshnichenko</a> (Pexels)</figcaption>
-        </figure>
-        <figure class="bars" data-bars>
-          <figcaption>Crecimiento del tríceps en 8 semanas</figcaption>
-          <div class="bar-row">
-            <span class="bar-label">Sin entrenar</span>
-            <span class="bar-track"><span class="bar" style="--v:7.9%"></span></span>
-            <span class="bar-value">1,8 %</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">Mismo peso</span>
-            <span class="bar-track"><span class="bar" style="--v:50.7%"></span></span>
-            <span class="bar-value">11,6 %</span>
-          </div>
-          <div class="bar-row is-key">
-            <span class="bar-label">Subiendo peso</span>
-            <span class="bar-track"><span class="bar" style="--v:100%"></span></span>
-            <span class="bar-value">22,9 %</span>
-          </div>
-          <p class="bars-source">Fuente: <a href="estudios.html#kassiano-2026">Kassiano et al., 2026</a></p>
-        </figure>
         </div>
       </article>
     </section>
@@ -374,38 +379,39 @@
             </ol>
           </details>
         </div>
-        <figure class="bars" data-bars>
-          <figcaption>Cuánto reduce las agujetas cada técnica (tamaño del efecto)</figcaption>
-          <div class="bar-row is-key">
+        <figure class="bars bars-elige" data-bars data-elige>
+          <figcaption>Cuánto reduce las agujetas cada técnica (tamaño del efecto). <span class="elige-pista">Toca una para ver qué se sabe.</span></figcaption>
+          <div data-dice="Lo que más redujo las agujetas y la sensación de fatiga." class="bar-row is-key">
             <span class="bar-label">Masaje</span>
             <span class="bar-track"><span class="bar" style="--v:100%"></span></span>
             <span class="bar-value">2,26</span>
           </div>
-          <div class="bar-row">
+          <div data-dice="Moverte suave: las redujo, aunque menos que el masaje." class="bar-row">
             <span class="bar-label">Recuperación activa</span>
             <span class="bar-track"><span class="bar" style="--v:41.6%"></span></span>
             <span class="bar-value">0,94</span>
           </div>
-          <div class="bar-row">
+          <div data-dice="También las redujo, aunque menos que el masaje." class="bar-row">
             <span class="bar-label">Ropa de compresión</span>
             <span class="bar-track"><span class="bar" style="--v:40.7%"></span></span>
             <span class="bar-value">0,92</span>
           </div>
-          <div class="bar-row">
+          <div data-dice="Efecto pequeño y solo en las primeras horas tras aplicarlo. La revisión de 2003 no le vio efecto." class="bar-row">
             <span class="bar-label">Crioterapia</span>
             <span class="bar-track"><span class="bar" style="--v:23.5%"></span></span>
             <span class="bar-value">0,53</span>
           </div>
-          <div class="bar-row">
+          <div data-dice="Las redujo, aunque menos que el masaje; el efecto fue mayor a 15 °C o menos." class="bar-row">
             <span class="bar-label">Inmersión en agua</span>
             <span class="bar-track"><span class="bar" style="--v:20.8%"></span></span>
             <span class="bar-value">0,47</span>
           </div>
-          <div class="bar-row">
+          <div data-dice="No las redujeron." class="bar-row">
             <span class="bar-label">Estiramientos</span>
             <span class="bar-track"><span class="bar" style="--v:0%"></span></span>
             <span class="bar-value">Sin efecto</span>
           </div>
+          <p class="elige-dice" aria-live="polite" data-elige-dice>Masaje: lo que más redujo las agujetas y la sensación de fatiga.</p>
           <p class="bars-source">Más barra, más reducción. Fuente: <a href="estudios.html#dupuy-2018">Dupuy et al., 2018</a></p>
         </figure>
       </article>

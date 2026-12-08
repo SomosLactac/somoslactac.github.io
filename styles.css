@@ -1120,3 +1120,30 @@ sup.cite span { color: var(--gray); }
 .calc-dice { margin: 0; font-size: .92em; color: var(--bone); }
 .bars-calc .bar { transition: width .3s ease, margin-left .3s ease; }
 @media (prefers-reduced-motion: reduce) { .bars-calc .bar { transition: none; } }
+
+/* Gráficas dentro de una ficha que se cuenta al bajar */
+.scrolly-bars { gap: 12px; margin-top: 16px; }
+.scrolly-bars .bar-track { height: 16px; }
+.scrolly-bars .bar-row { transition: opacity .4s; }
+.scrolly-clip { margin: 16px 0 0; }
+.scrolly-clip video { display: block; width: 100%; height: auto; }
+/* Mismo peso: los grupos aparecen uno tras otro */
+.has-scrolly .scrolly-mismo-peso[data-paso="1"] :is(.g2, .g3),
+.has-scrolly .scrolly-mismo-peso[data-paso="2"] .g3 { opacity: .12; }
+/* Esquemas de cajas (VO2 máx y running): cada paso enciende sus piezas */
+.scrolly-flow { margin-top: 4px; }
+.has-scrolly .scrolly-esquema .flow-box { opacity: .28; transition: opacity .4s, box-shadow .4s; }
+.has-scrolly .scrolly-esquema:not(.scrolly-running)[data-paso="1"] .fb-vo2,
+.has-scrolly .scrolly-esquema:not(.scrolly-running)[data-paso="2"] :is(.fb-vo2, .fb-umb, .fb-efi),
+.has-scrolly .scrolly-esquema:not(.scrolly-running)[data-paso="3"] :is(.fb-efi, .fb-key),
+.has-scrolly .scrolly-running[data-paso="1"] :is(.fb-vo2, .fb-umb, .fb-efi),
+.has-scrolly .scrolly-running[data-paso="2"] .flow-box,
+.has-scrolly .scrolly-running[data-paso="3"] :is(.fb-efi, .fb-key) { opacity: 1; box-shadow: 0 0 0 2px var(--lime); }
+/* Agujetas: «toca y elige» (initElige) */
+.is-elige .bar-row[role="button"] { cursor: pointer; padding: 6px 8px; margin: -6px -8px; border-radius: 4px; transition: background .2s; }
+.is-elige .bar-row[role="button"]:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (hover: hover) { .is-elige .bar-row[role="button"]:hover { background: rgba(200, 255, 0, .06); } }
+.elige-pista { display: none; color: var(--gray); }
+.is-elige .elige-pista { display: inline; }
+.elige-dice { margin: 0; padding: 12px 14px; background: var(--black); border-left: 3px solid var(--lime); font-size: .92em; }
+@media (prefers-reduced-motion: reduce) { .scrolly-bars .bar-row, .has-scrolly .scrolly-esquema .flow-box { transition: none; } }
