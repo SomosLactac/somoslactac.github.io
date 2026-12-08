@@ -64,7 +64,8 @@
         var bar = $(".bar", row), val = $(".bar-value", row);
         if (bar) tl.from(bar, { scaleX: 0, ease: "none", duration: 0.5 }, i * 0.12);
         var txt = val ? val.textContent : "";
-        if (!/\d/.test(txt)) return;
+        // En las gráficas que se recalculan (data-calc) el número lo pone initCalc, no se cuenta aquí
+        if (!/\d/.test(txt) || fig.hasAttribute("data-calc")) return;
         // Cuentan todos los números del valor a la vez (también los dos de un rango como «210–420 mg»)
         var o = { k: 0 };
         var show = function () {
@@ -1097,26 +1098,75 @@
     });
   }
 
-  // Ficha que se cuenta al bajar (Aprende, #a-tope): el paso que está a media pantalla manda en la gráfica fija.
+  // Fichas «toca y cambia»: gráficas de barras que se recalculan con un deslizador (por ejemplo, tu peso).
+  // Pieza común: en la figura, data-calc y data-unidad; el deslizador lleva data-calc-in; cada valor,
+  //   data-fijo="200"  → siempre igual (un límite)
+  //   data-por="2"     → el número del deslizador × 2;  data-por="3-6" → un rango, que se dibuja como tramo
+  // y data-calc-dice="… {peso} … {por:3} …" es una frase que se rehace (con {peso} = el valor del deslizador).
+  // Nada se guarda ni se envía.
+  function initCalc() {
+    $$("figure[data-calc]").forEach(function (fig) {
+      var input = $("input[data-calc-in]", fig), out = $("[data-calc-out]", fig), dice = $("[data-calc-dice]", fig);
+      if (!input) return;
+      var u = fig.getAttribute("data-unidad") || "";
+      var fmt = function (n) { return Math.round(n).toLocaleString("es-ES", { useGrouping: false }); };
+      function pinta() {
+        var x = +input.value, filas = [];
+        $$(".bar-row", fig).forEach(function (row) {
+          var val = $("[data-fijo], [data-por]", row);
+          if (!val) return;
+          var lo, hi;
+          if (val.hasAttribute("data-fijo")) { lo = hi = +val.getAttribute("data-fijo"); }
+          else { var r = val.getAttribute("data-por").split("-"); lo = +r[0] * x; hi = +(r[1] || r[0]) * x; }
+          filas.push({ row: row, val: val, lo: lo, hi: hi, tramo: lo !== hi });
+        });
+        var max = Math.max.apply(null, filas.map(function (f) { return f.hi; }));
+        filas.forEach(function (f) {
+          var bar = $(".bar", f.row);
+          f.val.textContent = (f.tramo ? fmt(f.lo) + "–" + fmt(f.hi) : fmt(f.hi)) + (u ? " " + u : "");
+          if (!bar) return;
+          bar.style.setProperty("--v", ((f.tramo ? f.hi - f.lo : f.hi) / max * 100).toFixed(1) + "%");
+          bar.style.marginLeft = f.tramo ? (f.lo / max * 100).toFixed(1) + "%" : "";
+        });
+        if (out) out.textContent = input.value + " " + input.getAttribute("data-calc-in");
+        if (dice) dice.textContent = dice.getAttribute("data-calc-dice")
+          .replace(/\{peso\}/g, input.value)
+          .replace(/\{por:([\d.]+)\}/g, function (_, k) { return fmt(+k * x); });
+      }
+      input.addEventListener("input", pinta);
+      pinta();
+    });
+  }
+
+  // Fichas que se cuentan al bajar: el paso que está a media pantalla manda en la gráfica fija (.scrolly-fig).
+  // Pieza común para todas las fichas; cada paso (li.paso) dice qué cambia con atributos:
+  //   data-slot-NOMBRE="texto"  → escribe ese texto en el [data-slot="NOMBRE"] de la gráfica
+  //   data-var-NOMBRE="valor"   → pone la variable CSS --NOMBRE en la gráfica (anchos, posiciones…)
+  // Además, la gráfica lleva data-paso="1, 2…" para que el CSS de cada ficha resalte lo que toque,
+  // y lo que tenga data-solo="1 3" solo se ve en esos pasos.
   // No es una animación decorativa: con «reducir movimiento» también cambia, solo que sin transiciones (las quita el CSS).
   function initScrolly() {
     $$(".scrolly").forEach(function (sc) {
       var pasos = $$(".paso", sc), fig = $(".scrolly-fig", sc);
       if (!pasos.length || !fig || !("IntersectionObserver" in window)) return;
-      var t = $(".scrolly-t", fig), ana = $(".scrolly-ana", fig), aer = $(".scrolly-aer", fig),
-          nAna = $(".scrolly-n-ana", fig), nAer = $(".scrolly-n-aer", fig), dot = $(".scrolly-dot", fig);
+      var solos = $$("[data-solo]", fig);
       document.documentElement.classList.add("has-scrolly");
       function activa(p) {
         if (p.classList.contains("is-on")) return;
         pasos.forEach(function (q) { q.classList.toggle("is-on", q === p); });
-        var d = p.dataset;
-        t.textContent = d.t;
-        ana.style.setProperty("--p", d.ana);
-        aer.style.setProperty("--p", d.aer);
-        nAna.textContent = d.ana + " %";
-        nAer.textContent = d.aer + " %";
-        dot.setAttribute("cx", d.x); dot.setAttribute("cy", d.y);
-        dot.style.cx = d.x + "px"; dot.style.cy = d.y + "px";
+        var n = String(pasos.indexOf(p) + 1);
+        fig.setAttribute("data-paso", n);
+        Object.keys(p.dataset).forEach(function (k) {
+          var v = p.dataset[k];
+          if (k.indexOf("slot") === 0) {
+            var nombre = k.charAt(4).toLowerCase() + k.slice(5);
+            $$('[data-slot="' + nombre + '"]', fig).forEach(function (el) { el.textContent = v; });
+          } else if (k.indexOf("var") === 0) {
+            fig.style.setProperty("--" + k.charAt(3).toLowerCase() + k.slice(4), v);
+          }
+        });
+        // toggleAttribute y no .hidden: .hidden no existe en los elementos SVG
+        solos.forEach(function (el) { el.toggleAttribute("hidden", el.getAttribute("data-solo").split(/\s+/).indexOf(n) < 0); });
       }
       activa(pasos[0]);
       // Franja estrecha a media altura de lo que queda visible por debajo de la gráfica (en el móvil va arriba, fija)
@@ -1182,6 +1232,7 @@
     safe(initTilt, "initTilt");
     safe(initFoco, "initFoco");
     safe(initScrolly, "initScrolly");
+    safe(initCalc, "initCalc");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
     safe(initSearch, "initSearch");

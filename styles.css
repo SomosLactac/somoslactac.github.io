@@ -1052,7 +1052,9 @@ sup.cite span { color: var(--gray); }
 .scrolly-read { display: grid; gap: 8px; }
 .scrolly-t { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1; color: var(--bone); }
 .scrolly-bar { display: flex; height: 14px; background: var(--black); }
-.scrolly-ana, .scrolly-aer { width: calc(var(--p) * 1%); transition: width .55s cubic-bezier(.2, .8, .2, 1); }
+.scrolly-ana, .scrolly-aer { transition: width .55s cubic-bezier(.2, .8, .2, 1); }
+.scrolly-ana { width: calc(var(--ana) * 1%); }
+.scrolly-aer { width: calc(var(--aer) * 1%); }
 .scrolly-ana { background: var(--red); }
 .scrolly-aer { background: var(--lime); }
 .scrolly-nums { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .85em; color: var(--gray); }
@@ -1069,7 +1071,7 @@ sup.cite span { color: var(--gray); }
 .scrolly-cruce { stroke: var(--bone); stroke-width: 1; stroke-dasharray: 4 5; opacity: .5; }
 .scrolly-chart .scrolly-lbl-ana { fill: var(--red); }
 .scrolly-chart .scrolly-lbl-aer { fill: var(--lime); }
-.scrolly-dot { fill: var(--lime); stroke: var(--black); stroke-width: 3; transition: cx .55s cubic-bezier(.2, .8, .2, 1), cy .55s cubic-bezier(.2, .8, .2, 1); }
+.scrolly-dot { fill: var(--lime); stroke: var(--black); stroke-width: 3; transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)); transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
 .scrolly-fig .bars-source { margin-top: 6px; }
 .scrolly-pasos { list-style: none; margin: 0; padding: 0; }
 .paso { padding-block: 18px; }
@@ -1089,5 +1091,32 @@ sup.cite span { color: var(--gray); }
   .scrolly-pasos { grid-column: 1; grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scrolly-ana, .scrolly-aer, .scrolly-dot, .has-scrolly .paso { transition: none; }
+  .scrolly-ana, .scrolly-aer, .scrolly-dot, .has-scrolly .paso, .scrolly-fig * { transition: none !important; }
 }
+
+/* Piezas comunes de las fichas que se cuentan al bajar */
+.scrolly-fig [hidden] { display: none !important; }
+.scrolly-k { font-family: var(--mono); font-size: .85em; color: var(--gray); }
+
+/* Hyrox (Por deporte, #tiempo-hyrox): barra del reparto del tiempo; cada paso enciende su parte (--run, --est, --rox) */
+.hy-bar { display: flex; height: 34px; margin-top: 14px; background: var(--black); }
+.hy-bar > span { width: calc(var(--w) * 1%); display: flex; align-items: center; padding-inline: 8px; overflow: hidden; transition: opacity .4s; }
+.hy-bar b { font-family: var(--mono); font-size: .75em; font-weight: 700; color: var(--black); white-space: nowrap; }
+.hy-run { background: var(--lime); opacity: var(--run); }
+.hy-est { background: var(--bone); opacity: var(--est); border-left: 2px solid var(--black); }
+.hy-rox { background: var(--red); opacity: var(--rox); border-left: 2px solid var(--black); }
+.hy-leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-family: var(--mono); font-size: .78em; color: var(--gray); }
+.hy-ritmo { display: block; width: 100%; height: auto; margin-top: 14px; overflow: visible; }
+.hy-ritmo text { font-family: var(--mono); font-size: 14px; fill: var(--gray); }
+.hy-ritmo .axis { stroke: var(--line); stroke-width: 1.5; }
+.hy-ritmo-l { stroke: var(--lime); stroke-width: 2; stroke-dasharray: 6 7; }
+.hy-ritmo-p { fill: var(--lime); stroke: var(--black); stroke-width: 3; }
+@media (max-width: 959px) { .hy-ritmo text { font-size: 20px; } }
+
+/* Fichas «toca y cambia» (initCalc en main.js): deslizador encima de las barras */
+.calc-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 14px; background: var(--black); font-family: var(--mono); font-size: .85em; color: var(--gray); }
+.calc-in input { width: 100%; accent-color: var(--lime); cursor: pointer; }
+.calc-in output { min-width: 4.5em; text-align: right; font-weight: 700; color: var(--lime); }
+.calc-dice { margin: 0; font-size: .92em; color: var(--bone); }
+.bars-calc .bar { transition: width .3s ease, margin-left .3s ease; }
+@media (prefers-reduced-motion: reduce) { .bars-calc .bar { transition: none; } }

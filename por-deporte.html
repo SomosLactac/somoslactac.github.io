@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208g7">
+  <link rel="stylesheet" href="styles.css?v=20261208g9">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -45,7 +45,7 @@
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261208g7"></script>
+  <script defer src="main.js?v=20261208g9"></script>
   <script defer src="lac.js?v=20261203b"></script>
   <script type="application/ld+json" id="ld-lactac">
 {
@@ -78,7 +78,7 @@
    "url": "https://somoslactac.github.io/por-deporte.html#tiempo-hyrox",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "En los 100 mejores tiempos de cada temporada de la categoría PRO, correr los 8 km se llevó cerca de la mitad del tiempo, todos los años. Entre 2018/19 y 2024/25 ese top 100 bajó unos 13 minutos en hombres y 17 en mujeres, sobre todo por correr más rápido. Además, el puesto en la carrera a pie es el que más se parece al puesto final. Las estaciones de fuerza (trineos, farmers, zancadas y wall balls) mueven más la clasificación. En los atletas más lentos, cada segundo que se pierde en ellas pesa más en el tiempo total. En 11 atletas amateur que hicieron un Hyrox simulado, más del 60 % del tiempo fue corriendo y el pulso pasó casi el 80 % del tiempo por encima del 90 % de la FC máx. Acabaron antes los que tenían más VO2 máx, más volumen de entrenamiento de resistencia y menos grasa. La fuerza de prensión y las horas de gimnasio no se relacionaron con el tiempo. Si quieres bajar tu tiempo, la carrera es donde más margen hay: es la mitad de la prueba y es donde más han mejorado los mejores. Los autores del estudio de laboratorio proponen priorizar la resistencia, con volumen a intensidad moderada y trabajo interválico, y combinar carrera y estaciones en la misma sesión para acostumbrarte a correr cansado. No descuides la fuerza: necesitas mover los trineos y los sacos sin pararte, y es ahí donde más tiempo pierden los más lentos. Pasado ese punto, no hay datos de que más fuerza máxima te haga más rápido. Que el ritmo caiga de un kilómetro a otro es lo normal: en 24 hombres de PRO, la velocidad bajó de 16,1 km/h en el primero a 13,6 en el último. Lo que se asoció a correr en menos tiempo fue sostener una intensidad más alta respecto a su propio umbral."
+    "text": "Un Hyrox son 8 km de carrera, 8 estaciones de trabajo y la Rox Zone, donde se pasa de una cosa a otra. Baja y recorre lo que dicen los datos sobre cada parte. Correr 8 km 48,5 % del tiempo total CorrerEstaciones Correr 48,5 %Estaciones 43,7 %Rox Zone 7,3 % 16,1 km/h 13,6 km/h km 1 km 8 solo se conocen el primero y el último Top 100 de hombres PRO, temporada 2024/25. Fuente: Rappelt et al., 2026 24 hombres PRO, Hyrox de Madrid 2025. Fuente: Gutiérrez-Hellín et al., 2026 (solo resumen leído) 11 atletas amateur, Hyrox simulado en laboratorio. Fuente: Brandt et al., 2025 Correr. En los 100 mejores tiempos de cada temporada de la categoría PRO, correr los 8 km se llevó cerca de la mitad del tiempo, todos los años. Además, el puesto en la carrera a pie es el que más se parece al puesto final. Donde más se ha mejorado. Entre 2018/19 y 2024/25 el top 100 bajó unos 13 minutos en hombres y 17 en mujeres, sobre todo por correr más rápido. Las estaciones. Las de fuerza (trineos, farmers, zancadas y wall balls) son las que más mueven la clasificación. En los atletas más lentos, cada segundo que se pierde en ellas pesa más en el tiempo total. El ritmo cae. En 24 hombres de PRO, la velocidad bajó de 16,1 km/h en el primer kilómetro a 13,6 en el último. Lo que se asoció a correr en menos tiempo fue sostener una intensidad más alta respecto a su propio umbral. Y en amateurs. En 11 atletas amateur que hicieron un Hyrox simulado, más del 60 % del tiempo fue corriendo y el pulso pasó casi el 80 % del tiempo por encima del 90 % de la FC máx. Acabaron antes los que tenían más VO2 máx, más volumen de entrenamiento de resistencia y menos grasa. La fuerza de prensión y las horas de gimnasio no se relacionaron con el tiempo. Si quieres bajar tu tiempo, la carrera es donde más margen hay: es la mitad de la prueba y es donde más han mejorado los mejores. Los autores del estudio de laboratorio proponen priorizar la resistencia, con volumen a intensidad moderada y trabajo interválico, y combinar carrera y estaciones en la misma sesión para acostumbrarte a correr cansado. No descuides la fuerza: necesitas mover los trineos y los sacos sin pararte, y es ahí donde más tiempo pierden los más lentos. Pasado ese punto, no hay datos de que más fuerza máxima te haga más rápido. Que el ritmo caiga de un kilómetro a otro es lo normal: en 24 hombres de PRO, la velocidad bajó de 16,1 km/h en el primero a 13,6 en el último. Lo que se asoció a correr en menos tiempo fue sostener una intensidad más alta respecto a su propio umbral."
    }
   },
   {
@@ -297,14 +297,45 @@
         <h2>Hyrox</h2>
         <p class="covers">8 km de carrera, 8 estaciones, <a href="glosario.html#vo2-max">VO2 máx</a>, fuerza suficiente.</p>
       </div>
-      <article class="ficha" id="tiempo-hyrox">
+      <article class="ficha ficha-scrolly" id="tiempo-hyrox">
         <div class="ficha-text">
           <h3>¿Qué decide tu tiempo en Hyrox?</h3>
           <section class="ficha-block">
             <h4>Qué se sabe</h4>
-            <p>En los 100 mejores tiempos de cada temporada de la categoría PRO, correr los 8 km se llevó cerca de la mitad del tiempo, todos los años. Entre 2018/19 y 2024/25 ese top 100 bajó unos 13 minutos en hombres y 17 en mujeres, sobre todo por correr más rápido. Además, el puesto en la carrera a pie es el que más se parece al puesto final<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>.</p>
-            <p>Las estaciones de fuerza (trineos, farmers, zancadas y wall balls) mueven más la clasificación. En los atletas más lentos, cada segundo que se pierde en ellas pesa más en el tiempo total<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>.</p>
-            <p>En 11 atletas amateur que hicieron un Hyrox simulado, más del 60 % del tiempo fue corriendo y el pulso pasó casi el 80 % del tiempo por encima del 90 % de la <a href="glosario.html#fc-max">FC máx</a>. Acabaron antes los que tenían más <a href="glosario.html#vo2-max">VO2 máx</a>, más volumen de entrenamiento de resistencia y menos grasa. La fuerza de prensión y las horas de gimnasio no se relacionaron con el tiempo<sup class="cite"><a href="estudios.html#brandt-2025" aria-label="Fuente 2: Brandt et al., 2025">2</a></sup>.</p>
+            <p>Un Hyrox son 8 km de carrera, 8 estaciones de trabajo y la Rox Zone, donde se pasa de una cosa a otra. Baja y recorre lo que dicen los datos sobre cada parte.</p>
+            <div class="scrolly">
+              <figure class="scrolly-fig scrolly-hyrox" data-paso="1" style="--run: 1; --est: .35; --rox: .35" aria-label="Gráfica: reparto del tiempo en Hyrox en el top 100 de hombres PRO de 2024/25: correr 48,5 %, estaciones 43,7 % y Rox Zone 7,3 %.">
+                <div class="scrolly-read" aria-hidden="true">
+                  <span class="scrolly-k" data-slot="k">Correr 8 km</span>
+                  <span class="scrolly-t" data-slot="t">48,5 %</span>
+                  <span class="scrolly-k" data-slot="nota">del tiempo total</span>
+                </div>
+                <div class="hy-bar" aria-hidden="true" data-solo="1 2 3">
+                  <span class="hy-run" style="--w: 48.5"><b>Correr</b></span><span class="hy-est" style="--w: 43.7"><b>Estaciones</b></span><span class="hy-rox" style="--w: 7.3"></span>
+                </div>
+                <p class="hy-leyenda" aria-hidden="true" data-solo="1 2 3"><span>Correr 48,5 %</span><span>Estaciones 43,7 %</span><span>Rox Zone 7,3 %</span></p>
+                <svg class="hy-ritmo" viewBox="0 0 600 170" aria-hidden="true" focusable="false" data-solo="4" hidden>
+                  <line class="axis" x1="40" y1="140" x2="580" y2="140"/>
+                  <line class="hy-ritmo-l" x1="60" y1="30" x2="560" y2="105"/>
+                  <circle class="hy-ritmo-p" cx="60" cy="30" r="8"/>
+                  <circle class="hy-ritmo-p" cx="560" cy="105" r="8"/>
+                  <text x="75" y="24">16,1 km/h</text>
+                  <text x="545" y="128" text-anchor="end">13,6 km/h</text>
+                  <text x="60" y="162" text-anchor="middle">km 1</text>
+                  <text x="560" y="162" text-anchor="middle">km 8</text>
+                </svg>
+                <p class="bars-source" data-solo="1 2 3">Top 100 de hombres PRO, temporada 2024/25. Fuente: <a href="estudios.html#rappelt-2026">Rappelt et al., 2026</a></p>
+                <p class="bars-source" data-solo="4" hidden>Solo se conocen el primer y el último km. 24 hombres PRO, Hyrox de Madrid 2025. Fuente: <a href="estudios.html#gutierrez-hellin-2026">Gutiérrez-Hellín et al., 2026</a> (solo resumen leído)</p>
+                <p class="bars-source" data-solo="5" hidden>11 atletas amateur, Hyrox simulado en laboratorio. Fuente: <a href="estudios.html#brandt-2025">Brandt et al., 2025</a></p>
+              </figure>
+              <ol class="scrolly-pasos">
+                <li class="paso" data-slot-k="Correr 8 km" data-slot-t="48,5 %" data-slot-nota="del tiempo total" data-var-run="1" data-var-est=".35" data-var-rox=".35"><p><strong>Correr.</strong> En los 100 mejores tiempos de cada temporada de la categoría PRO, correr los 8 km se llevó cerca de la mitad del tiempo, todos los años. Además, el puesto en la carrera a pie es el que más se parece al puesto final<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>.</p></li>
+                <li class="paso" data-slot-k="Bajada del top 100" data-slot-t="−13 y −17 min" data-slot-nota="hombres y mujeres, 2018/19 → 2024/25" data-var-run="1" data-var-est=".35" data-var-rox=".35"><p><strong>Donde más se ha mejorado.</strong> Entre 2018/19 y 2024/25 el top 100 bajó unos 13 minutos en hombres y 17 en mujeres, sobre todo por correr más rápido<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>.</p></li>
+                <li class="paso" data-slot-k="8 estaciones" data-slot-t="43,7 %" data-slot-nota="del tiempo total" data-var-run=".35" data-var-est="1" data-var-rox=".35"><p><strong>Las estaciones.</strong> Las de fuerza (trineos, farmers, zancadas y wall balls) son las que más mueven la clasificación. En los atletas más lentos, cada segundo que se pierde en ellas pesa más en el tiempo total<sup class="cite"><a href="estudios.html#rappelt-2026" aria-label="Fuente 1: Rappelt et al., 2026">1</a></sup>.</p></li>
+                <li class="paso" data-slot-k="Velocidad de carrera" data-slot-t="16,1 → 13,6" data-slot-nota="km/h, del primer al último km" data-var-run=".35" data-var-est=".35" data-var-rox=".35"><p><strong>El ritmo cae.</strong> En 24 hombres de PRO, la velocidad bajó de 16,1 km/h en el primer kilómetro a 13,6 en el último. Lo que se asoció a correr en menos tiempo fue sostener una intensidad más alta respecto a su propio umbral<sup class="cite"><a href="estudios.html#gutierrez-hellin-2026" aria-label="Fuente 3: Gutiérrez-Hellín et al., 2026">3</a></sup>.</p></li>
+                <li class="paso" data-slot-k="Amateurs, corriendo" data-slot-t="más del 60 %" data-slot-nota="del tiempo; el pulso, casi el 80 % por encima del 90 % de la FC máx" data-var-run="1" data-var-est=".35" data-var-rox=".35"><p><strong>Y en amateurs.</strong> En 11 atletas amateur que hicieron un Hyrox simulado, más del 60 % del tiempo fue corriendo y el pulso pasó casi el 80 % del tiempo por encima del 90 % de la <a href="glosario.html#fc-max">FC máx</a>. Acabaron antes los que tenían más <a href="glosario.html#vo2-max">VO2 máx</a>, más volumen de entrenamiento de resistencia y menos grasa. La fuerza de prensión y las horas de gimnasio no se relacionaron con el tiempo<sup class="cite"><a href="estudios.html#brandt-2025" aria-label="Fuente 2: Brandt et al., 2025">2</a></sup>.</p></li>
+              </ol>
+            </div>
           </section>
           <section class="ficha-block ficha-apply" id="tiempo-hyrox-aplicar">
             <h4>Cómo aplicarlo</h4>
@@ -326,25 +357,6 @@
             </ol>
           </details>
         </div>
-        <figure class="bars" data-bars>
-          <figcaption>Reparto del tiempo en Hyrox</figcaption>
-          <div class="bar-row is-key">
-            <span class="bar-label">Correr 8 km</span>
-            <span class="bar-track"><span class="bar" style="--v:100%"></span></span>
-            <span class="bar-value">48,5 %</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">8 estaciones</span>
-            <span class="bar-track"><span class="bar" style="--v:90.1%"></span></span>
-            <span class="bar-value">43,7 %</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">Rox Zone</span>
-            <span class="bar-track"><span class="bar" style="--v:15.1%"></span></span>
-            <span class="bar-value">7,3 %</span>
-          </div>
-          <p class="bars-source">Top 100 de hombres PRO, temporada 2024/25. Fuente: <a href="estudios.html#rappelt-2026">Rappelt et al., 2026</a></p>
-        </figure>
       </article>
       <div class="sport-more">
         <p class="ficha-meta">Sigue por aquí</p>

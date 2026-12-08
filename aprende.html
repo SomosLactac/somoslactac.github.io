@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208g7">
+  <link rel="stylesheet" href="styles.css?v=20261208g9">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -45,7 +45,7 @@
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261208g7"></script>
+  <script defer src="main.js?v=20261208g9"></script>
   <script defer src="lac.js?v=20261203b"></script>
   <script type="application/ld+json" id="ld-lactac">
 {
@@ -208,11 +208,11 @@
             <h4>Qué se sabe</h4>
             <p>En un esfuerzo máximo trabajan a la vez los <a href="glosario.html#sistemas-energeticos">sistemas energéticos</a> anaeróbicos, que reponen el <a href="glosario.html#atp">ATP</a> sin oxígeno, y el aeróbico. Una revisión de 102 estudios<sup class="cite"><a href="estudios.html#gastin-2026" aria-label="Fuente 1: Gastin y Suppiah, 2026">1</a></sup> calculó cuánto pone cada uno según lo que dura el esfuerzo. Baja y mira cómo cambia.</p>
             <div class="scrolly">
-              <figure class="scrolly-fig" aria-label="Gráfica: porcentaje de la energía que es aeróbica según lo que dura un esfuerzo máximo, de 5 segundos a 15 minutos. Los dos sistemas aportan lo mismo hacia los 78,6 segundos.">
+              <figure class="scrolly-fig scrolly-energia" style="--ana: 91; --aer: 9; --x: 120.7; --y: 229.3" aria-label="Gráfica: porcentaje de la energía que es aeróbica según lo que dura un esfuerzo máximo, de 5 segundos a 15 minutos. Los dos sistemas aportan lo mismo hacia los 78,6 segundos.">
                 <div class="scrolly-read" aria-hidden="true">
-                  <span class="scrolly-t">10 s</span>
-                  <div class="scrolly-bar"><span class="scrolly-ana" style="--p: 91"></span><span class="scrolly-aer" style="--p: 9"></span></div>
-                  <div class="scrolly-nums"><span>Anaeróbico <b class="scrolly-n-ana">91 %</b></span><span>Aeróbico <b class="scrolly-n-aer">9 %</b></span></div>
+                  <span class="scrolly-t" data-slot="t">10 s</span>
+                  <div class="scrolly-bar"><span class="scrolly-ana"></span><span class="scrolly-aer"></span></div>
+                  <div class="scrolly-nums"><span>Anaeróbico <b class="scrolly-n-ana" data-slot="ana">91 %</b></span><span>Aeróbico <b class="scrolly-n-aer" data-slot="aer">9 %</b></span></div>
                 </div>
                 <svg class="scrolly-chart" viewBox="0 0 600 290" aria-hidden="true" focusable="false">
                   <path class="scrolly-area-ana" d="M50.0 239.3 L58.8 238.4 L67.7 237.4 L76.5 236.3 L85.3 235.1 L94.2 233.8 L103.0 232.4 L111.8 230.9 L120.7 229.3 L129.5 227.6 L138.3 225.7 L147.2 223.7 L156.0 221.5 L164.8 219.2 L173.7 216.7 L182.5 214.0 L191.3 211.1 L200.2 208.1 L209.0 204.8 L217.8 201.4 L226.7 197.7 L235.5 193.9 L244.3 189.8 L253.2 185.5 L262.0 181.0 L270.8 176.4 L279.7 171.5 L288.5 166.5 L297.3 161.3 L306.2 155.9 L315.0 150.5 L323.8 145.0 L332.7 139.4 L341.5 133.8 L350.3 128.2 L359.2 122.7 L368.0 117.3 L376.8 112.1 L385.7 107.0 L394.5 102.1 L403.3 97.5 L412.2 93.1 L421.0 89.1 L429.8 85.3 L438.7 81.8 L447.5 78.6 L456.3 75.6 L465.2 72.9 L474.0 70.3 L482.8 67.9 L491.7 65.6 L500.5 63.5 L509.3 61.4 L518.2 59.3 L527.0 57.3 L535.8 55.2 L544.7 53.3 L553.5 51.3 L562.3 49.3 L571.2 47.5 L580.0 45.6 L580 30 L50 30 Z"/>
@@ -221,7 +221,7 @@
                   <line class="scrolly-half" x1="50" y1="140" x2="580" y2="140"/>
                   <line class="scrolly-cruce" x1="331.2" y1="30" x2="331.2" y2="250"/>
                   <path class="scrolly-curve" d="M50.0 239.3 L58.8 238.4 L67.7 237.4 L76.5 236.3 L85.3 235.1 L94.2 233.8 L103.0 232.4 L111.8 230.9 L120.7 229.3 L129.5 227.6 L138.3 225.7 L147.2 223.7 L156.0 221.5 L164.8 219.2 L173.7 216.7 L182.5 214.0 L191.3 211.1 L200.2 208.1 L209.0 204.8 L217.8 201.4 L226.7 197.7 L235.5 193.9 L244.3 189.8 L253.2 185.5 L262.0 181.0 L270.8 176.4 L279.7 171.5 L288.5 166.5 L297.3 161.3 L306.2 155.9 L315.0 150.5 L323.8 145.0 L332.7 139.4 L341.5 133.8 L350.3 128.2 L359.2 122.7 L368.0 117.3 L376.8 112.1 L385.7 107.0 L394.5 102.1 L403.3 97.5 L412.2 93.1 L421.0 89.1 L429.8 85.3 L438.7 81.8 L447.5 78.6 L456.3 75.6 L465.2 72.9 L474.0 70.3 L482.8 67.9 L491.7 65.6 L500.5 63.5 L509.3 61.4 L518.2 59.3 L527.0 57.3 L535.8 55.2 L544.7 53.3 L553.5 51.3 L562.3 49.3 L571.2 47.5 L580.0 45.6"/>
-                  <circle class="scrolly-dot" cx="120.7" cy="229.3" r="8"/>
+                  <circle class="scrolly-dot" cx="0" cy="0" r="8"/>
                   <text class="scrolly-lbl-ana" x="60" y="52">Anaeróbico</text>
                   <text class="scrolly-lbl-aer" x="570" y="232" text-anchor="end">Aeróbico</text>
                   <text x="336" y="24">78,6 s: mitad y mitad</text>
@@ -235,12 +235,12 @@
                 <figcaption class="bars-source">Curva del modelo y cifras de la tabla 5 de <a href="estudios.html#gastin-2026">Gastin y Suppiah, 2026</a>. Un solo esfuerzo máximo; el eje del tiempo no es lineal.</figcaption>
               </figure>
               <ol class="scrolly-pasos">
-                <li class="paso" data-x="120.7" data-y="229.3" data-t="10 s" data-ana="91" data-aer="9"><p><strong>10 segundos.</strong> Un sprint corto: el 91 % de la energía sale de los sistemas anaeróbicos. Aun así, el aeróbico ya pone un 9 %.</p></li>
-                <li class="paso" data-x="232.9" data-y="195.0" data-t="30 s" data-ana="75" data-aer="25"><p><strong>30 segundos.</strong> Tres cuartas partes siguen siendo anaeróbicas, pero el aeróbico ya aporta una cuarta parte. El consumo de oxígeno sube más rápido en un esfuerzo intenso de lo que se pensaba.</p></li>
-                <li class="paso" data-x="326.4" data-y="143.3" data-t="75 s" data-ana="51" data-aer="49"><p><strong>75 segundos.</strong> Casi mitad y mitad. La revisión sitúa el cruce en 78,6 segundos: a partir de ahí, el aeróbico pone más de la mitad.</p></li>
-                <li class="paso" data-x="374.4" data-y="113.5" data-t="2 min" data-ana="38" data-aer="62"><p><strong>2 minutos.</strong> El aeróbico ya pone el 62 %. La capacidad anaeróbica es limitada: hace falta un esfuerzo máximo de unos 2 o 3 minutos para agotarla.</p></li>
-                <li class="paso" data-x="445.1" data-y="79.4" data-t="4 min" data-ana="22" data-aer="78"><p><strong>4 minutos.</strong> Un 78 % aeróbico. Lo anaeróbico sigue sumando, pero ya es una parte pequeña.</p></li>
-                <li class="paso" data-x="580.0" data-y="45.6" data-t="15 min" data-ana="6" data-aer="94"><p><strong>15 minutos.</strong> El 94 % de la energía es aeróbica. Correr o pedalear dio la misma curva, y también estar más o menos entrenado.</p></li>
+                <li class="paso" data-slot-t="10 s" data-slot-ana="91 %" data-slot-aer="9 %" data-var-ana="91" data-var-aer="9" data-var-x="120.7" data-var-y="229.3"><p><strong>10 segundos.</strong> Un sprint corto: el 91 % de la energía sale de los sistemas anaeróbicos. Aun así, el aeróbico ya pone un 9 %.</p></li>
+                <li class="paso" data-slot-t="30 s" data-slot-ana="75 %" data-slot-aer="25 %" data-var-ana="75" data-var-aer="25" data-var-x="232.9" data-var-y="195.0"><p><strong>30 segundos.</strong> Tres cuartas partes siguen siendo anaeróbicas, pero el aeróbico ya aporta una cuarta parte. El consumo de oxígeno sube más rápido en un esfuerzo intenso de lo que se pensaba.</p></li>
+                <li class="paso" data-slot-t="75 s" data-slot-ana="51 %" data-slot-aer="49 %" data-var-ana="51" data-var-aer="49" data-var-x="326.4" data-var-y="143.3"><p><strong>75 segundos.</strong> Casi mitad y mitad. La revisión sitúa el cruce en 78,6 segundos: a partir de ahí, el aeróbico pone más de la mitad.</p></li>
+                <li class="paso" data-slot-t="2 min" data-slot-ana="38 %" data-slot-aer="62 %" data-var-ana="38" data-var-aer="62" data-var-x="374.4" data-var-y="113.5"><p><strong>2 minutos.</strong> El aeróbico ya pone el 62 %. La capacidad anaeróbica es limitada: hace falta un esfuerzo máximo de unos 2 o 3 minutos para agotarla.</p></li>
+                <li class="paso" data-slot-t="4 min" data-slot-ana="22 %" data-slot-aer="78 %" data-var-ana="22" data-var-aer="78" data-var-x="445.1" data-var-y="79.4"><p><strong>4 minutos.</strong> Un 78 % aeróbico. Lo anaeróbico sigue sumando, pero ya es una parte pequeña.</p></li>
+                <li class="paso" data-slot-t="15 min" data-slot-ana="6 %" data-slot-aer="94 %" data-var-ana="6" data-var-aer="94" data-var-x="580.0" data-var-y="45.6"><p><strong>15 minutos.</strong> El 94 % de la energía es aeróbica. Correr o pedalear dio la misma curva, y también estar más o menos entrenado.</p></li>
               </ol>
             </div>
           </section>
@@ -458,34 +458,40 @@
             </ol>
           </details>
         </div>
-        <figure class="bars" data-bars>
-          <figcaption>Cafeína para una persona de 70 kg</figcaption>
+        <figure class="bars bars-calc" data-bars data-calc data-unidad="mg">
+          <figcaption>Cafeína según tu peso</figcaption>
+          <label class="calc-in">
+            <span>Tu peso</span>
+            <input type="range" min="40" max="130" step="1" value="70" data-calc-in="kg" aria-label="Tu peso en kilos">
+            <output data-calc-out>70 kg</output>
+          </label>
           <div class="bar-row">
             <span class="bar-label">Puede afectar al sueño (EFSA)</span>
             <span class="bar-track"><span class="bar" style="--v:23.8%"></span></span>
-            <span class="bar-value">100 mg</span>
+            <span class="bar-value" data-fijo="100">100 mg</span>
           </div>
           <div class="bar-row">
             <span class="bar-label">Dosis mínima eficaz posible (ISSN)</span>
             <span class="bar-track"><span class="bar" style="--v:33.3%"></span></span>
-            <span class="bar-value">140 mg</span>
+            <span class="bar-value" data-por="2">140 mg</span>
           </div>
           <div class="bar-row">
             <span class="bar-label">Toma sin riesgo (EFSA)</span>
             <span class="bar-track"><span class="bar" style="--v:47.6%"></span></span>
-            <span class="bar-value">200 mg</span>
+            <span class="bar-value" data-fijo="200">200 mg</span>
           </div>
           <div class="bar-row is-key">
             <span class="bar-label">Dosis de los estudios (ISSN)</span>
             <span class="bar-track"><span class="bar" style="--v:50%; margin-left:50%"></span></span>
-            <span class="bar-value">210–420 mg</span>
+            <span class="bar-value" data-por="3-6">210–420 mg</span>
           </div>
           <div class="bar-row">
             <span class="bar-label">Máximo diario sin riesgo (EFSA)</span>
             <span class="bar-track"><span class="bar" style="--v:95.2%"></span></span>
-            <span class="bar-value">400 mg</span>
+            <span class="bar-value" data-fijo="400">400 mg</span>
           </div>
-          <p class="bars-source">Calculado para 70 kg. Fuentes: <a href="estudios.html#guest-2021">Guest et al., 2021</a> · <a href="estudios.html#efsa-2015">EFSA, 2015</a></p>
+          <p class="calc-dice" aria-live="polite" data-calc-dice="Con {peso} kg, 3 mg por kilo son {por:3} mg y 6 mg por kilo, {por:6} mg. La EFSA da por segura una toma de hasta 200 mg.">Con 70 kg, 3 mg por kilo son 210 mg y 6 mg por kilo, 420 mg. La EFSA da por segura una toma de hasta 200 mg.</p>
+          <p class="bars-source">Las dosis de la ISSN van por kilo; los límites de la EFSA son fijos. Fuentes: <a href="estudios.html#guest-2021">Guest et al., 2021</a> · <a href="estudios.html#efsa-2015">EFSA, 2015</a></p>
         </figure>
       </article>
     </section>
