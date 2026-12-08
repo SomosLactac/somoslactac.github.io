@@ -1192,3 +1192,42 @@ sup.cite span { color: var(--gray); }
   .hc-lectura { position: absolute; z-index: 3; width: min(420px, 38vw); visibility: hidden; opacity: 0; transition: opacity .2s; box-shadow: 0 12px 40px rgba(0, 0, 0, .55); }
   .hc.is-tocado .hc-lectura, .hc:focus-within .hc-lectura { visibility: visible; opacity: 1; }
 }
+
+/* ---------- Mapa del glosario ---------- */
+.mapa { grid-column: 1 / -1; min-width: 0; margin-bottom: clamp(24px, 3vw, 40px); }
+.mapa[hidden], .glossary.is-mapa > article.term { display: none; }
+.mapa-intro, .mapa-nota { max-width: 48em; color: var(--gray); }
+.mapa-nota { margin-top: 14px; font-family: var(--mono); font-size: .78em; }
+.mapa-cuerpo { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+.mapa-svg { display: none; width: 100%; height: auto; background: var(--graphite); }
+.mapa-lista { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.mapa-lista button, .mapa-rel button { min-height: 40px; padding: 6px 14px; border: 1.5px solid rgba(243, 243, 238, .28); border-radius: var(--pill); background: transparent; color: var(--bone); font: inherit; font-size: .92em; cursor: pointer; }
+.mapa-lista button.is-vecino { border-color: var(--lime); }
+.mapa-lista button.is-on { background: var(--lime); border-color: var(--lime); color: var(--black); font-weight: 700; }
+.mapa-rel button:hover, .mapa-lista button:hover { border-color: var(--lime); }
+.mapa-info { padding: 18px 20px; border-left: 4px solid var(--lime); background: var(--graphite); align-self: start; }
+.mapa-info h3 { margin: 2px 0 8px; font-size: 1.3em; }
+.mapa-pilar, .mapa-k { font-family: var(--mono); font-size: .78em; color: var(--gray); }
+.mapa-k { margin-top: 14px; margin-bottom: 6px; }
+.mapa-rel, .mapa-usos { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.mapa-usos { flex-direction: column; gap: 6px; }
+.mapa-usos span { display: block; font-family: var(--mono); font-size: .75em; color: var(--gray); }
+.mapa-t { cursor: pointer; outline: none; }
+.mapa-t circle { fill: var(--black); stroke: var(--lime); stroke-width: 3; }
+.mapa-t text { font-family: var(--mono); font-size: 15px; fill: var(--bone); paint-order: stroke; stroke: var(--graphite); stroke-width: 5px; stroke-linejoin: round; }
+.mapa-t:focus-visible circle { stroke: var(--bone); stroke-width: 5; }
+.mapa-f { fill: var(--gray); }
+.mapa-tt { stroke: var(--lime); stroke-width: 2; opacity: .55; }
+.mapa-tf { stroke: var(--gray); stroke-width: 1; opacity: .35; }
+.hay-sel .mapa-t, .hay-sel .mapa-f, .hay-sel line { opacity: .3; }
+.hay-sel .mapa-t.is-on, .hay-sel .mapa-t.is-vecino, .hay-sel .mapa-f.is-vecino { opacity: 1; }
+.hay-sel line.is-on { opacity: 1; }
+.hay-sel line.mapa-tf.is-on { stroke: var(--bone); stroke-width: 1.5; }
+.mapa-t.is-on circle { fill: var(--lime); r: 12; }
+.mapa-t.is-on text { fill: var(--lime); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .mapa-t, .mapa-f, .mapa-svg line { transition: opacity .25s; } }
+@media (min-width: 720px) {
+  .mapa-svg { display: block; }
+  .mapa-lista { display: none; }
+}
+@media (min-width: 1100px) { .mapa-cuerpo { grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); } }

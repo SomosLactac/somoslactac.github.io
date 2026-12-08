@@ -1426,6 +1426,127 @@
     trasIntro(function () { setTimeout(function () { box.classList.add("is-listo"); coloca(); }, reduced ? 0 : 2200); });
   }
 
+  /* ---------- Mapa del glosario (glosario.html): los términos como red ----------
+     Las conexiones y las posiciones salen de Lactac/Web/mapa_glosario.py, que lee los enlaces que ya hay:
+     términos que se enlazan en su definición y fichas o herramientas que enlazan al término. */
+  var PILARES_MAPA = { energia: "Energía y motor", adaptacion: "Adaptación", fatiga: "Fatiga y recuperación", combustible: "Combustible" };
+  function initMapaGlosario() {
+    var gl = $(".glossary"), datosEl = $("#mapa-datos"), tools = gl && $(".glossary-tools", gl);
+    if (!gl || !datosEl || !tools) return;
+    var D;
+    try { D = JSON.parse(datosEl.textContent); } catch (_) { return; }
+    var NS = "http://www.w3.org/2000/svg";
+    var term = {}, ficha = {};
+    D.terminos.forEach(function (t) { term[t.id] = t; t.vec = []; });
+    D.fichas.forEach(function (f) { ficha[f.url] = f; });
+    D.enlaces.forEach(function (e) { term[e.a].vec.push(e.b); term[e.b].vec.push(e.a); });
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var mk = function (tag, at) { var el = document.createElementNS(NS, tag); for (var k in at) el.setAttribute(k, at[k]); return el; };
+
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "term-flip mapa-btn"; btn.textContent = "Ver como mapa";
+    btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-controls", "mapa");
+    tools.insertBefore(btn, tools.children[1] || null);
+
+    var sec = document.createElement("section");
+    sec.className = "mapa"; sec.id = "mapa"; sec.hidden = true;
+    sec.setAttribute("aria-label", "Mapa del glosario");
+    sec.innerHTML = '<p class="mapa-intro">Cada punto lima es un término; cada cuadrado gris, una ficha o una herramienta que lo usa. Toca un término para ver con qué se relaciona.</p>' +
+      '<div class="mapa-cuerpo"><svg class="mapa-svg" viewBox="0 0 1000 760" role="group" aria-label="Red de términos del glosario"></svg>' +
+      '<ul class="mapa-lista" aria-label="Términos del glosario"></ul>' +
+      '<div class="mapa-info" aria-live="polite"><p class="mapa-vacio">Elige un término.</p></div></div>' +
+      '<p class="mapa-nota">Las conexiones salen de los enlaces que ya hay en la web: un término que se cita en la definición de otro, o una ficha o herramienta que lo enlaza. Si dos cosas no se enlazan, aquí no salen unidas.</p>';
+    tools.parentNode.insertBefore(sec, tools.nextSibling);
+    var svg = $(".mapa-svg", sec), lista = $(".mapa-lista", sec), info = $(".mapa-info", sec);
+
+    var gE = mk("g", { "class": "mapa-aristas", "aria-hidden": "true" }), gF = mk("g", { "class": "mapa-fichas", "aria-hidden": "true" }), gT = mk("g", { "class": "mapa-terminos" });
+    svg.appendChild(gE); svg.appendChild(gF); svg.appendChild(gT);
+    var aristas = [];
+    D.enlaces.forEach(function (e) {
+      var a = term[e.a], b = term[e.b];
+      var l = mk("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "class": "mapa-tt" });
+      gE.appendChild(l); aristas.push({ el: l, a: e.a, b: e.b });
+    });
+    Object.keys(D.usos).forEach(function (id) {
+      D.usos[id].forEach(function (url) {
+        var a = term[id], f = ficha[url];
+        var l = mk("line", { x1: a.x, y1: a.y, x2: f.x, y2: f.y, "class": "mapa-tf" });
+        gE.appendChild(l); aristas.push({ el: l, a: id, b: url });
+      });
+    });
+    D.fichas.forEach(function (f) {
+      var r = mk("rect", { x: f.x - 7, y: f.y - 7, width: 14, height: 14, "class": "mapa-f" });
+      var tt = mk("title", {}); tt.textContent = f.tipo + ": " + f.titulo; r.appendChild(tt);
+      gF.appendChild(r); f.el = r;
+    });
+    D.terminos.forEach(function (t) {
+      var g = mk("g", { "class": "mapa-t", tabindex: "0", role: "button", "aria-pressed": "false", "aria-label": t.nombre, "data-id": t.id });
+      g.appendChild(mk("circle", { cx: t.x, cy: t.y, r: 9 }));
+      var tx = mk("text", { x: t.x, y: t.y - 16, "text-anchor": "middle" }); tx.textContent = t.corto;
+      g.appendChild(tx);
+      gT.appendChild(g); t.el = g;
+      var li = document.createElement("li");
+      li.innerHTML = '<button type="button" aria-pressed="false">' + esc(t.corto) + "</button>";
+      lista.appendChild(li); t.li = $("button", li);
+    });
+
+    var sel = null;
+    function elige(id, foco) {
+      sel = id;
+      var t = term[id], fs = D.usos[id] || [];
+      var vecinos = {}; vecinos[id] = 1; t.vec.forEach(function (v) { vecinos[v] = 1; }); fs.forEach(function (u) { vecinos[u] = 1; });
+      svg.classList.add("hay-sel");
+      D.terminos.forEach(function (x) {
+        var on = x.id === id, v = !on && !!vecinos[x.id];
+        x.el.classList.toggle("is-on", on); x.el.classList.toggle("is-vecino", v);
+        x.el.setAttribute("aria-pressed", String(on));
+        x.li.classList.toggle("is-on", on); x.li.classList.toggle("is-vecino", v);
+        x.li.setAttribute("aria-pressed", String(on));
+      });
+      D.fichas.forEach(function (f) { f.el.classList.toggle("is-vecino", !!vecinos[f.url]); });
+      aristas.forEach(function (a) { a.el.classList.toggle("is-on", a.a === id || a.b === id); });
+      var h = '<p class="mapa-pilar">' + esc(PILARES_MAPA[t.pilar] || "") + "</p><h3>" + esc(t.nombre) + "</h3>" +
+        '<p><a class="mapa-tarjeta" href="#' + esc(id) + '">Ver su tarjeta</a></p>';
+      if (t.vec.length) h += '<p class="mapa-k">Se relaciona con</p><ul class="mapa-rel">' + t.vec.map(function (v) {
+        return '<li><button type="button" data-ir="' + esc(v) + '">' + esc(term[v].nombre) + "</button></li>";
+      }).join("") + "</ul>";
+      if (fs.length) h += '<p class="mapa-k">Sale en</p><ul class="mapa-usos">' + fs.map(function (u) {
+        var f = ficha[u]; return '<li><a href="' + esc(u) + '"><span>' + esc(f.tipo) + "</span>" + esc(f.titulo) + "</a></li>";
+      }).join("") + "</ul>";
+      if (!t.vec.length && !fs.length) h += "<p>Todavía no lo enlaza ninguna ficha, herramienta ni otro término.</p>";
+      info.innerHTML = h;
+      if (foco) (matchMedia("(min-width: 720px)").matches ? t.el : t.li).focus({ preventScroll: true });
+    }
+    gT.addEventListener("click", function (e) { var g = e.target.closest(".mapa-t"); if (g) elige(g.getAttribute("data-id")); });
+    gT.addEventListener("keydown", function (e) {
+      var g = e.target.closest(".mapa-t");
+      if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); elige(g.getAttribute("data-id")); }
+    });
+    lista.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var i = $$("button", lista).indexOf(b); elige(D.terminos[i].id);
+      // En el móvil la ficha del término queda debajo de la lista: se baja hasta ella
+      info.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    });
+    info.addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (b) elige(b.getAttribute("data-ir"), true); });
+
+    function modo(mapa) {
+      btn.setAttribute("aria-pressed", String(mapa));
+      btn.textContent = mapa ? "Ver tarjetas" : "Ver como mapa";
+      sec.hidden = !mapa;
+      gl.classList.toggle("is-mapa", mapa);
+      if (mapa && !sel) elige("umbral-de-lactato");
+    }
+    btn.addEventListener("click", function () { modo(btn.getAttribute("aria-pressed") !== "true"); });
+    // «#término» sigue llevando a su tarjeta: si el mapa está abierto, se vuelve a las tarjetas
+    window.addEventListener("hashchange", function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (term[id] && !sec.hidden) { modo(false); var el = document.getElementById(id); if (el) el.scrollIntoView(); }
+      else if (id === "mapa") modo(true);
+    });
+    if (location.hash === "#mapa") modo(true);
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -1433,6 +1554,7 @@
 
   function boot() {
     safe(initGlossaryCards, "initGlossaryCards");
+    safe(initMapaGlosario, "initMapaGlosario");
     safe(initTilt, "initTilt");
     safe(initFoco, "initFoco");
     safe(initScrolly, "initScrolly");
