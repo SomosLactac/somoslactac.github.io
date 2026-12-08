@@ -1547,6 +1547,99 @@
     if (location.hash === "#mapa") modo(true);
   }
 
+  /* ---------- Comparar dos estudios (estudios.html) ----------
+     Casilla «Comparar» en cada ficha; con dos, una tabla lado a lado con lo que pone cada ficha.
+     Lo que una ficha no tenga sale como «no consta». Enlace: estudios.html?comparar=a,b */
+  var FILAS_CMP = ["Quién participó", "Qué se hizo", "Qué salió", "Hasta dónde llega", "Fuente"];
+  function initComparar() {
+    var fichas = $$("article.study[id], article.study-featured[id]");
+    if (fichas.length < 2) return;
+    var elegidos = [];
+    var barra = document.createElement("div");
+    barra.className = "cmp-barra"; barra.hidden = true;
+    barra.setAttribute("role", "status");
+    barra.innerHTML = '<p class="cmp-estado"></p><button type="button" class="mini-btn cmp-limpia">Quitar</button>';
+    document.body.appendChild(barra);
+    var dlg = document.createElement("dialog");
+    dlg.className = "cmp"; dlg.setAttribute("aria-labelledby", "cmp-titulo");
+    dlg.innerHTML = '<div class="cmp-cabeza"><h2 id="cmp-titulo">Comparar dos estudios</h2><div class="cmp-acciones"><button type="button" class="mini-btn cmp-comparte">Compartir la comparación</button><button type="button" class="mini-btn cmp-cierra">Cerrar</button></div></div>' +
+      '<p class="cmp-nota">Solo lo que pone la ficha de cada estudio. Si una no lo dice, sale «no consta».</p><div class="cmp-scroll"></div>';
+    document.body.appendChild(dlg);
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var ficha = {};
+    fichas.forEach(function (f) {
+      var h = $("h3", f); if (!h) return;
+      var bloques = {};
+      $$(".ficha-block", f).forEach(function (b) { var t = $("h4", b); if (t) bloques[t.textContent.trim()] = $$("p", b).map(function (p) { return p.innerHTML; }).join(" "); });
+      var meta = $(".ficha-meta", f);
+      ficha[f.id] = { id: f.id, titulo: h.textContent.trim(), meta: meta ? meta.textContent.trim() : "", bloques: bloques };
+      var lab = document.createElement("label");
+      lab.className = "cmp-check";
+      lab.innerHTML = '<input type="checkbox" value="' + esc(f.id) + '"> Comparar';
+      var donde = $(".study-uses", f) || $(".ficha-text", f) || f;
+      if (donde.classList && donde.classList.contains("study-uses")) donde.parentNode.insertBefore(lab, donde.nextSibling); else donde.appendChild(lab);
+      ficha[f.id].caja = $("input", lab);
+    });
+    function pinta() {
+      Object.keys(ficha).forEach(function (id) {
+        var c = ficha[id].caja; c.checked = elegidos.indexOf(id) > -1;
+        c.disabled = elegidos.length >= 2 && !c.checked;
+      });
+      barra.hidden = !elegidos.length;
+      $(".cmp-estado", barra).innerHTML = elegidos.length === 1
+        ? "Comparar: <strong>" + esc(ficha[elegidos[0]].titulo) + "</strong>. Marca otro estudio."
+        : elegidos.length === 2 ? "Comparando dos estudios." : "";
+    }
+    function abre() {
+      var a = ficha[elegidos[0]], b = ficha[elegidos[1]];
+      var celda = function (f, k) { return f.bloques[k] ? f.bloques[k] : '<span class="cmp-nc">no consta</span>'; };
+      var html = '<table class="cmp-tabla"><thead><tr><td></td>' + [a, b].map(function (f) {
+        return '<th scope="col"><span class="cmp-meta">' + esc(f.meta) + '</span><a href="#' + esc(f.id) + '">' + esc(f.titulo) + "</a></th>";
+      }).join("") + "</tr></thead><tbody>" + FILAS_CMP.map(function (k) {
+        return '<tr><th scope="row">' + esc(k) + "</th><td>" + celda(a, k) + "</td><td>" + celda(b, k) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+      $(".cmp-scroll", dlg).innerHTML = html;
+      var u = new URL(location.href); u.searchParams.set("comparar", elegidos.join(",")); u.hash = "";
+      history.replaceState(null, "", u.pathname + u.search);
+      if (!dlg.open) dlg.showModal();
+      $(".cmp-cierra", dlg).focus();
+    }
+    function cambia(id, on) {
+      var i = elegidos.indexOf(id);
+      if (on && i < 0 && elegidos.length < 2) elegidos.push(id);
+      if (!on && i > -1) elegidos.splice(i, 1);
+      pinta();
+      if (elegidos.length === 2) abre();
+    }
+    document.addEventListener("change", function (e) {
+      var c = e.target.closest && e.target.closest(".cmp-check input"); if (c) cambia(c.value, c.checked);
+    });
+    function limpia() {
+      elegidos = []; pinta();
+      var u = new URL(location.href); u.searchParams.delete("comparar");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+    $(".cmp-limpia", barra).addEventListener("click", limpia);
+    $(".cmp-cierra", dlg).addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    // Al cerrar, se quita la segunda para poder elegir otra
+    dlg.addEventListener("close", function () {
+      var ult = elegidos[1];
+      var u = new URL(location.href); u.searchParams.delete("comparar"); history.replaceState(null, "", u.pathname + u.search + u.hash);
+      if (ult) { cambia(ult, false); ficha[ult].caja.focus({ preventScroll: true }); }
+    });
+    // Enlace a un estudio desde la tabla: se cierra y se va a su ficha
+    dlg.addEventListener("click", function (e) { var a = e.target.closest('a[href^="#"]'); if (a) dlg.close(); });
+    $(".cmp-comparte", dlg).addEventListener("click", function () {
+      compartir(this, { title: "Comparar estudios: Lactac", url: location.origin + location.pathname + "?comparar=" + elegidos.join(",") });
+    });
+    var q = new URLSearchParams(location.search).get("comparar");
+    if (q) {
+      var ids = q.split(",").filter(function (id) { return ficha[id]; }).slice(0, 2);
+      ids.forEach(function (id) { cambia(id, true); });
+    }
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -1573,6 +1666,7 @@
     safe(initClips, "initClips");
     safe(initTicker, "initTicker");
     safe(initStudyFilter, "initStudyFilter");
+    safe(initComparar, "initComparar");
     safe(initTimeline, "initTimeline");
     safe(initNavHeight, "initNavHeight");
     safe(initTry, "initTry");
