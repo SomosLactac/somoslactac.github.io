@@ -82,11 +82,12 @@
   // Los bloques que aún no se ven entran deslizándose hacia arriba al llegar a ellos, escalonados.
   // Lo que ya se ve al cargar no se toca, para que no parpadee.
   function initReveal() {
-    var SEL = "main h2, .news-item, .pillar-card, .study, .ficha-text > h3, .ficha-block, .ficha > figure, .term, .tool, .join-form, .idea p, .fuentes";
+    // Las fichas de Estudios ya entran con el efecto genie (initGenie)
+    var SEL = "main h2, .news-item, .pillar-card, .ficha-text > h3, .ficha-block, .ficha > figure, .term, .tool, .join-form, .idea p, .fuentes";
     var all = $$(SEL);
     var els = all.filter(function (el) {
       var up = el.parentElement && el.parentElement.closest(SEL);
-      return !up && el.getBoundingClientRect().top > window.innerHeight * 0.92;
+      return !up && !el.closest(".study") && el.getBoundingClientRect().top > window.innerHeight * 0.92;
     });
     if (!els.length) return;
     gsap.set(els, { opacity: 0, y: 28 });
@@ -1043,6 +1044,134 @@
     }, { threshold: 0.35 });
     io.observe(sec);
   }
+  // Fotos de los pilares: al bajar, la foto se abre desde un recorte pequeño hasta llenar su hueco
+  // (idea del «clip-path reveal» de metalab.com, hecho desde cero). Va ligado al scroll: si subes, se cierra.
+  function initClipReveal() {
+    $$(".pillar-photo").forEach(function (img) {
+      gsap.fromTo(img,
+        { clipPath: "inset(16% 24% 16% 24% round 18px)", scale: 1.18 },
+        { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, ease: "none",
+          scrollTrigger: { trigger: img, start: "top 95%", end: "center 55%", scrub: 0.4 } });
+    });
+  }
+
+  // Fotos de los pilares: al pasar el ratón, un círculo a todo color sigue al cursor y el resto se apaga
+  // (versión ligera del «liquid cursor» de landonorris.com, hecha desde cero: una copia de la foto con máscara).
+  // Solo con ratón; en el móvil y con «reducir movimiento» la foto se queda como siempre.
+  function initFoco() {
+    if (reduced || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.CSS || !CSS.supports("mask-image", "radial-gradient(#000, transparent)")) return;
+    $$(".pillar-photo").forEach(function (img) {
+      var zona = img.closest(".pillar-card") || img.parentElement;
+      var copia = null, raf = 0, ev = null;
+      function crea() {
+        copia = img.cloneNode(false);
+        copia.className = "foco-color";
+        copia.alt = "";
+        copia.setAttribute("aria-hidden", "true");
+        copia.removeAttribute("loading");
+        if (getComputedStyle(img.parentElement).position === "static") img.parentElement.style.position = "relative";
+        img.insertAdjacentElement("afterend", copia);
+      }
+      function coloca() {
+        raf = 0;
+        if (!copia || !ev) return;
+        var r = img.getBoundingClientRect();
+        var dentro = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+        zona.classList.toggle("is-foco", dentro);
+        if (!dentro) return;
+        // La copia ocupa el mismo hueco y lleva el mismo recorte que la foto (por si aún se está abriendo al bajar)
+        var s = copia.style, cs = getComputedStyle(img);
+        s.left = img.offsetLeft + "px"; s.top = img.offsetTop + "px";
+        s.width = img.offsetWidth + "px"; s.height = img.offsetHeight + "px";
+        s.clipPath = cs.clipPath; s.transform = cs.transform === "none" ? "" : cs.transform;
+        s.setProperty("--mx", (ev.clientX - r.left) / r.width * 100 + "%");
+        s.setProperty("--my", (ev.clientY - r.top) / r.height * 100 + "%");
+      }
+      zona.addEventListener("pointermove", function (e) {
+        if (!copia) crea();
+        ev = e;
+        if (!raf) raf = requestAnimationFrame(coloca);
+      });
+      zona.addEventListener("pointerleave", function () { ev = null; zona.classList.remove("is-foco"); });
+    });
+  }
+
+  // Ficha que se cuenta al bajar (Aprende, #a-tope): el paso que está a media pantalla manda en la gráfica fija.
+  // No es una animación decorativa: con «reducir movimiento» también cambia, solo que sin transiciones (las quita el CSS).
+  function initScrolly() {
+    $$(".scrolly").forEach(function (sc) {
+      var pasos = $$(".paso", sc), fig = $(".scrolly-fig", sc);
+      if (!pasos.length || !fig || !("IntersectionObserver" in window)) return;
+      var t = $(".scrolly-t", fig), ana = $(".scrolly-ana", fig), aer = $(".scrolly-aer", fig),
+          nAna = $(".scrolly-n-ana", fig), nAer = $(".scrolly-n-aer", fig), dot = $(".scrolly-dot", fig);
+      document.documentElement.classList.add("has-scrolly");
+      function activa(p) {
+        if (p.classList.contains("is-on")) return;
+        pasos.forEach(function (q) { q.classList.toggle("is-on", q === p); });
+        var d = p.dataset;
+        t.textContent = d.t;
+        ana.style.setProperty("--p", d.ana);
+        aer.style.setProperty("--p", d.aer);
+        nAna.textContent = d.ana + " %";
+        nAer.textContent = d.aer + " %";
+        dot.setAttribute("cx", d.x); dot.setAttribute("cy", d.y);
+        dot.style.cx = d.x + "px"; dot.style.cy = d.y + "px";
+      }
+      activa(pasos[0]);
+      // Franja estrecha a media altura de lo que queda visible por debajo de la gráfica (en el móvil va arriba, fija)
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) activa(e.target); });
+      }, { rootMargin: "-55% 0px -40% 0px" });
+      pasos.forEach(function (p) { io.observe(p); });
+    });
+  }
+
+  // Estudios: las fichas entran por abajo y salen por arriba encogiéndose como una ventana que se minimiza
+  // («genie», idea de synchronized.studio, hecho desde cero). Usa las propiedades «scale» y «clip-path»,
+  // así no choca con la inclinación (initTilt) ni con el filtro de pilares, que mueven «transform».
+  function initGenie() {
+    var cards = $$(".study"); // la ficha destacada no: es muy alta y quedaría rara
+    if (!cards.length || !window.CSS || !CSS.supports("scale", "1 0.5")) return;
+    document.documentElement.classList.add("has-genie");
+    var subnav = $(".subnav[aria-label='Pilares']");
+    var raf = 0;
+    function pinta() {
+      raf = 0;
+      // Arriba, la ficha sale por debajo del menú y la barra de pilares (fijos), no por el borde de la pantalla
+      var techo = subnav ? Math.max(0, subnav.getBoundingClientRect().bottom) : 0;
+      var vh = window.innerHeight, zonaIn = vh * 0.2, zonaOut = vh * 0.16;
+      // Primero se mide todo y después se escribe, para no obligar al navegador a recolocar la página en cada ficha
+      var cambios = [];
+      cards.forEach(function (c) {
+        if (c.offsetParent === null) return; // grupo escondido por el filtro
+        // La posición se mide sin el propio efecto ni la inclinación (desde la rejilla, que no se mueve)
+        var top = c.offsetParent.getBoundingClientRect().top + c.offsetTop, h = c.offsetHeight, bottom = top + h;
+        var g = 0, dir = "", oy = 0;
+        // La ficha se encoge hacia el borde de la pantalla (al entrar) o hacia la barra de pilares (al salir):
+        // --oy es la altura de ese borde dentro de la ficha, en px
+        if (top > vh - zonaIn && top < vh) { g = (top - (vh - zonaIn)) / zonaIn; dir = "in"; oy = vh - top; }
+        else if (bottom < techo + zonaOut && bottom > techo) { g = (techo + zonaOut - bottom) / zonaOut; dir = "out"; oy = techo - top; }
+        else if (bottom <= techo && bottom > techo - vh * 0.5) { g = 1; dir = "out"; oy = h; }
+        g = Math.round(Math.min(1, Math.max(0, g)) * 1000) / 1000;
+        oy = Math.round(oy);
+        if (c._g !== g || (g > 0 && c._oy !== oy)) cambios.push([c, g, dir, oy]);
+      });
+      cambios.forEach(function (x) {
+        var c = x[0], g = x[1];
+        c._g = g; c._oy = x[3];
+        c.style.setProperty("--g", g);
+        c.style.setProperty("--oy", x[3] + "px");
+        c.classList.toggle("genie-in", x[2] === "in" && g > 0);
+        c.classList.toggle("genie-out", x[2] === "out" && g > 0);
+      });
+    }
+    function pide() { if (!raf) raf = requestAnimationFrame(pinta); }
+    window.addEventListener("scroll", pide, { passive: true });
+    window.addEventListener("resize", pide);
+    pinta();
+  }
+
   function trasIntro(fn) {
     if (document.documentElement.classList.contains("lac-intro")) document.addEventListener("lac-intro-fin", fn, { once: true });
     else fn();
@@ -1051,6 +1180,8 @@
   function boot() {
     safe(initGlossaryCards, "initGlossaryCards");
     safe(initTilt, "initTilt");
+    safe(initFoco, "initFoco");
+    safe(initScrolly, "initScrolly");
     safe(initNav, "initNav");
     safe(initMenu, "initMenu");
     safe(initSearch, "initSearch");
@@ -1080,6 +1211,8 @@
         safe(initReveal, "initReveal");
         safe(initTimelineScroll, "initTimelineScroll");
         safe(initUnderline, "initUnderline");
+        safe(initClipReveal, "initClipReveal");
+        safe(initGenie, "initGenie");
       });
     }
 

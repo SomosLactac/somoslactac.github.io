@@ -1016,3 +1016,78 @@ sup.cite a:hover, sup.cite a:focus-visible { background: var(--lime); color: var
 sup.cite span { color: var(--gray); }
 .fuentes-num { padding-left: 1.6em; }
 .fuentes-num li::marker { color: var(--lime); font-family: var(--mono); font-size: .9em; }
+/* Estudios: efecto genie al entrar por abajo y salir por arriba (initGenie en main.js).
+   --g va de 0 (ficha normal) a 1 (encogida). --oy es dónde cae, dentro de la ficha, el borde hacia el que se encoge:
+   el de abajo de la pantalla al entrar y la barra de pilares al salir. Así funciona aunque la ficha sea más alta que la pantalla. */
+.has-genie .genie-in, .has-genie .genie-out {
+  will-change: scale, clip-path;
+  transform-origin: 50% var(--oy);
+  scale: calc(1 - var(--g) * .18) calc(1 - var(--g) * .55);
+  opacity: calc(1 - var(--g) * .6);
+}
+.has-genie .genie-in { clip-path: polygon(0 0, 100% 0, calc(100% - var(--g) * 42%) var(--oy), calc(var(--g) * 42%) var(--oy)); }
+.has-genie .genie-out { clip-path: polygon(calc(var(--g) * 42%) var(--oy), calc(100% - var(--g) * 42%) var(--oy), 100% 100%, 0 100%); }
+
+/* Fotos de los pilares: foco de color que sigue al ratón (initFoco en main.js).
+   La copia a color va encima de la foto con una máscara redonda; al entrar el ratón, la foto de debajo se apaga. */
+.foco-color {
+  position: absolute; margin: 0; max-width: none; object-fit: cover; pointer-events: none;
+  transform-origin: 50% 50%;
+  filter: saturate(1.15) contrast(1.05);
+  -webkit-mask-image: radial-gradient(circle clamp(90px, 12vw, 170px) at var(--mx, 50%) var(--my, 50%), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle clamp(90px, 12vw, 170px) at var(--mx, 50%) var(--my, 50%), #000 55%, transparent 100%);
+  opacity: 0; transition: opacity .3s;
+}
+.is-foco .foco-color { opacity: 1; }
+.is-foco > .pillar-photo, .pillar-card.is-foco:hover .pillar-photo { filter: grayscale(1) contrast(1.05) brightness(.55); }
+
+/* Ficha que se cuenta al bajar (Aprende, #a-tope; initScrolly en main.js).
+   La gráfica se queda fija y cambia según el paso que estés leyendo. Sin JavaScript se leen todos los pasos y la gráfica muestra el primero. */
+.ficha.ficha-scrolly { grid-template-columns: minmax(0, 1fr); }
+.scrolly { display: grid; gap: 8px; margin-top: 22px; }
+.scrolly-fig {
+  position: sticky; top: calc(var(--nav-h) + 64px); z-index: 2; align-self: start;
+  margin: 0; padding: 12px 0 10px; background: var(--graphite); border-bottom: 1px solid var(--line);
+}
+.scrolly-read { display: grid; gap: 8px; }
+.scrolly-t { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1; color: var(--bone); }
+.scrolly-bar { display: flex; height: 14px; background: var(--black); }
+.scrolly-ana, .scrolly-aer { width: calc(var(--p) * 1%); transition: width .55s cubic-bezier(.2, .8, .2, 1); }
+.scrolly-ana { background: var(--red); }
+.scrolly-aer { background: var(--lime); }
+.scrolly-nums { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .85em; color: var(--gray); }
+.scrolly-nums b { font-weight: 700; }
+.scrolly-n-ana { color: var(--red); }
+.scrolly-n-aer { color: var(--lime); }
+.scrolly-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.scrolly-chart text { font-family: var(--mono); font-size: 13px; fill: var(--gray); }
+.scrolly-chart .axis { stroke: var(--line); stroke-width: 1.5; }
+.scrolly-area-ana { fill: var(--red); opacity: .13; }
+.scrolly-area-aer { fill: var(--lime); opacity: .1; }
+.scrolly-curve { fill: none; stroke: var(--lime); stroke-width: 3; }
+.scrolly-half { stroke: var(--gray); stroke-width: 1; stroke-dasharray: 3 6; opacity: .6; }
+.scrolly-cruce { stroke: var(--bone); stroke-width: 1; stroke-dasharray: 4 5; opacity: .5; }
+.scrolly-chart .scrolly-lbl-ana { fill: var(--red); }
+.scrolly-chart .scrolly-lbl-aer { fill: var(--lime); }
+.scrolly-dot { fill: var(--lime); stroke: var(--black); stroke-width: 3; transition: cx .55s cubic-bezier(.2, .8, .2, 1), cy .55s cubic-bezier(.2, .8, .2, 1); }
+.scrolly-fig .bars-source { margin-top: 6px; }
+.scrolly-pasos { list-style: none; margin: 0; padding: 0; }
+.paso { padding-block: 18px; }
+.paso strong { color: var(--lime); }
+.has-scrolly .paso { min-height: 46vh; display: flex; align-items: center; opacity: .35; transition: opacity .35s; }
+.has-scrolly .paso.is-on { opacity: 1; }
+.has-scrolly .paso:last-child { min-height: 60vh; }
+@media (max-width: 959px) {
+  /* En el móvil, la gráfica va arriba, más baja, y los pasos pasan por debajo */
+  .scrolly-chart text { font-size: 19px; }
+  .scrolly-fig .bars-source { display: none; }
+  .has-scrolly .paso { min-height: 52vh; }
+}
+@media (min-width: 960px) {
+  .scrolly { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 6vw, 80px); align-items: start; }
+  .scrolly-fig { grid-column: 2; grid-row: 1; top: calc(var(--nav-h) + 84px); padding: 0; border: 0; }
+  .scrolly-pasos { grid-column: 1; grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrolly-ana, .scrolly-aer, .scrolly-dot, .has-scrolly .paso { transition: none; }
+}
