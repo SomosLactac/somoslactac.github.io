@@ -30,6 +30,9 @@
     var dd = function (x) { return (x < 10 ? "0" : "") + x; };
     return (h ? h + ":" + dd(m) : m) + ":" + dd(s);
   }
+  // Nombres oficiales de las 8 estaciones, en su orden (los eligió Óscar el 9-dic)
+  var ESTACIONES = ["SkiErg", "Sled Push", "Sled Pull", "Burpee Broad Jumps", "Rowing", "Farmers Carry", "Sandbag Lunges", "Wall Balls"];
+
   function initHyrox() {
     var tool = $("#tu-hyrox"), form = tool && $("form[data-hyrox]", tool);
     if (!form) return;
@@ -61,7 +64,7 @@
         est = lee("estaciones", "las estaciones", 8 * 20, 8 * 1800, "las 8 estaciones juntas") || 0;
       } else {
         for (var i = 1; i <= 8; i++) {
-          var c = lee("c" + i, "la carrera " + i, 120, 1200, "un tramo de carrera"), e = lee("e" + i, "la estación " + i, 20, 1800, "una estación");
+          var c = lee("c" + i, "la carrera " + i, 120, 1200, "un tramo de carrera"), e = lee("e" + i, "la " + ESTACIONES[i - 1], 20, 1800, "una estación");
           if (c !== null) { carrera += c; if (i === 1) c1 = c; if (i === 8) c8 = c; }
           if (e !== null) { est += e; largas.push([i, e]); }
         }
@@ -89,7 +92,7 @@
       }
       if (largas.length === 8) {
         largas.sort(function (x, y) { return y[1] - x[1]; });
-        html += '<span class="hyx-ref">Tu estación más larga: la ' + largas[0][0] + " (" + escribeTiempo(largas[0][1]) + ").</span>";
+        html += '<span class="hyx-ref">Tu estación más larga: la ' + ESTACIONES[largas[0][0] - 1] + " (" + escribeTiempo(largas[0][1]) + ").</span>";
       }
       out.innerHTML = html;
       var w = [pr, pe, px];
