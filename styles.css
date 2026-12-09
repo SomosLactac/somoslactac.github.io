@@ -626,6 +626,7 @@ a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"] {
 .term-flip:active { transform: scale(.93); transition-duration: .2s, .2s, .08s; }
 @media (hover: hover) { .term-flip:hover { background: var(--lime); color: var(--black); } }
 .term-flip:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+.mapa-btn.is-espera { visibility: hidden; } /* hueco del botón del mapa hasta que llega interaccion.js */
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:active, .term-flip, .term-flip:active { transform: none; transition: background-color .2s, color .2s; }

@@ -431,7 +431,15 @@
     all.setAttribute("aria-pressed", "false");
     var hint = document.createElement("p");
     hint.textContent = "Toca una tarjeta para darle la vuelta.";
-    tools.appendChild(all); tools.appendChild(hint);
+    tools.appendChild(all);
+    // Hueco del botón del mapa (lo activa interaccion.js): reservado desde el principio para que no empuje las tarjetas
+    if (window.fetch) {
+      var mapaBtn = document.createElement("button");
+      mapaBtn.type = "button"; mapaBtn.className = "term-flip mapa-btn is-espera"; mapaBtn.textContent = "Ver como mapa";
+      mapaBtn.disabled = true; mapaBtn.setAttribute("aria-hidden", "true");
+      tools.appendChild(mapaBtn);
+    }
+    tools.appendChild(hint);
     gl.insertBefore(tools, terms[0]);
     all.addEventListener("click", function () {
       var on = all.getAttribute("aria-pressed") !== "true";
@@ -1262,8 +1270,9 @@
       sc.src = "/interaccion.js" + (v ? "?" + v : "");
       document.body.appendChild(sc);
     };
-    var cuando = function () { if (window.requestIdleCallback) requestIdleCallback(pon, { timeout: 1500 }); else setTimeout(pon, 200); };
-    // Después del intro de carga y de que la página haya cargado: así no compite con lo que se ve primero
+    var cuando = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(pon, { timeout: 1500 }); else pon(); }, 1200); };
+    // Después del intro de carga, de que la página haya cargado y de un respiro (1,2 s): así no compite
+    // con lo que se ve primero (el LCP llega justo al acabar el intro)
     trasIntro(function () { if (document.readyState === "complete") cuando(); else window.addEventListener("load", cuando, { once: true }); });
   }
 

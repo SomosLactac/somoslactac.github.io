@@ -216,10 +216,15 @@
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var mk = function (tag, at) { var el = document.createElementNS(NS, tag); for (var k in at) el.setAttribute(k, at[k]); return el; };
 
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "term-flip mapa-btn"; btn.textContent = "Ver como mapa";
+    // El hueco del botón ya lo pone main.js (para que no se mueva nada al llegar); si no está, se crea
+    var btn = $(".mapa-btn", tools);
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button"; btn.className = "term-flip mapa-btn"; btn.textContent = "Ver como mapa";
+      tools.insertBefore(btn, tools.children[1] || null);
+    }
+    btn.classList.remove("is-espera"); btn.disabled = false; btn.removeAttribute("aria-hidden");
     btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-controls", "mapa");
-    tools.insertBefore(btn, tools.children[1] || null);
 
     var sec = document.createElement("section");
     sec.className = "mapa"; sec.id = "mapa"; sec.hidden = true;
