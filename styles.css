@@ -627,6 +627,24 @@ a[href^="glosario.html#"], .term-body p:not(.term-meta) a[href^="#"] {
 @media (hover: hover) { .term-flip:hover { background: var(--lime); color: var(--black); } }
 .term-flip:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
 .mapa-btn.is-espera { visibility: hidden; } /* hueco del botón del mapa hasta que llega interaccion.js */
+/* Cuadro de la curva de Inicio (lo rellena interaccion.js); sin JS no sale */
+html:not(.js) .hc-debajo { display: none; }
+.hc-lectura { padding: 16px 18px; border-left: 4px solid var(--lime); background: var(--graphite); font-size: .92em; }
+.hc-lectura p + p { margin-top: 8px; }
+.hc-zona { font-family: var(--mono); font-weight: 700; color: var(--lime); }
+[data-zona="3"] .hc-zona { color: var(--red); }
+.hc-energia { color: var(--bone); }
+.hc-fuente { font-family: var(--mono); font-size: .78em; color: var(--gray); }
+/* Debajo de la curva, fuera del hero; en ordenador, en dos columnas: la zona a la izquierda y la energía a la derecha */
+.hc-debajo { margin-top: 8px; }
+@media (min-width: 1024px) {
+  .hc-lectura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); padding: 20px 24px; }
+  .hc-lectura p + p { margin-top: 0; }
+  .hc-zona { grid-column: 1; grid-row: 1; }
+  .hc-lectura .hc-txt { grid-column: 1; grid-row: 2; margin-top: 8px; }
+  .hc-energia { grid-column: 2; grid-row: 1 / span 2; }
+  .hc-lectura .hc-fuente { grid-column: 1 / -1; margin-top: 12px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:active, .term-flip, .term-flip:active { transform: none; transition: background-color .2s, color .2s; }

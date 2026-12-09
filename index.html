@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/logo/lactac-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261209a6">
+  <link rel="stylesheet" href="styles.css?v=20261209a7">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -47,7 +47,7 @@
   <script defer src="lib/gsap.min.js?v=20261105"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261105"></script>
   <script defer src="lib/manifest.js?v=20261107"></script>
-  <script defer src="main.js?v=20261209a6"></script>
+  <script defer src="main.js?v=20261209a7"></script>
   <script defer src="lac.js?v=20261203b"></script>
 </head>
 <body>
@@ -118,18 +118,22 @@
       </svg>
       <div class="hc" data-hc hidden>
         <div class="hc-punto" role="slider" tabindex="0" aria-label="Intensidad en la curva de lactato" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-describedby="hc-lectura"><span class="hc-pista" aria-hidden="true">Arrástrame</span></div>
-        <div class="hc-lectura" id="hc-lectura" aria-live="polite">
-          <p class="hc-zona"></p>
-          <p class="hc-txt"></p>
-          <p class="hc-energia">¿Qué sistema pone la energía? Depende sobre todo de la intensidad y de cuánto dura el esfuerzo (<a href="estudios.html#hargreaves-2020">Hargreaves y Spriet, 2020</a>). Si vas a tope, el aeróbico pone más de la mitad a partir de los 78,6 segundos: <a href="aprende.html#a-tope">míralo en la ficha</a> (<a href="estudios.html#gastin-2026">Gastin y Suppiah, 2026</a>).</p>
-          <p class="hc-fuente">Zonas y umbrales: <a href="estudios.html#faude-2009">Faude et al., 2009</a> · <a href="glosario.html#zonas-de-entrenamiento">Zonas en el glosario</a>. La curva es un esquema: dónde caen tus umbrales solo lo dice una prueba de esfuerzo.</p>
-        </div>
       </div>
       <button class="lac lac-hero" type="button" data-lac="normal" data-lac-on="chart:890,520" data-lac-delay="1300" data-lac-hello="¡Hola! Soy Lac."
         data-lac-cycle="senala,corre,piensa,pulgar,curl,celebra"
         data-lac-says="Esta es la curva de lactato.|Pasado el umbral, se dispara.|Aquí cada dato lleva su fuente.|Si no se sabe, te lo digo.|Entiende, aplica…|¡…y progresa!"
         aria-label="Lac, la mascota de Lactac. Púlsalo para que hable."></button>
     </section>
+
+    <!-- Lo que dice la curva de arriba: la zona del punto que se arrastra (lo rellena interaccion.js; debajo de la curva para no tapar el hero) -->
+    <div class="hc-debajo wrap" data-zona="1">
+    <div class="hc-lectura" id="hc-lectura" aria-live="polite">
+      <p class="hc-zona">Zona 1 · Por debajo del umbral 1</p>
+      <p class="hc-txt">El lactato en sangre todavía no ha empezado a subir por encima del de reposo.</p>
+      <p class="hc-energia">¿Qué sistema pone la energía? Depende sobre todo de la intensidad y de cuánto dura el esfuerzo (<a href="estudios.html#hargreaves-2020">Hargreaves y Spriet, 2020</a>). Si vas a tope, el aeróbico pone más de la mitad a partir de los 78,6 segundos: <a href="aprende.html#a-tope">míralo en la ficha</a> (<a href="estudios.html#gastin-2026">Gastin y Suppiah, 2026</a>).</p>
+      <p class="hc-fuente">Zonas y umbrales: <a href="estudios.html#faude-2009">Faude et al., 2009</a> · <a href="glosario.html#zonas-de-entrenamiento">Zonas en el glosario</a>. La curva es un esquema: dónde caen tus umbrales solo lo dice una prueba de esfuerzo.</p>
+    </div>
+    </div>
 
     <section class="steps wrap" aria-labelledby="steps-title">
       <h2 id="steps-title">Así se usa Lactac</h2>

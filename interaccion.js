@@ -117,7 +117,8 @@
   function initCurvaLactato() {
     var box = $("[data-hc]"), svg = $(".chart-hero"), curva = svg && $(".curve", svg);
     if (!box || !curva || !curva.getTotalLength) return;
-    var hero = box.parentNode, punto = $(".hc-punto", box), lect = $(".hc-lectura", box);
+    var hero = box.parentNode, punto = $(".hc-punto", box), debajo = $(".hc-debajo"), lect = debajo && $(".hc-lectura", debajo);
+    if (!lect) return;
     var U1 = 600, U2 = 723, X0 = 20, X1 = 985;
     // Puntos de la curva, de izquierda a derecha, para saber la altura en cada x
     var L = curva.getTotalLength(), pts = [];
@@ -138,13 +139,6 @@
       var p = pt.matrixTransform(m);
       var px = p.x - hr.left, py = p.y - hr.top;
       punto.style.left = px + "px"; punto.style.top = py + "px";
-      if (escritorio.matches) {
-        var w = lect.offsetWidth, h = lect.offsetHeight, derecha = x < 560;
-        var lx = derecha ? px + 28 : px - 28 - w;
-        var ly = Math.max(96, Math.min(py - h - 24, hr.height - h - 16));
-        lect.style.left = Math.max(8, Math.min(lx, hr.width - w - 8)) + "px";
-        lect.style.top = ly + "px";
-      } else { lect.style.left = ""; lect.style.top = ""; }
     }
     function pinta() {
       var z = x < U1 ? 0 : x < U2 ? 1 : 2;
@@ -155,7 +149,7 @@
         zona = z;
         $(".hc-zona", lect).textContent = ZONAS_HC[z].n;
         $(".hc-txt", lect).textContent = ZONAS_HC[z].t;
-        box.setAttribute("data-zona", z + 1);
+        box.setAttribute("data-zona", z + 1); debajo.setAttribute("data-zona", z + 1);
       }
       coloca();
     }
