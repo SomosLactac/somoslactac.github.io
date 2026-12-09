@@ -30,6 +30,8 @@
 .hc-punto:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
 .hc-pista { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 4px 10px; border-radius: var(--pill); background: var(--lime); color: var(--black); font-family: var(--mono); font-size: .75rem; font-weight: 700; white-space: nowrap; pointer-events: none; }
 .hc.is-tocado .hc-pista { display: none; }
+.chart-hero text { transition: fill-opacity .2s; }
+.chart-hero text.hc-tapada { fill-opacity: .12; } /* etiqueta que tapa el punto: se aparta */
 @media (prefers-reduced-motion: no-preference) {
   .hc.is-listo:not(.is-tocado) .hc-punto::before { animation: hc-late 1.6s ease-in-out infinite; }
   @keyframes hc-late { 50% { box-shadow: 0 0 0 9px rgba(200, 255, 0, .25); } }

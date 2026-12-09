@@ -139,6 +139,20 @@
       var p = pt.matrixTransform(m);
       var px = p.x - hr.left, py = p.y - hr.top;
       punto.style.left = px + "px"; punto.style.top = py + "px";
+      aparta();
+    }
+    // Si el punto (o su aviso «Arrástrame») tapa una etiqueta de la curva, la etiqueta se aparta (casi transparente)
+    var etiquetas = $$("text", svg), pista = $(".hc-pista", punto);
+    function choca(a, b) { return a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+    function aparta() {
+      if (!box.classList.contains("is-listo")) return;
+      // Solo el círculo que se ve (la zona táctil es más grande: 44 px)
+      var q = punto.getBoundingClientRect(), m = 9;
+      var rp = { left: q.left + m, right: q.right - m, top: q.top + m, bottom: q.bottom - m, width: q.width - 2 * m }, rs = pista && getComputedStyle(pista).display !== "none" ? pista.getBoundingClientRect() : null;
+      etiquetas.forEach(function (t) {
+        var r = t.getBoundingClientRect();
+        t.classList.toggle("hc-tapada", choca(rp, r) || (rs ? choca(rs, r) : false));
+      });
     }
     function pinta() {
       var z = x < U1 ? 0 : x < U2 ? 1 : 2;
@@ -177,7 +191,7 @@
       else if (k === "PageDown") mueve(x - paso * 5);
       else if (k === "Home") mueve(X0);
       else if (k === "End") mueve(X1);
-      else if (k === "Escape") { box.classList.remove("is-tocado"); tocado = false; return; }
+      else if (k === "Escape") { box.classList.remove("is-tocado"); tocado = false; aparta(); return; }
       else return;
       e.preventDefault();
     });
