@@ -1,0 +1,76 @@
+/* Lactac: repaso del glosario (tarjetas). Lo carga repaso.js en glosario.html.
+   Respeta «reducir movimiento»: sin giro animado ni transiciones. */
+
+.repaso { padding-block: clamp(48px, 7vw, 96px); }
+.repaso:empty { display: none; }
+.repaso[hidden] { display: none; }
+
+.rep-cabecera { display: grid; gap: 14px; max-width: 64ch; margin-bottom: clamp(24px, 4vw, 40px); }
+.rep-titulo {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1;
+  color: var(--bone);
+}
+.rep-intro { margin: 0; color: var(--gray); font-size: clamp(16px, 1.6vw, 18px); line-height: 1.55; }
+
+
+/* ---- Tarjetas ---- */
+.rep-marco { perspective: 1200px; max-width: 760px; }
+.rep-tarjeta { position: relative; }
+.rep-giro { display: grid; transform-style: preserve-3d; }
+.rep-cara {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.rep-frente { color: var(--bone); }
+.rep-dorso { transform: rotateY(180deg); }
+.rep-etiqueta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.rep-nombre { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
+.rep-pista { color: var(--gray); font-size: 15px; }
+.rep-def { margin: 0; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--bone); }
+.rep-fuente { margin: 0; font-size: 14px; color: var(--gray); }
+.rep-fuente a { color: var(--lime); font-weight: 700; }
+
+.rep-tarjeta.is-girada .rep-giro { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .rep-giro { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+}
+
+.rep-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 760px;
+}
+.rep-controles .rep-btn { min-height: 44px; }
+.rep-btn:disabled { opacity: .4; cursor: default; }
+.rep-contador { margin-left: auto; font-family: var(--mono); font-size: 14px; color: var(--gray); }
+
+@media (max-width: 560px) {
+  .rep-contador { margin-left: 0; width: 100%; }
+  .rep-cara { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rep-giro { transition: none !important; }
+}
