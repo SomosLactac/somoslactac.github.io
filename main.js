@@ -328,6 +328,10 @@
   // Formularios de mensajes (Contacto y Glosario): se envían a Google Forms sin salir de la página.
   // Google no deja leer la respuesta (no-cors), así que se da por enviado si la petición sale.
   function initMessageForms() {
+    // Formularios de las herramientas: no se envían nunca (antes era onsubmit en línea, que la CSP no admite)
+    $$("form[data-no-envio]").forEach(function (form) {
+      form.addEventListener("submit", function (e) { e.preventDefault(); });
+    });
     $$("form[data-msg-form]").forEach(function (form) {
       var status = $(".msg-status", form);
       var button = $("button[type=submit]", form);

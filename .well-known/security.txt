@@ -1,0 +1,5 @@
+Contact: mailto:lactac.es@gmail.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: es
+Canonical: https://somoslactac.github.io/.well-known/security.txt
+Policy: https://somoslactac.github.io/privacidad.html
