@@ -2,3 +2,18 @@ assets/logo.png
 # Notas para Claude Code, no se publican
 CLAUDE.md
 BRIEF-LACTAC.md
+# Secretos y claves: nunca al repo
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+.vercel/
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
