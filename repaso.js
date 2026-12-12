@@ -78,10 +78,10 @@
     host.appendChild(marco);
 
     var controles = el("div", "rep-controles");
-    var ant = el("button", "btn-ghost rep-btn", "Anterior");
-    var girar = el("button", "btn rep-btn rep-girar", "Ver definición");
-    var sig = el("button", "btn-ghost rep-btn", "Siguiente");
-    var mezclar = el("button", "btn-ghost rep-btn", "Barajar");
+    var ant = el("button", "btn-ghost", "Anterior");
+    var girar = el("button", "btn rep-girar", "Ver definición");
+    var sig = el("button", "btn-ghost", "Siguiente");
+    var mezclar = el("button", "btn-ghost", "Barajar");
     var contador = el("span", "rep-contador");
     ant.type = girar.type = sig.type = mezclar.type = "button";
     girar.setAttribute("aria-pressed", "false");
