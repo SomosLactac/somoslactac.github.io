@@ -45,12 +45,16 @@
     '<label class="ei-buscar"><span class="ei-solo-lector">Buscar en los estudios</span>' +
     '<input type="search" id="ei-buscar" autocomplete="off" placeholder="Busca un tema, un autor o un deporte"></label>' +
     '<div class="ei-para-ti"><p class="ei-etiq">¿Qué entrenas? <span class="ei-etiq-ayuda">Muestra los estudios que usamos en esa sección</span></p><div class="ei-chips" role="group" aria-label="Estudios que usamos en cada deporte"></div></div>' +
-    '<p class="ei-contador" aria-live="polite"></p>';
+    '<div class="ei-acciones"><p class="ei-contador" aria-live="polite"></p>' +
+    '<button type="button" class="ei-todas" aria-expanded="false">Desplegar todas las fichas</button>' +
+    '<button type="button" class="ei-limpiar" hidden>Quitar filtros</button></div>';
   subnav.parentNode.insertBefore(barra, subnav.nextSibling);
 
   var input = barra.querySelector("#ei-buscar");
   var chips = barra.querySelector(".ei-chips");
   var contador = barra.querySelector(".ei-contador");
+  var limpiar = barra.querySelector(".ei-limpiar");
+  var todas = barra.querySelector(".ei-todas");
   var estado = { texto: "", deporte: "todo" };
 
   var botones = DEPORTES.map(function (d) {
@@ -106,7 +110,9 @@
       if (!g.hidden) visibles += enGrupo;
     });
     var total = articulos.filter(function (a) { return !a.closest(".study-group[hidden]"); }).length;
-    if (estado.texto || estado.deporte !== "todo") {
+    var filtrado = !!estado.texto || estado.deporte !== "todo";
+    limpiar.hidden = !filtrado;
+    if (filtrado) {
       contador.textContent = visibles
         ? "Mostrando " + visibles + " de " + total + " estudios."
         : "Ningún estudio coincide con este filtro. Prueba con otra palabra o quita el deporte.";
@@ -114,6 +120,20 @@
       contador.textContent = "";
     }
   }
+
+  limpiar.addEventListener("click", function () {
+    estado.texto = ""; estado.deporte = "todo"; sincroniza(); aplica(); input.focus();
+  });
+  todas.addEventListener("click", function () {
+    var abre = todas.getAttribute("aria-expanded") !== "true";
+    todas.setAttribute("aria-expanded", String(abre));
+    todas.textContent = abre ? "Plegar todas las fichas" : "Desplegar todas las fichas";
+    articulos.forEach(function (a) {
+      var btn = secciones[a.id];
+      if (!btn || a.classList.contains("ei-oculto") || a.classList.contains("ei-abierta") === abre) return;
+      alterna(a, btn, false);
+    });
+  });
 
   var temporizador = null;
   input.addEventListener("input", function () {

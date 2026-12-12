@@ -27,6 +27,10 @@
   outline: 2px solid var(--lime); outline-offset: 2px;
 }
 
+.ei-acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.ei-todas, .ei-limpiar { font: inherit; font-family: var(--mono); font-size: .82em; padding: 8px 14px; cursor: pointer; color: var(--bone); background: transparent; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, color .2s; }
+.ei-limpiar[hidden] { display: none; }
+@media (hover: hover) { .ei-todas:hover, .ei-limpiar:hover { border-color: var(--lime); color: var(--lime); } }
 .ei-contador { margin: 0; min-height: 1.4em; font-family: var(--mono); font-size: .85em; color: var(--gray); }
 
 .ei-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
