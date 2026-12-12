@@ -26,6 +26,7 @@
   <link rel="apple-touch-icon" href="assets/logo/lactac-favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-900-wdth125-latin.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261209a7">
+  <link rel="stylesheet" href="inicio-x.css?v=20261212a">
   <script>
     document.documentElement.classList.add("js");
     // Intro de carga: la primera vez en cada pestaña; en la app de la pantalla de inicio, al abrirla
@@ -51,6 +52,7 @@
   <script defer src="lib/manifest.js?v=20261107"></script>
   <script defer src="main.js?v=20261212s1"></script>
   <script defer src="lac.js?v=20261203b"></script>
+  <script defer src="inicio-x.js?v=20261212a"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -136,6 +138,19 @@
       <p class="hc-fuente">Zonas y umbrales: <a href="estudios.html#faude-2009">Faude et al., 2009</a> · <a href="glosario.html#zonas-de-entrenamiento">Zonas en el glosario</a>. La curva es un esquema: dónde caen tus umbrales solo lo dice una prueba de esfuerzo.</p>
     </div>
     </div>
+
+    <section class="tc wrap" aria-labelledby="tc-title" data-tu-caso>
+      <h2 id="tc-title">¿Qué tipo de atleta eres?</h2>
+      <p class="tc-paso" data-tc-paso>Paso 1 de 2: elige tu caso</p>
+      <ul class="tc-opciones" aria-labelledby="tc-title">
+        <li><button class="tc-btn" type="button" data-tc="resistencia" aria-pressed="false"><strong>Resistencia</strong><span>Corres, pedaleas o nadas por largo.</span></button></li>
+        <li><button class="tc-btn" type="button" data-tc="fuerza" aria-pressed="false"><strong>Fuerza</strong><span>Buscas subir en el gimnasio.</span></button></li>
+        <li><button class="tc-btn" type="button" data-tc="hyrox" aria-pressed="false"><strong>Hyrox e híbrido</strong><span>Mezclas correr, fuerza y estaciones.</span></button></li>
+        <li><button class="tc-btn" type="button" data-tc="equipo" aria-pressed="false"><strong>Deporte de equipo</strong><span>Balonmano u otro con partidos.</span></button></li>
+      </ul>
+      <div class="tc-salida" data-tc-salida aria-live="polite" hidden></div>
+      <button class="tc-reset" type="button" data-tc-reset>Probar con otro caso</button>
+    </section>
 
     <section class="steps wrap" aria-labelledby="steps-title">
       <h2 id="steps-title">Así se usa Lactac</h2>

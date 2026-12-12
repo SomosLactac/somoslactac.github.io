@@ -1,0 +1,83 @@
+/* Inicio: «Empieza por tu caso» (inicio-x.js). Estilos propios, sin tocar styles.css. */
+.tc { padding-block: var(--gap-section) 0; }
+.tc h2 { margin-bottom: clamp(20px, 3vw, 32px); }
+.tc-paso {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin: 0 0 14px;
+}
+.tc-opciones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.tc-btn {
+  width: 100%;
+  min-height: 96px;
+  text-align: left;
+  font: inherit;
+  color: var(--bone);
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tc-btn strong { font-family: var(--display); font-size: 1.05rem; }
+.tc-btn span { color: var(--gray); font-size: .9rem; line-height: 1.4; }
+.tc-btn[aria-pressed="true"] { border-color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); }
+.tc-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.tc-salida {
+  margin-top: 20px;
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--lime);
+  border-radius: 14px;
+  padding: clamp(20px, 3vw, 30px);
+}
+.tc-salida[hidden] { display: none; }
+.tc-titulo { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0 0 6px; }
+.tc-texto { color: var(--gray); margin: 0 0 16px; }
+.tc-ruta { margin: 0 0 16px; padding-left: 1.4em; display: grid; gap: 8px; }
+.tc-ruta li a { color: var(--bone); text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 4px; }
+.tc-cierre { margin: 0 0 14px; }
+.tc-cierre a { color: var(--lime); }
+.tc-reset {
+  font: inherit;
+  font-size: .9rem;
+  color: var(--gray);
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.tc-reset:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+@media (max-width: 899px) {
+  .tc-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 389px) {
+  .tc-opciones { grid-template-columns: 1fr; }
+}
+
+/* Entrada de cada enlace de la ruta, solo sin «reducir movimiento» */
+@media (prefers-reduced-motion: no-preference) {
+  .tc-btn { transition: transform .2s ease, border-color .2s ease; }
+  .tc-btn:hover { transform: translateY(-2px); }
+  .tc-salida:not([hidden]) .tc-ruta li { animation: tc-entra .42s ease both; animation-delay: calc(var(--i, 0) * 90ms); }
+}
+@keyframes tc-entra {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
