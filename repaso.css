@@ -62,7 +62,9 @@
   margin-top: 20px;
   max-width: 760px;
 }
-.rep-controles .rep-btn { min-height: 44px; }
+/* Botones: las mismas clases .btn y .btn-ghost de styles.css; aquí solo lo que un <button> necesita */
+.rep-controles button { font-family: inherit; font-size: inherit; cursor: pointer; min-height: 44px; }
+.rep-controles .btn { border: 0; padding: 12px 22px; }
 .rep-btn:disabled { opacity: .4; cursor: default; }
 .rep-contador { margin-left: auto; font-family: var(--mono); font-size: 14px; color: var(--gray); }
 
