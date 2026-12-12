@@ -99,9 +99,13 @@
       document.body.appendChild(fab);
     }
     var n = Object.keys(S.logros).length;
+    var antes = fab.getAttribute("data-n");
     fab.textContent = "Tu progreso";
     var num = document.createElement("span"); num.className = "pg-n"; num.textContent = String(n);
     fab.appendChild(num);
+    fab.setAttribute("data-n", String(n));
+    // El contador rebota cuando sube (no con «reducir movimiento»)
+    if (antes !== null && +antes < n && !reduced) { num.classList.add("is-bump"); }
     fab.setAttribute("aria-label", "Tu progreso: " + n + " logros");
   }
 
@@ -149,6 +153,22 @@
       cel.appendChild(dt); cel.appendChild(dd); dl.appendChild(cel);
     });
     body.appendChild(dl);
+
+    // Barras de avance y siguiente logro: lo que te falta por ver, en una línea
+    [["Estudios", S.est.length, S.tot.est], ["Términos", S.ter.length, S.tot.ter]].forEach(function (x) {
+      if (!x[2]) return;
+      var row = document.createElement("div"); row.className = "pg-avance";
+      var t = document.createElement("span"); t.textContent = x[0] + " · " + x[1] + " de " + x[2];
+      var track = document.createElement("div"); track.className = "pg-track";
+      var fill = document.createElement("i"); fill.style.width = Math.min(100, Math.round(100 * x[1] / x[2])) + "%";
+      track.appendChild(fill); row.appendChild(t); row.appendChild(track); body.appendChild(row);
+    });
+    var sig = LOGROS.filter(function (l) { return !S.logros[l.id]; })[0];
+    if (sig) {
+      var nx = document.createElement("p"); nx.className = "pg-siguiente";
+      nx.textContent = "Siguiente logro: " + sig.t + ". " + sig.d;
+      body.appendChild(nx);
+    }
 
     var h3 = document.createElement("h3"); h3.textContent = "Logros"; body.appendChild(h3);
     var ids = LOGROS.map(function (l) { return l.id; });
