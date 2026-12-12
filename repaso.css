@@ -1,0 +1,135 @@
+/* Lactac: repaso del glosario (tarjetas y mini-quiz). Lo carga repaso.js en glosario.html y aprende.html.
+   Respeta «reducir movimiento»: sin giro animado ni transiciones. */
+
+.repaso { padding-block: clamp(48px, 7vw, 96px); }
+.repaso:empty { display: none; }
+.repaso[hidden] { display: none; }
+
+.rep-cabecera { display: grid; gap: 14px; max-width: 64ch; margin-bottom: clamp(24px, 4vw, 40px); }
+.rep-titulo {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1;
+  color: var(--bone);
+}
+.rep-intro { margin: 0; color: var(--gray); font-size: clamp(16px, 1.6vw, 18px); line-height: 1.55; }
+
+.rep-pestanas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.rep-pestana,
+.rep-btn,
+.rep-opcion,
+.rep-ficha,
+.rep-pestana { font: inherit; }
+.rep-pestana {
+  padding: 10px 20px;
+  border-radius: var(--pill);
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--bone);
+  font-weight: 700;
+  cursor: pointer;
+}
+.rep-pestana[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--black); }
+@media (hover: hover) { .rep-pestana:hover { border-color: var(--lime); } }
+
+/* ---- Tarjetas ---- */
+.rep-marco { perspective: 1200px; max-width: 760px; }
+.rep-tarjeta { position: relative; }
+.rep-giro { display: grid; transform-style: preserve-3d; }
+.rep-cara {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.rep-frente { color: var(--bone); }
+.rep-dorso { transform: rotateY(180deg); }
+.rep-etiqueta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.rep-nombre { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
+.rep-pista { color: var(--gray); font-size: 15px; }
+.rep-def { margin: 0; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--bone); }
+.rep-fuente { margin: 0; font-size: 14px; color: var(--gray); }
+.rep-fuente a { color: var(--lime); }
+
+.rep-tarjeta.is-girada .rep-giro { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .rep-giro { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+}
+
+.rep-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 760px;
+}
+.rep-controles .rep-btn { min-height: 44px; }
+.rep-btn:disabled { opacity: .4; cursor: default; }
+.rep-contador { margin-left: auto; font-family: var(--mono); font-size: 14px; color: var(--gray); }
+
+/* ---- Mini-quiz ---- */
+.rep-quiz { max-width: 760px; display: grid; gap: 18px; }
+.rep-progreso { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--lime); text-transform: uppercase; }
+.rep-pregunta { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; color: var(--bone); }
+.rep-def-pregunta {
+  margin: 0;
+  padding: 18px 22px;
+  border-left: 3px solid var(--lime);
+  background: var(--graphite);
+  border-radius: 0 14px 14px 0;
+  font-size: clamp(16px, 1.7vw, 18px);
+  line-height: 1.55;
+  color: var(--bone);
+}
+.rep-opciones { display: grid; gap: 10px; }
+.rep-opcion {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--bone);
+  cursor: pointer;
+}
+@media (hover: hover) { .rep-opcion:not(:disabled):hover { border-color: var(--lime); color: var(--lime); } }
+.rep-opcion:disabled { cursor: default; }
+.rep-opcion.is-ok { border-color: var(--lime); color: var(--lime); background: rgba(200, 255, 0, .08); }
+.rep-opcion.is-mal { border-color: var(--red); color: var(--bone); }
+
+.rep-feedback { min-height: 3.5em; color: var(--bone); }
+.rep-feedback p { margin: 0 0 6px; font-weight: 700; }
+.rep-ficha { color: var(--lime); font-weight: 700; }
+.rep-quiz-acciones { display: flex; }
+.rep-siguiente { min-height: 44px; }
+.rep-resultado { max-width: 760px; display: grid; gap: 14px; justify-items: start; }
+.rep-marcador { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(34px, 6vw, 60px); line-height: 1; color: var(--lime); }
+.rep-consejo { margin: 0; color: var(--bone); font-size: 17px; }
+.rep-mas { margin: 22px 0 0; }
+
+@media (max-width: 560px) {
+  .rep-contador { margin-left: 0; width: 100%; }
+  .rep-cara { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rep-giro, .rep-opcion, .rep-pestana { transition: none !important; }
+}
