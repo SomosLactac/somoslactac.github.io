@@ -215,14 +215,20 @@
     els.forEach(function (el) { if ((kind === "est" ? S.est : S.ter).indexOf(el.id) < 0) io.observe(el); });
   }
 
-  /* ---------- Botón «Guardar» en cada ficha y término ---------- */
+  /* ---------- Botón «Guardar»: una estrella discreta dentro de la tarjeta, en la esquina ---------- */
   function botonGuardar(el, kind) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "pg-save";
+    var h = $("h2, h3", el);
+    var nombre = h ? h.textContent.trim() : el.id;
+    var est = document.createElement("span"); est.setAttribute("aria-hidden", "true");
+    b.appendChild(est);
     function pinta() {
       var on = S.gu[kind].indexOf(el.id) >= 0;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? "★ Guardado" : "☆ Guardar";
+      b.setAttribute("aria-label", (on ? "Quitar de guardados «" : "Guardar «") + nombre + "»");
+      b.title = on ? "Guardado: pulsa para quitarlo" : "Guardar";
+      est.textContent = on ? "★" : "☆";
     }
     b.addEventListener("click", function () {
       var arr = S.gu[kind], i = arr.indexOf(el.id);
@@ -252,17 +258,10 @@
     if (ne) S.tot.est = ne;
     if (nt) S.tot.ter = nt;
 
-    $$(".study").forEach(function (el) {
+    $$(".study, .term").forEach(function (el) {
       if (!el.id || $(".pg-save", el)) return;
-      var meta = $(".ficha-meta", el);
-      var b = botonGuardar(el, "est");
-      if (meta) meta.insertAdjacentElement("afterend", b); else el.insertBefore(b, el.firstChild);
-    });
-    $$(".term").forEach(function (el) {
-      if (!el.id) return;
-      var h = $("h2", el);
-      var b = botonGuardar(el, "ter");
-      if (h) h.insertAdjacentElement("afterend", b); else el.insertBefore(b, el.firstChild);
+      el.classList.add("pg-host");
+      el.insertBefore(botonGuardar(el, el.classList.contains("term") ? "ter" : "est"), el.firstChild);
     });
     observa(".study", "est");
     observa(".term", "ter");
