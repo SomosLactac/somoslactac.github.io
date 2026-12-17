@@ -797,7 +797,8 @@
 
   /* ---------- c) Definición del glosario al pasar el ratón (o al tocar en el móvil) ---------- */
   function initGlossaryTips() {
-    var enlaces = $$('main a[href^="glosario.html#"]');
+    // Términos del glosario y citas de estudio (sup.cite) con la misma tarjeta
+    var enlaces = $$('main a[href^="glosario.html#"], main sup.cite a[href^="estudios.html#"]');
     if (!enlaces.length || !/aprende|por-deporte|herramientas/.test(location.pathname) || !window.fetch) return;
     var tip = document.createElement("div");
     tip.className = "gl-tip";
@@ -816,12 +817,13 @@
       tip.classList.toggle("is-below", !arriba);
     }
     function muestra(a) {
-      var id = decodeURIComponent(a.getAttribute("href").split("#")[1] || "");
+      var href = a.getAttribute("href"), id = decodeURIComponent(href.split("#")[1] || "");
+      var esEstudio = href.indexOf("estudios.html#") === 0;
       cargaIndice().then(function (ix) {
-        var t = ix.terms[id];
+        var t = esEstudio ? ix.studies[id] && { nombre: ix.studies[id].titulo, def: ix.studies[id].cita } : ix.terms[id];
         if (!t || (actual && actual !== a)) return;
         actual = a;
-        tip.innerHTML = "<strong></strong><p></p>" + (raton ? "" : '<a class="gl-tip-go">Ver en el glosario →</a>');
+        tip.innerHTML = "<strong></strong><p></p>" + (raton ? "" : '<a class="gl-tip-go">' + (esEstudio ? "Ver la ficha →" : "Ver en el glosario →") + "</a>");
         tip.firstChild.textContent = t.nombre;
         tip.children[1].textContent = t.def;
         var go = $(".gl-tip-go", tip);
