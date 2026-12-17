@@ -1,0 +1,45 @@
+name: Sitemap lastmod
+
+# Al fusionar cambios en main, pone la fecha <lastmod> de cada URL del sitemap
+# según el último commit que tocó su página (scripts/actualizar-lastmod.py).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.css'
+      - 'assets/**'
+      - 'scripts/actualizar-lastmod.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitemap-lastmod
+  cancel-in-progress: false
+
+jobs:
+  lastmod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Actualizar lastmod del sitemap
+        run: python3 scripts/actualizar-lastmod.py
+
+      - name: Guardar y subir si hay cambios
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "Sin cambios en sitemap.xml"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Sitemap: lastmod al día según el último cambio de cada página [skip ci]"
+          git push origin HEAD:main
