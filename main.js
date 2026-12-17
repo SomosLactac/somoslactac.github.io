@@ -272,8 +272,16 @@
       var bShare = boton("Compartir resultado", "mini-share");
       var bPasa = CONEXIONES[tool] ? boton("", "mini-go") : null;
       if (bPasa) acc.appendChild(bPasa);
+      var bImg = boton("Descargar imagen", "mini-share");
       acc.appendChild(bShare);
+      acc.appendChild(bImg);
       out.parentNode.insertBefore(acc, out.nextSibling);
+      bImg.addEventListener("click", function () {
+        var h = form.closest("article").querySelector("h2");
+        var r = out.querySelector("strong"), grande = r ? limpio(r.textContent) : limpio(out.textContent);
+        var resto = r ? limpio(out.textContent.replace(r.textContent, "")) : "";
+        descargaImagen(h ? limpio(h.textContent) : "Lactac", grande, resto, bImg);
+      });
       bShare.addEventListener("click", function () {
         var h = form.closest("article").querySelector("h2");
         var r = out.querySelector("strong");
@@ -793,11 +801,47 @@
     var copia = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(datos.url) : Promise.reject();
     copia.then(function () { aviso("Enlace copiado"); lacDice("pulgar", "¡Enlace copiado!"); }, function () { window.prompt("Copia el enlace:", datos.url); });
   }
+  // Imagen 1080×1080 con el resultado, la fuente y la marca, para compartir (se dibuja aquí, sin servidor)
+  function descargaImagen(titulo, resultado, resto, b) {
+    var c = document.createElement("canvas");
+    c.width = 1080; c.height = 1080;
+    var g = c.getContext("2d");
+    g.fillStyle = "#0b0b0b"; g.fillRect(0, 0, 1080, 1080);
+    g.fillStyle = "#c6f04a"; g.fillRect(72, 72, 12, 936);
+    var linea = function (texto, x, y, fuente, color, max) {
+      g.font = fuente; g.fillStyle = color;
+      var palabras = texto.split(" "), actual = "";
+      palabras.forEach(function (w) {
+        var prueba = actual ? actual + " " + w : w;
+        if (g.measureText(prueba).width > max && actual) { g.fillText(actual, x, y); y += parseInt(fuente.replace(/\D+/g, ""), 10) * 1.3; actual = w; }
+        else actual = prueba;
+      });
+      if (actual) g.fillText(actual, x, y);
+      return y;
+    };
+    linea(titulo, 130, 200, "700 56px sans-serif", "#f2f2f2", 850);
+    linea(resultado, 130, 480, "800 84px sans-serif", "#c6f04a", 850);
+    if (resto) linea(resto, 130, 600, "500 40px sans-serif", "#d8d8d8", 850);
+    g.fillStyle = "#9a9a9a"; g.font = "500 36px sans-serif";
+    g.fillText("Calculado en somoslactac.github.io", 130, 930);
+    g.fillStyle = "#f2f2f2"; g.font = "800 64px sans-serif";
+    g.fillText("Lactac", 130, 1000);
+    c.toBlob(function (blob) {
+      if (!blob) return;
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "lactac-" + titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      if (b) { var orig = b.textContent; b.textContent = "Imagen descargada"; setTimeout(function () { b.textContent = orig; }, 2200); }
+    }, "image/png");
+  }
   function lacDice(pose, frase) { if (window.LAC && window.LAC.reacciona) window.LAC.reacciona(pose, frase); }
 
   /* ---------- c) Definición del glosario al pasar el ratón (o al tocar en el móvil) ---------- */
   function initGlossaryTips() {
-    var enlaces = $$('main a[href^="glosario.html#"]');
+    // Términos del glosario y citas de estudio (sup.cite) con la misma tarjeta
+    var enlaces = $$('main a[href^="glosario.html#"], main sup.cite a[href^="estudios.html#"]');
     if (!enlaces.length || !/aprende|por-deporte|herramientas/.test(location.pathname) || !window.fetch) return;
     var tip = document.createElement("div");
     tip.className = "gl-tip";
@@ -816,12 +860,13 @@
       tip.classList.toggle("is-below", !arriba);
     }
     function muestra(a) {
-      var id = decodeURIComponent(a.getAttribute("href").split("#")[1] || "");
+      var href = a.getAttribute("href"), id = decodeURIComponent(href.split("#")[1] || "");
+      var esEstudio = href.indexOf("estudios.html#") === 0;
       cargaIndice().then(function (ix) {
-        var t = ix.terms[id];
+        var t = esEstudio ? ix.studies[id] && { nombre: ix.studies[id].titulo, def: ix.studies[id].cita } : ix.terms[id];
         if (!t || (actual && actual !== a)) return;
         actual = a;
-        tip.innerHTML = "<strong></strong><p></p>" + (raton ? "" : '<a class="gl-tip-go">Ver en el glosario →</a>');
+        tip.innerHTML = "<strong></strong><p></p>" + (raton ? "" : '<a class="gl-tip-go">' + (esEstudio ? "Ver la ficha →" : "Ver en el glosario →") + "</a>");
         tip.firstChild.textContent = t.nombre;
         tip.children[1].textContent = t.def;
         var go = $(".gl-tip-go", tip);
