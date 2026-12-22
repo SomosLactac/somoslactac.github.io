@@ -699,6 +699,12 @@
   var ruta = function (u) { return "/" + u; };
 
   /* ---------- a) Buscador: botón de lupa en el menú y Ctrl+K (o «/») ---------- */
+  // Pagefind: índice de texto completo que compila la Action (pagefind/). Se carga la primera vez que se busca.
+  var pfCarga = null;
+  function cargaPagefind() {
+    if (!pfCarga) pfCarga = import("/pagefind/pagefind.js").then(function (pf) { return pf.init().then(function () { return pf; }); });
+    return pfCarga;
+  }
   function initSearch() {
     var nav = $("[data-nav]");
     if (!nav || !window.fetch || !window.DOMParser) return;
@@ -732,7 +738,9 @@
       var q = norm(input.value);
       sel = -1;
       if (!q) { list.innerHTML = ""; hint.textContent = "Escribe para buscar en el glosario, los estudios, las fichas y las herramientas."; return; }
-      cargaIndice().then(function (ix) {
+      var pfP = q.length >= 3 ? cargaPagefind().then(function (pf) { return pf.search(input.value.trim()); }).then(function (r) { return Promise.all(r.results.slice(0, 8).map(function (x) { return x.data(); })); }).catch(function () { return []; }) : Promise.resolve([]);
+      Promise.all([cargaIndice(), pfP]).then(function (both) {
+        var ix = both[0], pf = both[1];
         var palabras = q.split(" ");
         res = ix.items.map(function (it) {
           if (!palabras.every(function (w) { return it.nt.indexOf(w) > -1 || it.nx.indexOf(w) > -1; })) return null;
@@ -741,8 +749,17 @@
           palabras.forEach(function (w) { if (it.nt.indexOf(w) > -1) s += 5; });
           return { it: it, s: s };
         }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 12).map(function (r) { return r.it; });
+        // Texto completo (Pagefind): lo que no sale en título, término ni resumen
+        var vistas = {};
+        res.forEach(function (it) { vistas[it.url.split("#")[0]] = true; });
+        pf.forEach(function (d) {
+          var url = d.url.replace(/\.html$/, ".html").replace(/^\//, "");
+          if (vistas[url] || res.length >= 14) return;
+          vistas[url] = true;
+          res.push({ tipo: "En el texto", titulo: limpio(d.meta && d.meta.title || url), texto: "", url: url, extracto: d.excerpt || "" });
+        });
         list.innerHTML = res.map(function (it, i) {
-          return '<li role="option" id="sr-' + i + '" aria-selected="false"><a href="' + esc(ruta(it.url)) + '"><span class="search-tipo">' + esc(it.tipo) + '</span><strong>' + esc(it.titulo) + '</strong><span class="search-txt">' + esc(trozo(it, q)) + '</span></a></li>';
+          return '<li role="option" id="sr-' + i + '" aria-selected="false"><a href="' + esc(ruta(it.url)) + '"><span class="search-tipo">' + esc(it.tipo) + '</span><strong>' + esc(it.titulo) + '</strong><span class="search-txt">' + (it.extracto !== undefined ? it.extracto : esc(trozo(it, q))) + '</span></a></li>';
         }).join("");
         hint.textContent = res.length ? res.length + (res.length === 1 ? " resultado" : " resultados") : "No hay nada con «" + input.value.trim() + "». Prueba con otra palabra.";
       });
