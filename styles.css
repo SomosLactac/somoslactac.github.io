@@ -1166,3 +1166,19 @@ sup.cite span { color: var(--gray); }
 .is-elige .elige-pista { display: inline; }
 .elige-dice { margin: 0; padding: 12px 14px; background: var(--black); border-left: 3px solid var(--lime); font-size: .92em; }
 @media (prefers-reduced-motion: reduce) { .scrolly-bars .bar-row, .has-scrolly .scrolly-esquema .flow-box { transition: none; } }
+
+/* Figura de agujetas (agujetas-figura.js) */
+.agu-fig { margin: 1.5rem 0; }
+.agu-fig svg { width: 100%; height: auto; display: block; }
+.agu-grid { stroke: var(--line, #333); stroke-width: 1; }
+.agu-eje { fill: var(--gray, #9a9a9a); font-size: 13px; font-family: var(--mono); }
+.agu-umbral { stroke: var(--lime); stroke-width: 2; stroke-dasharray: 6 4; }
+.agu-nombre { fill: var(--gray, #bdbdbd); font-size: 15px; }
+.agu-barra { fill: #2a2a2a; }
+.agu-fila.is-llega .agu-barra { fill: var(--lime); }
+.agu-fila.is-llega .agu-nombre { fill: var(--lime); }
+.agu-ic { stroke: var(--gray, #9a9a9a); stroke-width: 2; }
+.agu-control { display: block; margin-top: .6rem; font-family: var(--mono); font-size: .85rem; }
+.agu-control input { width: 100%; accent-color: var(--lime); }
+.agu-lectura { font-size: .95rem; min-height: 2.6em; }
+.agu-fig figcaption { font-size: .85rem; color: var(--gray, #9a9a9a); }
